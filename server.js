@@ -44,7 +44,7 @@ app.use(session({
 // Auth middleware
 function requireAuth(req, res, next) {
   if (req.session.userId) return next();
-  res.redirect('/landing.html');
+  res.redirect('/login.html');
 }
 
 // Optionally, prevent authenticated users from accessing login/register pages

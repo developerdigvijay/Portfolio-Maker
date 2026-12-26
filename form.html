@@ -64,22 +64,23 @@
     </header> -->
     <main class="container my-5  text-white">
       <form id="portfolio-form">
+      <p>Only name and email are required. Leave other fields blank to omit them.</p>
 
     <!-- Personal Information -->
 <section class="container my-5 ">
     <h2 class="mb-4">Personal Information</h2>
     <div class="row g-3">
       <div class="col-md-6">
-        <label for="fullName" class="form-label">Full Name</label>
-        <input type="text" id="fullName" class="form-control" placeholder="John Doe">
+        <label for="fullName" class="form-label">Full Name *</label>
+        <input type="text" required id="fullName" class="form-control" placeholder="John Doe">
       </div>
       <div class="col-md-6">
         <label for="profileImg" class="form-label">Profile Picture</label>
         <input type="file" id="profileImg" class="form-control">
       </div>
       <div class="col-md-6">
-        <label for="email" class="form-label">Email Address</label>
-        <input type="email" id="email" class="form-control" placeholder="example@email.com">
+        <label for="email" class="form-label">Email Address *</label>
+        <input type="email" required id="email" class="form-control" placeholder="example@email.com">
       </div>
       <div class="col-md-6">
         <label for="phone" class="form-label">Phone Number</label>
@@ -94,7 +95,7 @@
         <input type="url" id="github" class="form-control" placeholder="https://github.com/username">
       </div>
       <div class="col-12">
-        <label for="address" class="form-label">Address</label>
+        <label for="address" class="form-label">Location (optional)</label>
         <textarea id="address" class="form-control" rows="2" placeholder="City, State, Country"></textarea>
       </div>
       <div class="col-12">
@@ -233,7 +234,7 @@
       <option value="template3">Template 3</option>
     </select>
   </div>
-</form>
+
   
   
     <div class="d-flex gap-3">
@@ -245,6 +246,7 @@
     </div>
   </section>
   
+  </form>
   <!-- Portfolio Preview -->
 <section class="container my-5" id="preview-section">
     <h2 class="mb-4">Portfolio Preview</h2>
@@ -254,6 +256,7 @@
     </div>
   </section>
 
+  </main>
   <script src="assets/js/script.js"></script>
   <script src="assets/js/navbar.js"></script>
 </body>

@@ -27,128 +27,92 @@ function addCertification() {
   document.getElementById('certification-section').appendChild(clone);
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-  renderTemplate();
-  populatePortfolio();
-  updateProfileImage();
+const byId = id => document.getElementById(id);
+const builder = byId('portfolio-form');
+const sections = {
+  education: 'education', experience: 'experience',
+  project: 'projects', certification: 'certifications',
+};
 
-  // Live preview: update on any input change
-  document.querySelectorAll('input, textarea, select').forEach(input => {
-    input.addEventListener("input", populatePortfolio);
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    if (['http:', 'https:'].includes(url.protocol) && !url.username && !url.password) return url;
+  } catch {
+    // An incomplete URL is normal during typing.
+  }
+  return null;
+}
+
+function link(value, label) {
+  const url = safeURL(value);
+  if (!url) return '';
+  return Object.assign(element('a', label), {
+    href: url.href, target: '_blank', rel: 'noopener noreferrer',
   });
+}
 
-  // Also update preview when new fields are added dynamically
-  document.getElementById('education-section').addEventListener('input', populatePortfolio);
-  document.getElementById('experience-section').addEventListener('input', populatePortfolio);
-  document.getElementById('project-section').addEventListener('input', populatePortfolio);
-  document.getElementById('certification-section').addEventListener('input', populatePortfolio);
+function entryValues(entry) {
+  return Array.from(entry.querySelectorAll('input, textarea'), field => field.value);
+}
 
-  // When template changes, reload and update preview
-  document.getElementById("templateSelector").addEventListener("change", function() {
-    renderTemplate();
-    populatePortfolio();
-  });
-});
+function renderEntry(type, values) {
+  const [title, detail, start, end, description] = values.map(v => v.trim());
+  const item = document.createElement('li');
+  if (title) item.append(element('strong', title));
+  if (type === 'project') {
+    if (safeURL(detail)) item.append(title ? ' · ' : '', link(detail, detail));
+    if (end) item.append(element('div', end));
+    if (start) item.append(element('em', start));
+  } else {
+    if (detail) item.append(title ? ' – ' : '', detail);
+    const certificate = type === 'certification';
+    const dates = certificate ? start : [start, end].filter(Boolean).join(' – ');
+    if (dates) item.append(' (' + dates + ')');
+    const summary = certificate ? end : description;
+    if (summary) item.append(element('div', summary));
+  }
+  return item;
+}
 
 function populatePortfolio() {
-  // Get form values
-  const name = document.getElementById("fullName").value;
-  const email = document.getElementById("email").value;
-  const phone = document.getElementById("phone").value;
-  const about = document.getElementById("about").value;
-  const skills = document.getElementById("skills").value; // <-- FIXED
-  const linkedin = document.getElementById("linkedin").value;
-  const github = document.getElementById("github").value;
-
-  // Skills (split by comma)
-  const skillList = skills.split(",").filter(s => s.trim()).map(skill => `<li>${skill.trim()}</li>`).join("");
-
-  // Update preview
-  if (document.getElementById("preview-name")) document.getElementById("preview-name").innerText = name;
-  if (document.getElementById("preview-email")) document.getElementById("preview-email").innerText = email;
-  if (document.getElementById("preview-phone")) document.getElementById("preview-phone").innerText = phone;
-  if (document.getElementById("preview-about")) document.getElementById("preview-about").innerText = about;
-  if (document.getElementById("preview-skills")) document.getElementById("preview-skills").innerHTML = skillList;
-  if (document.getElementById("preview-linkedin"))
-    document.getElementById("preview-linkedin").innerHTML = linkedin
-      ? `<a href="${linkedin}" target="_blank">LinkedIn</a>`
-      : "";
-  if (document.getElementById("preview-github"))
-    document.getElementById("preview-github").innerHTML = github
-      ? `<a href="${github}" target="_blank">GitHub</a>`
-      : "";
-
-  getAllEducationEntries();
-  getAllExperienceEntries();
-  getAllProjectEntries();
-  getAllCertifications();
+  for (const field of ['fullName', 'email', 'phone', 'address', 'about']) {
+    byId('preview-' + (field === 'fullName' ? 'name' : field)).textContent = byId(field).value;
+  }
+  for (const [id, label] of [['linkedin', 'LinkedIn'], ['github', 'GitHub']]) {
+    byId('preview-' + id).replaceChildren(link(byId(id).value, label));
+  }
+  const skills = byId('skills').value.split(',').map(v => v.trim()).filter(Boolean);
+  byId('preview-skills').replaceChildren(...skills.map(skill => element('li', skill)));
+  for (const [type, output] of Object.entries(sections)) {
+    const items = Array.from(byId(type + '-section').children, entryValues)
+      .filter(values => values.some(value => value.trim()))
+      .map(values => renderEntry(type, values));
+    byId('preview-' + output).replaceChildren(...items);
+  }
+  for (const id of ['about', 'skills', ...Object.values(sections)]) {
+    const content = byId('preview-' + id);
+    const section = content.closest('section, .section-divider, .section, .template3-section');
+    const empty = !content.textContent.trim();
+    if (section) section.hidden = empty;
+    else if (id === 'skills') content.previousElementSibling.hidden = empty;
+  }
+  for (const id of ['phone', 'email', 'github', 'linkedin']) {
+    const content = byId('preview-' + id);
+    const row = content.tagName === 'SPAN' ? content.parentElement : content;
+    row.hidden = !content.textContent.trim();
+  }
 }
 
-function getAllEducationEntries() {
-  const eduEntries = document.querySelectorAll('.education-entry');
-  let html = "";
-  eduEntries.forEach(entry => {
-    const inputs = entry.querySelectorAll('input, textarea');
-    const degree = inputs[0].value;
-    const institute = inputs[1].value;
-    const start = inputs[2].value;
-    const end = inputs[3].value;
-    const desc = inputs[4].value;
-    if (degree || institute || start || end || desc) {
-      html += `<li><strong>${degree}</strong> – ${institute} (${start} to ${end})<br>${desc}</li>`;
-    }
-  });
-  if (document.getElementById("preview-education")) document.getElementById("preview-education").innerHTML = html;
-}
-
-function getAllExperienceEntries() {
-  const expEntries = document.querySelectorAll('.experience-entry');
-  let html = "";
-  expEntries.forEach(entry => {
-    const inputs = entry.querySelectorAll('input, textarea');
-    const title = inputs[0].value;
-    const company = inputs[1].value;
-    const start = inputs[2].value;
-    const end = inputs[3].value;
-    const desc = inputs[4].value;
-    if (title || company || start || end || desc) {
-      html += `<li><strong>${title}</strong> at ${company} (${start} – ${end})<br>${desc}</li>`;
-    }
-  });
-  if (document.getElementById("preview-experience")) document.getElementById("preview-experience").innerHTML = html;
-}
-
-function getAllProjectEntries() {
-  const projEntries = document.querySelectorAll('.project-entry');
-  let html = "";
-  projEntries.forEach(entry => {
-    const inputs = entry.querySelectorAll('input, textarea');
-    const title = inputs[0].value;
-    const url = inputs[1].value;
-    const tech = inputs[2].value;
-    const desc = inputs[3].value;
-    if (title || url || tech || desc) {
-      html += `<li><strong>${title}</strong> – <a href="${url}" target="_blank">${url}</a><br>${desc}<br><em>${tech}</em></li>`;
-    }
-  });
-  if (document.getElementById("preview-projects")) document.getElementById("preview-projects").innerHTML = html;
-}
-
-function getAllCertifications() {
-  const certEntries = document.querySelectorAll('.certification-entry');
-  let html = "";
-  certEntries.forEach(entry => {
-    const inputs = entry.querySelectorAll('input, textarea');
-    const title = inputs[0].value;
-    const issuedBy = inputs[1].value;
-    const year = inputs[2].value;
-    const desc = inputs[3].value;
-    if (title || issuedBy || year || desc) {
-      html += `<li>${title} – ${issuedBy} (${year})<br>${desc}</li>`;
-    }
-  });
-  if (document.getElementById("preview-certifications")) document.getElementById("preview-certifications").innerHTML = html;
-}
+builder.addEventListener('input', populatePortfolio);
+byId('templateSelector').addEventListener('change', generatePreview);
+document.addEventListener('DOMContentLoaded', generatePreview);
 
 function generatePreview() {
   renderTemplate();        // Loads the selected template into preview area
@@ -236,6 +200,7 @@ function renderTemplate() {
             <h4 id="preview-name"></h4>
             <p id="preview-email" class="mb-1"></p>
             <p id="preview-phone"></p>
+            <div id="preview-address"></div>
             <p id="preview-linkedin"></p>
             <p id="preview-github"></p>
             <hr>
@@ -268,6 +233,7 @@ function renderTemplate() {
           <div class="section w-100">
             <h5 style="margin-top:2rem;font-weight:bold;"><i class="fa fa-phone contact-icon" style="color:#ffc107;margin-right:8px;"></i>Contact Me</h5>
             <div class="mb-1"><i class="fa fa-phone contact-icon" style="color:#ffc107;margin-right:8px;"></i><span id="preview-phone"></span></div>
+            <div id="preview-address"></div>
             <div class="mb-1"><i class="fa fa-envelope contact-icon" style="color:#ffc107;margin-right:8px;"></i><span id="preview-email"></span></div>
             <div class="mb-1"><i class="fa-brands fa-linkedin contact-icon" style="color:#ffc107;margin-right:8px;"></i><span id="preview-linkedin"></span></div>
             <div class="mb-1"><i class="fa-brands fa-github contact-icon" style="color:#ffc107;margin-right:8px;"></i><span id="preview-github"></span></div>
@@ -330,6 +296,7 @@ function renderTemplate() {
         <div class="template3-contact">
           <div><i class="fa fa-envelope"></i><span id="preview-email"></span></div>
           <div><i class="fa fa-phone"></i><span id="preview-phone"></span></div>
+            <div id="preview-address"></div>
           <div><i class="fa-brands fa-linkedin"></i><span id="preview-linkedin"></span></div>
           <div><i class="fa-brands fa-github"></i><span id="preview-github"></span></div>
         </div>
@@ -404,140 +371,48 @@ function printPortfolio() {
   window.print();
 }
 
-function validateForm() {
-  // Name: only letters and spaces, required
-  const name = document.getElementById("fullName").value.trim();
-  if (!/^[A-Za-z\s]+$/.test(name) || name === "") {
-    alert("Please enter a valid name (letters and spaces only).");
-    document.getElementById("fullName").focus();
-    return false;
+function fieldError(input) {
+  const value = input.value.trim();
+  if (input.required && !value) return 'This field is required.';
+  if (!value) return '';
+  if (input.type === 'url') {
+    const url = safeURL(value);
+    if (!url) return 'Use a complete http:// or https:// link.';
+    const domain = { linkedin: 'linkedin.com', github: 'github.com' }[input.id];
+    if (domain && ![domain, 'www.' + domain].includes(url.hostname)) {
+      return 'Use a link from ' + domain + '.';
+    }
   }
-
-  // Email: basic pattern, required
-  const email = document.getElementById("email").value.trim();
-  if (!/^[\w\.-]+@[\w\.-]+\.\w{2,}$/.test(email)) {
-    alert("Please enter a valid email address.");
-    document.getElementById("email").focus();
-    return false;
+  if (input.type === 'tel' && (!/^[+()\d.\s-]+$/.test(value) || value.replace(/\D/g, '').length < 7)) {
+    return 'Enter a phone number with at least 7 digits.';
   }
-
-  // Phone: digits, +, -, spaces allowed, required, min 7 chars
-  const phone = document.getElementById("phone").value.trim();
-  if (!/^[\d\+\-\s]+$/.test(phone) || phone.length < 7) {
-    alert("Please enter a valid phone number.");
-    document.getElementById("phone").focus();
-    return false;
+  if (input.type === 'month') {
+    const dates = input.closest('.row').querySelectorAll('input[type=month]');
+    if (input === dates[1] && value < dates[0].value) return 'End date must follow the start date.';
   }
-
-  // LinkedIn: must start with https://linkedin.com/
-  const linkedin = document.getElementById("linkedin").value.trim();
-  if (linkedin && !/^https:\/\/(www\.)?linkedin\.com\/.*$/.test(linkedin)) {
-    alert("Please enter a valid LinkedIn URL (must start with https://linkedin.com/).");
-    document.getElementById("linkedin").focus();
-    return false;
-  }
-
-  // GitHub: must start with https://github.com/
-  const github = document.getElementById("github").value.trim();
-  if (github && !/^https:\/\/(www\.)?github\.com\/.*$/.test(github)) {
-    alert("Please enter a valid GitHub URL (must start with https://github.com/).");
-    document.getElementById("github").focus();
-    return false;
-  }
-
-  // Address: required
-  const address = document.getElementById("address").value.trim();
-  if (address === "") {
-    alert("Please enter your address.");
-    document.getElementById("address").focus();
-    return false;
-  }
-
-  // About Me: required, min 10 chars
-  const about = document.getElementById("about").value.trim();
-  if (about.length < 10) {
-    alert("Please enter at least 10 characters in About Me.");
-    document.getElementById("about").focus();
-    return false;
-  }
-
-  // Skills: required
-  const skills = document.getElementById("skills").value.trim();
-  if (skills === "") {
-    alert("Please enter at least one skill.");
-    document.getElementById("skills").focus();
-    return false;
-  }
-
-  // Education: at least one, all fields required
-  const eduEntries = document.querySelectorAll('.education-entry');
-  let eduValid = false;
-  eduEntries.forEach(entry => {
-    const inputs = entry.querySelectorAll('input, textarea');
-    if ([...inputs].every(input => input.value.trim() !== "")) eduValid = true;
-  });
-  if (!eduValid) {
-    alert("Please fill all fields in at least one Education entry.");
-    eduEntries[0].querySelector('input').focus();
-    return false;
-  }
-
-  // Experience: at least one, all fields required
-  const expEntries = document.querySelectorAll('.experience-entry');
-  let expValid = false;
-  expEntries.forEach(entry => {
-    const inputs = entry.querySelectorAll('input, textarea');
-    if ([...inputs].every(input => input.value.trim() !== "")) expValid = true;
-  });
-  if (!expValid) {
-    alert("Please fill all fields in at least one Work Experience entry.");
-    expEntries[0].querySelector('input').focus();
-    return false;
-  }
-
-  // Projects: at least one, all fields required
-  const projEntries = document.querySelectorAll('.project-entry');
-  let projValid = false;
-  projEntries.forEach(entry => {
-    const inputs = entry.querySelectorAll('input, textarea');
-    if ([...inputs].every(input => input.value.trim() !== "")) projValid = true;
-  });
-  if (!projValid) {
-    alert("Please fill all fields in at least one Project entry.");
-    projEntries[0].querySelector('input').focus();
-    return false;
-  }
-
-  // Certifications: at least one, all fields required
-  const certEntries = document.querySelectorAll('.certification-entry');
-  let certValid = false;
-  certEntries.forEach(entry => {
-    const inputs = entry.querySelectorAll('input, textarea');
-    if ([...inputs].every(input => input.value.trim() !== "")) certValid = true;
-  });
-  if (!certValid) {
-    alert("Please fill all fields in at least one Certification entry.");
-    certEntries[0].querySelector('input').focus();
-    return false;
-  }
-
-  return true; // All validations passed
+  return input.validationMessage;
 }
 
-// Prevent numbers in name field as user types
-document.getElementById("fullName").addEventListener("input", function(e) {
-  this.value = this.value.replace(/[^A-Za-z\s]/g, "");
-});
+function validateForm() {
+  for (const field of builder.querySelectorAll('input, textarea')) {
+    const error = fieldError(field);
+    if (error) {
+      alert(error);
+      field.focus();
+      return false;
+    }
+  }
+  return true;
+}
 
-document.getElementById('portfolio-form').addEventListener('reset', function (e) {
-  setTimeout(() => {
-    // Remove extra dynamic entries (keep only the first one)
-    ['education', 'experience', 'project', 'certification'].forEach(section => {
-      const container = document.getElementById(`${section}-section`);
-  let imgContainer = document.getElementById('preview-img-container');
-    });
-    // Clear preview area
-    document.getElementById('portfolio-output').innerHTML =
-      '<p class="text-muted">Fill out the form to see your portfolio here...</p>';
-  }, 10); // Timeout ensures form fields are cleared first
+builder.addEventListener('reset', event => {
+  if (!confirm('Clear your portfolio, including added entries and the photo?')) {
+    event.preventDefault();
+    return;
+  }
+  for (const type of Object.keys(sections)) {
+    const group = byId(type + '-section');
+    group.replaceChildren(group.firstElementChild);
+  }
+  queueMicrotask(generatePreview);
 });
