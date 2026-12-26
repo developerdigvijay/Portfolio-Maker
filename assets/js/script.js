@@ -1,38 +1,27 @@
-function addEducation() {
-  const eduEntry = document.querySelector('.education-entry');
-  const clone = eduEntry.cloneNode(true);
-  // Clear values in the cloned entry
-  clone.querySelectorAll('input, textarea').forEach(input => input.value = "");
-  document.getElementById('education-section').appendChild(clone);
-}
-
-function addExperience() {
-  const expEntry = document.querySelector('.experience-entry');
-  const clone = expEntry.cloneNode(true);
-  clone.querySelectorAll('input, textarea').forEach(input => input.value = "");
-  document.getElementById('experience-section').appendChild(clone);
-}
-
-function addProject() {
-  const projEntry = document.querySelector('.project-entry');
-  const clone = projEntry.cloneNode(true);
-  clone.querySelectorAll('input, textarea').forEach(input => input.value = "");
-  document.getElementById('project-section').appendChild(clone);
-}
-
-function addCertification() {
-  const certEntry = document.querySelector('.certification-entry');
-  const clone = certEntry.cloneNode(true);
-  clone.querySelectorAll('input, textarea').forEach(input => input.value = "");
-  document.getElementById('certification-section').appendChild(clone);
-}
-
 const byId = id => document.getElementById(id);
 const builder = byId('portfolio-form');
 const sections = {
   education: 'education', experience: 'experience',
   project: 'projects', certification: 'certifications',
 };
+
+function addEntry(type) {
+  const group = byId(type + '-section');
+  const row = group.firstElementChild.cloneNode(true);
+  row.querySelectorAll('input, textarea').forEach(input => input.value = '');
+  const remove = element('button', 'Remove ' + type);
+  remove.type = 'button';
+  remove.className = 'btn btn-outline-danger w-auto ms-2';
+  remove.addEventListener('click', () => {
+    row.remove();
+    populatePortfolio();
+    scheduleSave();
+    group.nextElementSibling.focus();
+  });
+  row.append(remove);
+  group.append(row);
+  scheduleSave();
+}
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -119,72 +108,6 @@ function generatePreview() {
   populatePortfolio();     // Fills in the data from the form
 }
 
-function updateProfileImage() {
-  const fileInput = document.getElementById('profileImg');
-  const template = document.getElementById("templateSelector").value;
-  if (template === "template3") {
-    // For template3, handle the preview-img-container
-    const imgContainer = document.getElementById('preview-img-container');
-    const img = document.getElementById('preview-img');
-    if (!imgContainer || !img) return;
-    if (fileInput && fileInput.files && fileInput.files[0]) {
-      // Show container and image, set src
-      imgContainer.style.display = '';
-      img.style.display = '';
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(fileInput.files[0]);
-    } else {
-      // Hide container and image, remove src
-      imgContainer.style.display = 'none';
-      img.style.display = 'none';
-      img.src = '';
-    }
-    return;
-  }
-  // Default for template1 and template2
-  let imgContainer;
-  if (template === "template1") {
-    imgContainer = document.querySelector('.col-md-4.text-center.border-end');
-  } else if (template === "template2") {
-    imgContainer = document.querySelector('.w-100.text-center.mb-3');
-  }
-  if (!imgContainer) return;
-  // Remove any existing preview image
-  const oldImg = imgContainer.querySelector('#preview-img');
-  if (oldImg) oldImg.remove();
-  if (fileInput && fileInput.files && fileInput.files[0]) {
-    // Only create and insert image if a file is uploaded
-    const reader = new FileReader();
-    reader.onload = function (e) {
-      const img = document.createElement('img');
-      img.id = "preview-img";
-      img.src = e.target.result;
-      img.alt = "Profile";
-      img.style.width = "120px";
-      img.style.height = "120px";
-      img.style.objectFit = "cover";
-      img.style.borderRadius = "100px";
-      img.style.border = template === "template2" ? "4px solid #ffc107" : "";
-      img.className = template === "template2"
-        ? "photo mb-3 mx-auto d-block"
-        : "img-fluid rounded-circle mb-3 photo mb-3 mx-auto d-block";
-      imgContainer.insertBefore(img, imgContainer.firstChild);
-    };
-    reader.readAsDataURL(fileInput.files[0]);
-  }
-}
-
-// Call this after rendering the template and on file input change
-document.getElementById('profileImg').addEventListener('change', function () {
-  updateProfileImage();
-});
-
-// Remove duplicate event handler for profileImg (handled in updateProfileImage)
-
-// In renderTemplate, set display:none for the image by default in both templates:
 function renderTemplate() {
   const selectedTemplate = document.getElementById("templateSelector").value;
   const output = document.getElementById("portfolio-output");
@@ -220,7 +143,7 @@ function renderTemplate() {
 
   if (selectedTemplate === "template2") {
     templateHTML = `
-      <div class="d-flex" style="min-height:100vh;">
+      <div class="d-flex cv-layout" style="min-height:100vh;">
         <!-- Left Panel -->
         <div class="col-md-4 left-panel d-flex flex-column align-items-center" style="background:#1a1a1a;color:white;padding:2rem;min-height:100vh;">
           <div class="w-100 text-center mb-3">
@@ -325,18 +248,7 @@ function renderTemplate() {
           <ul id="preview-skills" class="template3-skills"></ul>
         </div>
       </div>
-      <style>
-        body { background: #749BC2; color: #FFFBDE; }
-        @media print {
-        .template3-card {
-          background-color: #749bc2;
-          color: #fffbde;
-          -webkit-print-color-adjust: exact;
-          print-color-adjust: exact;
-        }
-        #preview-img-container[style*='display:none'] { display: none !important; }
-        #preview-img[style*='display:none'] { display: none !important; }
-      </style>
+
     `;
   }
 
@@ -368,6 +280,7 @@ function renderTemplate() {
 }
 
 function printPortfolio() {
+  populatePortfolio();
   window.print();
 }
 
@@ -406,7 +319,7 @@ function validateForm() {
 }
 
 builder.addEventListener('reset', event => {
-  if (!confirm('Clear your portfolio, including added entries and the photo?')) {
+  if (!confirm('Clear your saved draft, including added entries and the photo?')) {
     event.preventDefault();
     return;
   }
@@ -414,5 +327,6 @@ builder.addEventListener('reset', event => {
     const group = byId(type + '-section');
     group.replaceChildren(group.firstElementChild);
   }
+  clearPhoto();
   queueMicrotask(generatePreview);
 });

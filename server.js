@@ -22,6 +22,7 @@ const userSchema = new mongoose.Schema({
   name: String,
   email: { type: String, unique: true },
   password: String,
+  draft: { type: mongoose.Schema.Types.Mixed, select: false },
   resetTokenHash: String,
   resetTokenExpiry: Date,
 }, { timestamps: true }); // adds createdAt and updatedAt
@@ -31,6 +32,7 @@ const User = mongoose.model('User', userSchema);
 // Middleware
 app.use(express.urlencoded({ extended: true }));
 // Set up session management with MongoDB store
+app.use('/api/draft', express.json({ limit: '1mb' }));
 app.use(express.json());
 app.use(session({
   secret: sessionSecret,
@@ -115,6 +117,7 @@ app.get('/api/user', async (req, res) => {
 });
 
 installRecovery(app, User, recoveryMail(process.env));
+require('./drafts').installDrafts(app, User);
 
 // Protect main form/page
 app.get('/form.html', requireAuth, (req, res) => {
