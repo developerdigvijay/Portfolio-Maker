@@ -25,19 +25,37 @@ const currentUser = fetch('/api/user', { cache: 'no-store' })
     return null;
   });
 
-document.getElementById('logoutBtn').addEventListener('click', async event => {
+let navigating = false;
+async function followLink(event) {
+  const link = event.currentTarget;
+  const logout = link.id === 'logoutBtn';
+  if (!logout && (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+      event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download'))) return;
+
   event.preventDefault();
-  const button = event.currentTarget;
-  if (button.getAttribute('aria-busy') === 'true') return;
-  button.setAttribute('aria-busy', 'true');
+  if (navigating) return;
+  navigating = true;
+  link.setAttribute('aria-busy', 'true');
   try {
-    if (window.flushDraft && !await window.flushDraft()) return;
+    if (window.flushDraft && !await window.flushDraft()) {
+      document.getElementById('save-draft').focus();
+      return;
+    }
+    if (!logout) return location.assign(link.href);
     const response = await fetch('/api/logout', { method: 'POST' });
     if (!response.ok) throw new Error();
     location.assign('/login.html');
   } catch {
-    accountStatus.textContent = 'Could not log out. Please retry.';
+    accountStatus.textContent = logout ? 'Could not log out. Please retry.' : 'Could not leave the editor. Please retry.';
   } finally {
-    button.removeAttribute('aria-busy');
+    navigating = false;
+    link.removeAttribute('aria-busy');
   }
-});
+}
+
+document.getElementById('logoutBtn').addEventListener('click', followLink);
+if (window.flushDraft) {
+  document.querySelectorAll('nav a[href="index.html"], nav a[href="profile.html"]').forEach(link => {
+    link.addEventListener('click', followLink);
+  });
+}

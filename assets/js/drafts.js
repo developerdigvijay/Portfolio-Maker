@@ -4,10 +4,16 @@ const saveButton = byId('save-draft');
 let photo = '';
 let owner;
 let ready = false;
-let saving = false;
+let pendingSave = null;
 let dirty = false;
 let timer;
-let readingPhoto = false;
+let pendingPhoto = null;
+
+function showDraftStatus(message, state = 'saved') {
+  statusLine.dataset.state = state;
+  statusLine.textContent = message;
+  saveButton.textContent = state === 'error' ? 'Retry' : 'Save now';
+}
 
 function snapshot() {
   const draft = { photo };
@@ -38,7 +44,7 @@ async function loadDraft() {
   byId('print-button').disabled = true;
   byId('templateSelector').disabled = true;
   saveButton.disabled = true;
-  statusLine.textContent = 'Opening your draft…';
+  showDraftStatus('Opening your draft…', 'busy');
   try {
     const response = await fetch('/api/draft');
     if (response.status === 401) {
@@ -51,15 +57,13 @@ async function loadDraft() {
     const { draft } = data;
     if (draft) restore(draft);
     ready = true;
-    saveButton.textContent = 'Save now';
-    statusLine.textContent = draft ? 'Saved draft restored.' : 'Autosave on';
+    showDraftStatus(draft ? 'Saved draft restored.' : 'Autosave on');
     builder.inert = false;
     byId('print-button').disabled = false;
     byId('templateSelector').disabled = false;
     offerDesign(draft);
   } catch {
-    statusLine.textContent = 'Could not open your draft. Retry before editing.';
-    saveButton.textContent = 'Retry';
+    showDraftStatus('Could not open your draft. Retry before editing.', 'error');
   } finally {
     saveButton.disabled = false;
   }
@@ -68,18 +72,27 @@ async function loadDraft() {
 function scheduleSave() {
   if (!ready) return;
   dirty = true;
-  statusLine.textContent = 'Unsaved changes';
+  showDraftStatus('Unsaved changes', 'pending');
   clearTimeout(timer);
   timer = setTimeout(saveDraft, 500);
 }
 
-async function saveDraft() {
+// Keep one write in flight so a slow response cannot overwrite a newer edit.
+function saveDraft() {
   clearTimeout(timer);
-  if (saving || readingPhoto) return;
-  saving = true;
+  if (pendingSave) return pendingSave;
+  if (!ready || pendingPhoto) return;
   dirty = false;
   saveButton.disabled = true;
-  statusLine.textContent = 'Saving…';
+  showDraftStatus('Saving…', 'busy');
+  pendingSave = writeDraft().finally(() => {
+    pendingSave = null;
+    saveButton.disabled = false;
+  });
+  return pendingSave;
+}
+
+async function writeDraft() {
   try {
     const draft = snapshot();
     const empty = !photo && draft.templateSelector === 'template1' &&
@@ -91,20 +104,19 @@ async function saveDraft() {
     });
     if (!response.ok) throw new Error(String(response.status));
     clearDesignLink();
-    statusLine.textContent = empty ? 'No saved draft.' : 'Saved to your account.';
     if (dirty) scheduleSave();
+    else showDraftStatus(empty ? 'No saved draft.' : 'Saved to your account.');
+    return true;
   } catch (error) {
     dirty = true;
     if (error.message === '413') {
-      statusLine.textContent = 'Draft exceeds 1 MB. Shorten your entries and save again.';
-      return;
+      showDraftStatus('Draft exceeds 1 MB. Shorten your entries and save again.', 'error');
+      return false;
     }
-    statusLine.textContent = error.message === '401'
+    showDraftStatus(error.message === '401'
       ? 'Session expired. Log in again in another tab, then save.'
-      : 'Could not save. Check your connection and retry.';
-  } finally {
-    saving = false;
-    saveButton.disabled = false;
+      : 'Could not save. Check your connection and retry.', 'error');
+    return false;
   }
 }
 
@@ -113,11 +125,22 @@ function updateProfileImage() {
   renderPhoto(photo);
 }
 
-byId('profileImg').addEventListener('change', async event => {
-  const input = event.target;
-  const file = input.files[0];
+byId('profileImg').addEventListener('change', event => {
+  const file = event.target.files[0];
   if (!file) return;
-  readingPhoto = true;
+  showDraftStatus('Preparing photo…', 'busy');
+  const task = readPhoto(file);
+  pendingPhoto = task;
+  task.finally(() => {
+    if (pendingPhoto !== task) return;
+    pendingPhoto = null;
+    updateProfileImage();
+    populatePortfolio();
+    scheduleSave();
+  });
+});
+
+async function readPhoto(file) {
   try {
     const image = await createImageBitmap(file);
     const canvas = document.createElement('canvas');
@@ -126,19 +149,17 @@ byId('profileImg').addEventListener('change', async event => {
     canvas.getContext('2d').drawImage(image, (image.width - side) / 2, (image.height - side) / 2,
       side, side, 0, 0, 360, 360);
     image.close();
-    if (input.files[0] === file) photo = canvas.toDataURL('image/jpeg', 0.9);
+    if (byId('profileImg').files[0] !== file) return;
+    photo = canvas.toDataURL('image/jpeg', 0.9);
     byId('photo-error').textContent = '';
   } catch {
+    if (byId('profileImg').files[0] !== file) return;
     byId('photo-error').textContent = 'Choose a valid JPEG, PNG or WebP picture.';
-  } finally {
-    readingPhoto = false;
-    updateProfileImage();
-    populatePortfolio();
-    scheduleSave();
   }
-});
+}
 
 function clearPhoto() {
+  pendingPhoto = null;
   photo = '';
   byId('profileImg').value = '';
   byId('photo-error').textContent = '';
@@ -148,21 +169,30 @@ function clearPhoto() {
 }
 
 byId('remove-photo').addEventListener('click', clearPhoto);
-saveButton.addEventListener('click', () => ready ? saveDraft() : loadDraft());
+saveButton.addEventListener('click', () => {
+  if (!ready) loadDraft();
+  else if (pendingPhoto) flushDraft();
+  else saveDraft();
+});
 builder.addEventListener('input', scheduleSave);
 window.addEventListener('beforeunload', event => {
-  if (dirty || saving || readingPhoto) {
+  if (dirty || pendingSave || pendingPhoto) {
     event.preventDefault();
     event.returnValue = true;
   }
 });
 loadDraft();
 
+// A new edit can arrive while the previous snapshot is being saved.
 async function flushDraft() {
-  if (saving || readingPhoto) {
-    statusLine.textContent = 'Please wait for saving to finish before signing out.';
-    return false;
+  while (pendingSave || pendingPhoto || dirty) {
+    if (pendingSave) {
+      if (!await pendingSave) return false;
+    } else if (pendingPhoto) {
+      await pendingPhoto;
+    } else if (!await saveDraft()) {
+      return false;
+    }
   }
-  if (dirty) await saveDraft();
-  return !dirty;
+  return true;
 }

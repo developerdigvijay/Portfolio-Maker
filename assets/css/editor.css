@@ -78,6 +78,19 @@ main.editor {
 .save-line { background: #121a21; position: sticky; top: 0; z-index: 1; }
 #draft-status { font-size: .85rem; color: #c1d0db; }
 #draft-status::before { content: "\f0c2"; font: 900 .9rem "Font Awesome 6 Free"; margin-right: .55rem; color: var(--mint); }
+.expanded .save-line {
+  position: static;
+  flex-shrink: 0;
+  min-height: 0;
+  padding-block: .65rem;
+  border-top: 1px solid var(--edge);
+  border-bottom: 0;
+}
+#draft-status[data-state=pending]::before { content: "\f017"; color: #ffd48a; }
+#draft-status[data-state=busy]::before { content: "\f2f1"; }
+#draft-status[data-state=error] { color: #ffb4bc; }
+#draft-status[data-state=error]::before { content: "\f071"; color: inherit; }
+#draft-status[data-state=error] + #save-draft { color: #08231b; background: var(--mint); border-color: transparent; }
 #save-draft { white-space: nowrap; padding: .48rem .85rem; font-size: .85rem; }
 #portfolio-form { margin: 0; padding: clamp(1rem,2vw,2rem); }
 #portfolio-form .design-panel { background: none; padding: 0; border: 0; }

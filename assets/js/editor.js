@@ -1,5 +1,6 @@
 const workspace = document.querySelector('.editor');
 const fields = document.querySelector('.fields');
+const saveLine = document.querySelector('.save-line');
 const steps = [...document.querySelectorAll('#section-list button')];
 const previewButton = byId('preview-button');
 const preview = byId('preview-section');
@@ -11,8 +12,11 @@ function setPreview(expanded) {
   previewButton.querySelector('span').textContent = expanded ? 'Edit' : 'Preview';
   previewButton.querySelector('i').className = expanded ? 'fa-solid fa-pen' : 'fa-regular fa-eye';
   if (expanded) {
+    preview.append(saveLine);
     preview.focus({ preventScroll: true });
     preview.querySelector('.canvas').scrollTop = 0;
+  } else if (saveLine.parentElement !== fields) {
+    fields.prepend(saveLine);
   }
 }
 
@@ -58,7 +62,7 @@ function offerDesign(draft) {
   if (!draft) {
     byId('templateSelector').value = requested;
     generatePreview();
-    byId('draft-status').textContent = designNames[requested] + ' selected. Autosave on';
+    showDraftStatus(designNames[requested] + ' selected. Autosave on');
     return;
   }
   clearDesignLink();
