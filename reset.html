@@ -17,56 +17,42 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="assets/css/account.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
     <link rel="stylesheet" href="assets/css/shared.css">
   </head>
   <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black">
-      <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <img
-            src="assets/images/logo.png"
-            alt="Portfolio Maker home"
-            srcset=""
-            class="logo"
-          />
-        </a>
-      </div>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html"><img src="assets/images/logo.png" alt="Portfolio Maker home"></a>
+      <a href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to home</a>
     </nav>
-    <form id="resetForm">
-      <div class="mb-3 position-relative">
-        <label for="password" class="form-label">New Password</label>
-        <input
-          type="password"
-          class="form-control"
-          id="password"
-          placeholder="At least 6 characters"
-          autocomplete="new-password"
-          minlength="6"
-          required
-          style="padding-right: 2.5rem"
-        />
-        <button
-          type="button"
-          class="btn btn-sm btn-link position-absolute end-0 top-0 h-100 d-flex align-items-center me-2 p-0"
-          style="color: #888"
-          aria-label="Toggle password visibility"
-        >
-          <i class="fa fa-eye" aria-hidden="true"></i>
-        </button>
-        <div class="invalid-feedback">Please enter a new password.</div>
-      </div>
-      <button type="submit" class="btn btn-dark">Reset Password</button>
-    </form>
-    <div id="resetMsg" class="mt-2" role="status"></div>
-    <div class="text-center mt-3">
-      <a href="forgot.html" class="btn btn-link text-warning" id="retry" hidden>Request a new link</a>
-      <a href="login.html" class="btn btn-link text-warning">← Back to Login</a>
-    </div>
+    <main class="recovery">
+      <section class="panel" aria-labelledby="heading">
+        <i class="badge-icon fa-solid fa-lock" aria-hidden="true"></i>
+        <h1 id="heading">Set a new password</h1>
+        <p class="subtitle">Choose a password you haven’t used before.</p>
+        <form id="resetForm">
+          <div class="field">
+            <label for="password">New password</label>
+            <input id="password" class="form-control" type="password" autocomplete="new-password"
+              placeholder="At least 6 characters" minlength="6" required aria-describedby="password-hint">
+            <button type="button" class="reveal" aria-label="Toggle password visibility" aria-controls="password" aria-pressed="false">
+              <i class="fa fa-eye" aria-hidden="true"></i>
+            </button>
+            <div class="invalid-feedback" id="password-hint">Use at least 6 characters.</div>
+          </div>
+          <button type="submit" class="action">Reset password</button>
+        </form>
+        <div id="resetMsg" role="status"></div>
+        <a href="forgot.html" class="action" id="retry" hidden>Request a new link</a>
+        <p class="alternate"><a href="login.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to login</a></p>
+      </section>
+    </main>
     <script src="assets/js/password.js"></script>
     <script>
       const token = new URLSearchParams(location.hash.slice(1)).get("token");
       history.replaceState(null, "", location.pathname);
+      const heading = document.getElementById("heading");
+      const subtitle = document.querySelector(".subtitle");
       const retry = document.getElementById("retry");
       const form = document.getElementById("resetForm");
       const message = document.getElementById("resetMsg");
@@ -74,6 +60,9 @@
       if (!token || !/^[a-f0-9]{64}$/.test(token)) {
         form.hidden = true;
         retry.hidden = false;
+        heading.textContent = "Request a new link";
+        subtitle.hidden = true;
+        message.dataset.state = "error";
         message.textContent = "This link is incomplete or outdated.";
       }
 
@@ -81,6 +70,7 @@
         event.preventDefault();
         const password = document.getElementById("password").value;
         submit.disabled = true;
+        message.dataset.state = "pending";
         message.textContent = "Updating password…";
         try {
           const response = await fetch("/api/reset", {
@@ -90,16 +80,21 @@
           });
           const data = await response.json();
           if (!response.ok || !data.success) {
+            message.dataset.state = "error";
             message.textContent = data.error || "Please try again.";
             retry.hidden = false;
             return;
           }
+          message.dataset.state = "success";
           form.reset();
           form.hidden = true;
           retry.hidden = true;
+          heading.textContent = "Password updated";
+          subtitle.hidden = true;
           message.textContent =
-            "Password updated. You can now log in with your new password.";
+            "You can now log in with your new password.";
         } catch {
+          message.dataset.state = "error";
           message.textContent = "Could not reach the server. Please try again.";
         } finally {
           submit.disabled = false;

@@ -17,34 +17,32 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="assets/css/account.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
     <link rel="stylesheet" href="assets/css/shared.css">
   </head>
   <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black">
-      <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <img
-            src="assets/images/logo.png"
-            alt="Portfolio Maker home"
-            srcset=""
-            class="logo"
-          />
-        </a>
-      </div>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html"><img src="assets/images/logo.png" alt="Portfolio Maker home"></a>
+      <a href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to home</a>
     </nav>
-    <form id="forgotForm">
-      <div class="mb-3">
-        <label for="email" class="form-label">Enter your email</label>
-        <input type="email" class="form-control" id="email" autocomplete="email" required />
-        <div class="invalid-feedback">Please enter your email.</div>
-      </div>
-      <button type="submit" class="btn btn-dark">Send Reset Link</button>
-    </form>
-    <div id="forgotMsg" class="mt-2" role="status"></div>
-    <div class="text-center mt-3">
-      <a href="login.html" class="btn btn-link text-warning">← Back to Login</a>
-    </div>
+    <main class="recovery">
+      <section class="panel" aria-labelledby="heading">
+        <i class="badge-icon fa-solid fa-key" aria-hidden="true"></i>
+        <h1 id="heading">Forgot password?</h1>
+        <p class="subtitle">Enter the email you used to sign up. We’ll send a reset link that works for 15 minutes.</p>
+        <form id="forgotForm">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" class="form-control" type="email" autocomplete="email"
+              placeholder="you@example.com" required aria-describedby="email-hint">
+            <div class="invalid-feedback" id="email-hint">Enter a valid email address.</div>
+          </div>
+          <button type="submit" class="action">Send reset link</button>
+        </form>
+        <div id="forgotMsg" role="status"></div>
+        <p class="alternate"><a href="login.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to login</a></p>
+      </section>
+    </main>
     <script>
       const form = document.getElementById("forgotForm");
       const message = document.getElementById("forgotMsg");
@@ -54,6 +52,7 @@
         event.preventDefault();
         const email = document.getElementById("email").value.trim();
         submit.disabled = true;
+        message.dataset.state = "pending";
         message.textContent = "Requesting a reset link…";
         try {
           const response = await fetch("/api/forgot", {
@@ -63,13 +62,16 @@
           });
           const data = await response.json();
           if (!response.ok || !data.success) {
+            message.dataset.state = "error";
             message.textContent = data.error || "Please try again.";
             return;
           }
+          message.dataset.state = "success";
           form.reset();
           message.textContent =
             "If an account matches that email, you’ll receive a link valid for 15 minutes.";
         } catch {
+          message.dataset.state = "error";
           message.textContent = "Could not reach the server. Please try again.";
         } finally {
           submit.disabled = false;

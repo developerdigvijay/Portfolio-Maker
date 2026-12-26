@@ -19,8 +19,13 @@ test('frontend scripts parse and local links and assets resolve', () => {
         if (target.startsWith('#')) {
           assert.ok(source.includes('id="' + target.slice(1) + '"'), file + ' ' + target);
         } else {
-          const asset = target.startsWith('/') ? path.join(root, target) : path.resolve(dir, target);
+          const [pathname, fragment] = target.split('#');
+          const asset = pathname.startsWith('/') ? path.join(root, pathname) : path.resolve(dir, pathname);
           assert.ok(fs.existsSync(asset), file + ' ' + target);
+          if (fragment) {
+            const destination = fs.readFileSync(asset, 'utf8');
+            assert.ok(destination.includes('id="' + fragment + '"'), file + ' ' + target);
+          }
         }
       }
     }
