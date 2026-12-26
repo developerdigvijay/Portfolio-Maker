@@ -1,53 +1,122 @@
-body { background: #111; color: white; min-height: 100vh; }
-.login-outer, .register-outer {
-  min-height: calc(100vh - 76px);
+body {
+  --mint: #80f3ce;
+  --line: #ffffff20;
+  --muted: #afbdc8;
+  min-height: 100vh;
+  color: #f7fafb;
+  background: radial-gradient(ellipse at 28% 35%, #112724, transparent 48%), #0b1015;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+body :focus-visible { outline-color: var(--mint) !important; }
+.navbar.bg-black { background: #0b1015 !important; border-bottom: 1px solid var(--line); padding-block: .85rem; }
+.navbar .navbar-brand img { height: 41px; }
+.navbar .nav-link { color: #ccd4dc; font-weight: 500; }
+.navbar .nav-link:hover { color: var(--mint); }
+main, .navbar .container { width: min(1180px,90%); margin-inline: auto; max-width: none; padding-inline: 0; }
+main { padding-block: clamp(2rem, 6vh, 4.5rem); overflow-wrap: anywhere; }
+.eyebrow {
+  color: var(--mint);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  margin-bottom: .65rem;
+}
+.eyebrow::before { content: ""; display: inline-block; vertical-align: middle; width: 2rem; height: 2px; background: currentColor; margin-right: .75rem; }
+.welcome, .card-titlebar, .portfolio-actions, .identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.welcome { margin-bottom: 2rem; }
+h1 { font-size: clamp(2.4rem, 4.2vw, 4rem); font-weight: 700; letter-spacing: -.055em; margin: 0; }
+h1 em { font: italic 1.07em Georgia,serif; color: var(--mint); }
+.session { flex: none; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.session i { margin-right: .35rem; }
+.workspace { display: grid; grid-template-columns: minmax(0,1.75fr) minmax(340px,1fr); gap: 1.6rem; align-items: start; }
+.panel {
+  --pad: clamp(1.25rem, 2vw, 2rem);
+  background: #131d24;
+  border: 1px solid #304049;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 1rem 3rem #0002;
+}
+.panel > h2, .card-titlebar h2 { font-size: 1.25rem; font-weight: 650; letter-spacing: -.025em; margin: 0; }
+.card-titlebar, .portfolio-actions { padding: 1.35rem var(--pad); }
+#draft-badge { background: #1c3936; color: var(--mint); border-radius: 2rem; padding: .3rem .8rem; font-size: .8rem; font-weight: 600; }
+.stage {
+  background: radial-gradient(#80f3ce23 1px,transparent 1px) 0 0 / 20px 20px, radial-gradient(ellipse at center,#20483f,#0c171d);
+  padding: var(--pad);
+  border-block: 1px solid var(--line);
   display: grid;
+  grid-template-columns: minmax(0,1fr);
   place-items: center;
-  padding-block: 1.5rem;
+  min-height: clamp(18rem, 29vw, 24rem);
+  max-height: 29rem;
+  overflow: auto;
+  scrollbar-color: #46626b transparent;
 }
-.login-container, .register-container, #forgotForm, #resetForm, .profile-container {
-  width: 100%;
-  max-width: 400px;
-  margin-inline: auto;
-  padding: clamp(1.25rem, 6vw, 2rem);
-  background: #181a1b;
-  border-radius: 12px;
-  box-shadow: 0 4px 24px #0009;
+.stage:focus-visible { outline-offset: -3px; }
+#draft-message { text-align: center; max-width: 20rem; color: #d6e5eb; margin: 0; }
+.samples { position: relative; width: min(90%, 490px); aspect-ratio: 1.65; }
+.samples img { width: 81%; aspect-ratio: 2; object-fit: cover; object-position: top; position: absolute; border-radius: .65rem; box-shadow: 0 1rem 2rem #0005; }
+.samples img:first-child { transform: rotate(8deg); top: 5%; right: 0; }
+.samples img:nth-child(2) { transform: rotate(-6deg); left: 2%; top: 10%; }
+.samples img:last-child { top: 28%; left: 10%; }
+#portfolio-output { width: 100%; font-size: .82rem; }
+#portfolio-output article { overflow: hidden; }
+#portfolio-output :is(.left-panel,.right-panel,.template3-card) { padding: 1.5em; }
+#portfolio-output #preview-name { font-size: 1.55em; }
+#portfolio-output h5 { font-size: 1.2em; font-weight: 600; }
+#portfolio-output #preview-img { border-radius: 50%; max-width: 100%; width: 6em; height: auto; }
+#portfolio-output #preview-skills { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; }
+#portfolio-output #preview-skills li { background: #edf1f4; color: #28303a; padding: .25em .65em; border-radius: 1rem; margin: 0; min-width: 0; }
+#portfolio-output :is(#preview-about,#preview-address,li div) { white-space: pre-line; }
+.portfolio-actions h3 { font-size: 1.1rem; font-weight: 650; margin-bottom: .25rem; }
+.portfolio-actions p, .identity p { margin: 0; color: var(--muted); font-size: .91rem; }
+.primary, .secondary {
+  border-radius: .65rem;
+  padding: .75rem 1.1rem;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: .94rem;
 }
-.register-container { max-width: 450px; }
-#forgotForm, #resetForm { margin-top: 2rem; }
-.form-control, .form-check-input { background-color: #181a1b; border-color: #73777a; color: white; }
-.form-control:focus { background-color: #222; color: white; border-color: white; box-shadow: none; }
-.form-control::placeholder { color: #b8bdc1; }
-.form-label { font-weight: 500; }
-.btn-dark { background-color: #efefef; color: #181a1b; width: 100%; font-weight: 600; border-radius: 25px; }
-.btn-dark:hover, .btn-dark:focus { background-color: #ffda6a; color: #181a1b; }
-.text-muted, .text-muted a { color: #c9cdd0 !important; }
-.text-muted a:hover { text-decoration: underline; }
-.invalid-feedback, .text-danger { color: #ffadb5 !important; }
-#forgotMsg, #resetMsg {
-  color: #ffda6a;
-  font-weight: 600;
-  max-width: 400px;
-  margin-inline: auto;
-  padding-inline: 1rem;
-  text-align: center;
+.primary { background: var(--mint); color: #09261f; flex: none; text-align: center; }
+.primary::after { content: "\f061"; font: 900 .88em "Font Awesome 6 Free"; margin-left: .75rem; }
+.primary:hover { background: #b1ffe7; color: #09261f; }
+.secondary { color: white; border: 1px solid #54636f; background: transparent; padding-block: .6rem; }
+.secondary:hover { color: var(--mint); border-color: var(--mint); }
+button:disabled { opacity: .65; cursor: wait; }
+.settings { padding: 1.5rem var(--pad) 0; }
+.identity { justify-content: start; margin-block: 1.5rem; }
+#initials { flex: none; display: grid; place-items: center; width: 3.1rem; aspect-ratio: 1; border-radius: 50%; color: var(--mint); background: #1c3936; font-weight: 700; font-size: 1.15rem; }
+#profilePageUserEmail { font-weight: 600; margin-bottom: .15rem; }
+.settings form { padding-bottom: 1.3rem; }
+#name-form, details { border-top: 1px solid var(--line); }
+#name-form { padding-top: 1.3rem; }
+label { font-weight: 550; font-size: .92rem; }
+.form-control { color: white; background: #0b1319; border: 1px solid #465662; padding: .7rem .9rem; border-radius: .65rem; margin: .5rem 0 1rem; }
+.form-control:focus { color: white; background: #0b1319; box-shadow: none; border-color: var(--mint); }
+.settings [role=status]:not(:empty) { color: var(--mint); margin-top: .7rem; }
+.settings [data-error=true]:not(:empty), .danger-zone summary { color: #ffadb5; }
+summary { list-style: none; font-weight: 600; padding-block: 1.25rem; }
+summary::-webkit-details-marker { display: none; }
+summary i { margin-right: .75rem; }
+summary::after { content: "\f078"; font: 900 .8rem "Font Awesome 6 Free"; float: right; margin-top: .3rem; }
+details[open] summary::after { transform: rotate(180deg); }
+.danger-zone[open] { padding-bottom: 1.35rem; }
+@media (max-width: 980px) {
+  .workspace { grid-template-columns: minmax(0,1fr); }
+  main { max-width: 710px; }
 }
-button[aria-label="Toggle password visibility"] {
-  top: 2rem !important;
-  height: 38px !important;
-  width: 2rem;
-  justify-content: center;
-  color: #e1e5e8 !important;
+@media (max-width: 767px) {
+  .cv-layout { flex-direction: column; }
+  .welcome { flex-direction: column; align-items: start; margin-bottom: 1.4rem; gap: .55rem; }
+  .stage { min-height: 12rem; max-height: clamp(13rem, 36svh, 23rem); }
+  .portfolio-actions { flex-direction: column; align-items: stretch; }
+  .card-titlebar h2 { font-size: 1.08rem; }
+  #draft-badge { padding-inline: .55rem; }
+  .panel { --pad: 1rem; }
 }
-
-.profile-container {
-  max-width: 500px;
-  margin: 3rem auto;
-  overflow-wrap: anywhere;
-}
-#account-details > :is(section, form, details) { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #454b50; }
-#account-details .danger-zone { border-color: #ac4551; color: #ffc6cc; }
-#account-details [role=status] { color: #ffda6a; }
-
-.was-validated .position-relative input.form-control { background-image: none; }

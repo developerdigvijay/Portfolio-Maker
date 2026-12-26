@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profile - Portfolio Maker</title>
+    <title>Dashboard | Portfolio Maker</title>
     <link
       rel="shortcut icon"
       href="assets/images/favicon.ico"
@@ -17,6 +17,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     />
+    <link rel="stylesheet" href="assets/css/templates.css">
     <link rel="stylesheet" href="assets/css/account.css">
     <link rel="stylesheet" href="assets/css/shared.css">
   </head>
@@ -91,43 +92,79 @@
       </div>
     </nav>
 
-    <main class="profile-container" aria-busy="true">
-      <h1 id="profilePageUserName" class="h3">Opening your account…</h1>
-      <p id="profilePageUserEmail"></p>
+    <main aria-busy="true">
+      <p class="eyebrow">Dashboard</p>
+      <p id="loading" role="status">Opening your account…</p>
       <div id="account-details" hidden>
-        <p class="small text-muted">Joined <span id="joiningDate"></span> · Session <span id="sessionTime"></span></p>
-        <section>
-          <h2 class="h5">Your portfolio</h2>
-          <p id="draft-summary"></p>
-          <a class="btn btn-warning" id="continue" href="form.html">Open editor</a>
-        </section>
-        <form id="name-form">
-          <label class="form-label" for="account-name">Display name</label>
-          <input class="form-control mb-3" id="account-name" autocomplete="name" required maxlength="100">
-          <button class="btn btn-outline-light">Save name</button>
-          <div class="mt-2" role="status"></div>
-        </form>
-        <details>
-          <summary>Change password</summary>
-          <form id="password-form" class="mt-3">
-            <label class="form-label" for="current">Current password</label>
-            <input class="form-control mb-3" type="password" id="current" autocomplete="current-password" required>
-            <label class="form-label" for="new-password">New password (at least 6 characters)</label>
-            <input class="form-control mb-3" type="password" id="new-password" autocomplete="new-password" required minlength="6">
-            <button class="btn btn-outline-light">Update password</button>
-            <div class="mt-2" role="status"></div>
-          </form>
-        </details>
-        <section class="danger-zone">
-          <h2 class="h5">Danger zone</h2>
-          <p>This permanently removes your account and saved portfolio.</p>
-          <button class="btn btn-danger" id="deleteAccountBtn">Delete account</button>
-          <div class="mt-2" role="status"></div>
-        </section>
+        <header class="welcome">
+          <h1>Welcome, <em id="profilePageUserName"></em></h1>
+          <span class="session"><i class="fa-regular fa-clock" aria-hidden="true"></i> Session <span id="sessionTime"></span></span>
+        </header>
+        <div class="workspace">
+          <section class="portfolio panel" aria-labelledby="portfolio-heading">
+            <div class="card-titlebar">
+              <h2 id="portfolio-heading">Your portfolio</h2>
+              <span id="draft-badge" hidden>Saved draft</span>
+            </div>
+            <div class="stage" role="region" aria-label="Portfolio preview">
+              <div id="portfolio-output" hidden></div>
+              <div class="samples" hidden>
+                <img src="assets/images/design-3.png" alt="">
+                <img src="assets/images/design-2.png" alt="">
+                <img src="assets/images/design-1.png" alt="">
+              </div>
+              <p id="draft-message" role="status">Loading portfolio…</p>
+            </div>
+            <div class="portfolio-actions">
+              <div>
+                <h3 id="draft-title">Portfolio editor</h3>
+                <p id="draft-summary"></p>
+              </div>
+              <a class="primary" id="continue" href="form.html">Open editor</a>
+            </div>
+          </section>
+
+          <section class="settings panel" aria-labelledby="settings-heading">
+            <h2 id="settings-heading">Account settings</h2>
+            <div class="identity">
+              <span id="initials" aria-hidden="true"></span>
+              <div>
+                <div id="profilePageUserEmail"></div>
+                <p>Joined <span id="joiningDate"></span></p>
+              </div>
+            </div>
+            <form id="name-form">
+              <label for="account-name">Display name</label>
+              <input class="form-control" id="account-name" autocomplete="name" required maxlength="100">
+              <button class="secondary">Save name</button>
+              <div role="status"></div>
+            </form>
+            <details>
+              <summary><i class="fa-solid fa-lock" aria-hidden="true"></i>Change password</summary>
+              <form id="password-form">
+                <label for="current">Current password</label>
+                <input class="form-control" type="password" id="current" autocomplete="current-password" required>
+                <label for="new-password">New password (at least 6 characters)</label>
+                <input class="form-control" type="password" id="new-password" autocomplete="new-password" required minlength="6">
+                <button class="secondary">Update password</button>
+                <div role="status"></div>
+              </form>
+            </details>
+            <details class="danger-zone">
+              <summary><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete account</summary>
+              <p>This permanently removes your account and saved portfolio.</p>
+              <button class="btn btn-danger" id="deleteAccountBtn">Delete account</button>
+              <div role="status"></div>
+            </details>
+          </section>
+        </div>
       </div>
     </main>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/templates.js"></script>
+    <script src="assets/js/portfolio.js"></script>
     <script src="assets/js/profile.js"></script>
   </body>
 </html>

@@ -1,4 +1,4 @@
-// Only fixed design markup belongs here. User values are assigned as text in script.js.
+// Only fixed design markup belongs here. User values are assigned as text in portfolio.js.
 const portfolioSections = {
   about: ['About me', 'user'],
   education: ['Education', 'graduation-cap'],

@@ -104,18 +104,8 @@ async function saveDraft() {
 }
 
 function updateProfileImage() {
-  const container = byId('preview-img-container');
-  container.replaceChildren();
-  container.hidden = !photo;
-  container.style.display = '';
   byId('remove-photo').hidden = !photo;
-  if (!photo) return;
-  const img = new Image(120, 120);
-  img.id = 'preview-img';
-  img.alt = 'Profile';
-  img.className = 'mb-3';
-  img.src = photo;
-  container.append(img);
+  renderPhoto(photo);
 }
 
 byId('profileImg').addEventListener('change', async event => {
