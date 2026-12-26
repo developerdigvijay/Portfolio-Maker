@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>reset</title>
+    <title>Reset Password - Portfolio Maker</title>
     <link
       rel="shortcut icon"
       href="assets/images/favicon.ico"
@@ -39,6 +39,9 @@
         border: 1px solid #444;
         color: #fff; /* Ensure text is white */
       }
+      .form-control::placeholder {
+        color: #b8bdc1;
+      }
       .form-control:focus {
         box-shadow: 0 0 0 2px #ffc107;
         border-color: #fff;
@@ -50,7 +53,7 @@
       }
       .btn-dark {
         background-color: #444;
-        color: #181a1b;
+        color: #fff;
       }
       .btn-dark:hover {
         background-color: #555;
@@ -59,6 +62,10 @@
       #resetMsg {
         color: #ffc107;
         font-weight: bold;
+        max-width: 400px;
+        margin-inline: auto;
+        padding-inline: 1rem;
+        text-align: center;
       }
       .navbar {
         margin-bottom: 2rem;
@@ -87,14 +94,16 @@
         </a>
       </div>
     </nav>
-    <form id="resetForm" novalidate>
+    <form id="resetForm">
       <div class="mb-3 position-relative">
         <label for="password" class="form-label">New Password</label>
         <input
           type="password"
           class="form-control"
           id="password"
-          placeholder="Enter new password"
+          placeholder="At least 6 characters"
+          autocomplete="new-password"
+          minlength="6"
           required
           style="padding-right: 2.5rem"
         />
@@ -112,8 +121,9 @@
       </div>
       <button type="submit" class="btn btn-dark">Reset Password</button>
     </form>
-    <div id="resetMsg" class="mt-2"></div>
+    <div id="resetMsg" class="mt-2" role="status"></div>
     <div class="text-center mt-3">
+      <a href="forgot.html" class="btn btn-link text-warning" id="retry" hidden>Request a new link</a>
       <a href="login.html" class="btn btn-link text-warning">← Back to Login</a>
     </div>
     <script>
@@ -130,40 +140,46 @@
           icon.classList.add("fa-eye");
         }
       }
-      const urlParams = new URLSearchParams(window.location.search);
-      const email = urlParams.get("email");
-      const token = urlParams.get("token");
-      document
-        .getElementById("resetForm")
-        .addEventListener("submit", function (e) {
-          e.preventDefault();
-          const password = document.getElementById("password").value;
-          const resetMsg = document.getElementById("resetMsg");
-          resetMsg.textContent = "";
-          fetch("/api/reset", {
+      const token = new URLSearchParams(location.hash.slice(1)).get("token");
+      history.replaceState(null, "", location.pathname);
+      const retry = document.getElementById("retry");
+      const form = document.getElementById("resetForm");
+      const message = document.getElementById("resetMsg");
+      const submit = form.querySelector('[type="submit"]');
+      if (!token || !/^[a-f0-9]{64}$/.test(token)) {
+        form.hidden = true;
+        retry.hidden = false;
+        message.textContent = "This link is incomplete or outdated.";
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const password = document.getElementById("password").value;
+        submit.disabled = true;
+        message.textContent = "Updating password…";
+        try {
+          const response = await fetch("/api/reset", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, token, password }),
-          })
-            .then((res) => res.json())
-            .then((data) => {
-              if (data.success) {
-                resetMsg.innerHTML =
-                  '<span class="text-success">Password has been successfully reset.</span> <a href="login.html" class="btn btn-link text-warning">Log in now</a>';
-                document.getElementById("resetForm").reset();
-              } else if (data.error) {
-                resetMsg.innerHTML =
-                  '<span class="text-danger">' + data.error + "</span>";
-              } else {
-                resetMsg.innerHTML =
-                  '<span class="text-danger">An unexpected error occurred.</span>';
-              }
-            })
-            .catch(() => {
-              resetMsg.innerHTML =
-                '<span class="text-danger">An error occurred. Please try again.</span>';
-            });
-        });
+            body: JSON.stringify({ token, password }),
+          });
+          const data = await response.json();
+          if (!response.ok || !data.success) {
+            message.textContent = data.error || "Please try again.";
+            retry.hidden = false;
+            return;
+          }
+          form.reset();
+          form.hidden = true;
+          retry.hidden = true;
+          message.textContent =
+            "Password updated. You can now log in with your new password.";
+        } catch {
+          message.textContent = "Could not reach the server. Please try again.";
+        } finally {
+          submit.disabled = false;
+        }
+      });
     </script>
   </body>
 </html>

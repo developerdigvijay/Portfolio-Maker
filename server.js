@@ -4,7 +4,7 @@ const mongoose = require('mongoose');
 const session = require('express-session');
 const MongoStore = require('connect-mongo');
 const bcrypt = require('bcryptjs');
-const nodemailer = require('nodemailer');
+const { installRecovery, recoveryMail } = require('./recovery');
 const path = require('path');
 
 const app = express();
@@ -21,7 +21,7 @@ const userSchema = new mongoose.Schema({
   name: String,
   email: { type: String, unique: true },
   password: String,
-  resetToken: String,
+  resetTokenHash: String,
   resetTokenExpiry: Date,
 }, { timestamps: true }); // adds createdAt and updatedAt
 const User = mongoose.model('User', userSchema);
@@ -113,42 +113,7 @@ app.get('/api/user', async (req, res) => {
   });
 });
 
-// Forgot Password (send reset link)
-app.post('/api/forgot', async (req, res) => {
-  const { email } = req.body;
-// Reset password: verify token and set new password
-  const user = await User.findOne({ email });
-  if (!user) return res.status(400).json({ error: 'No user with that email.' });
-  const token = Math.random().toString(36).substr(2);
-  user.resetToken = token;
-  user.resetTokenExpiry = Date.now() + 1000 * 60 * 15; // 15 min
-  await user.save();
-
-  // For demo: just return the reset link in response (replace with nodemailer in production)
-  res.json({ success: true, resetLink: `http://localhost:${PORT}/reset.html?token=${token}&email=${email}` });
-});
-
-// Reset Password
-app.post('/api/reset', async (req, res) => {
-  let { email, token, password } = req.body;
-  if (!email || !token || !password) return res.status(400).json({ error: 'Missing required fields.' });
-  email = email.trim().toLowerCase();
-  token = token.trim();
-  // Find user by email and case-insensitive token, and check expiry
-  const user = await User.findOne({
-// Protect main form page (only logged-in users)
-    email,
-    resetToken: { $regex: new RegExp('^' + token + '$', 'i') },
-    resetTokenExpiry: { $gt: Date.now() }
-  });
-// Delete account route
-  if (!user) return res.status(400).json({ error: 'Invalid or expired token.' });
-  user.password = await bcrypt.hash(password, 10);
-  user.resetToken = undefined;
-  user.resetTokenExpiry = undefined;
-  await user.save();
-  res.json({ success: true });
-});
+installRecovery(app, User, recoveryMail(process.env));
 
 // Protect main form/page
 app.get('/form.html', requireAuth, (req, res) => {

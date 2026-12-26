@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>forgot</title>
+    <title>Forgot Password - Portfolio Maker</title>
     <link
       rel="shortcut icon"
       href="assets/images/favicon.ico"
@@ -49,7 +49,7 @@
       }
       .btn-dark {
         background-color: #444;
-        color: #181a1b;
+        color: #fff;
       }
       .btn-dark:hover {
         background-color: #555;
@@ -58,6 +58,10 @@
       #forgotMsg {
         color: #ffc107;
         font-weight: bold;
+        max-width: 400px;
+        margin-inline: auto;
+        padding-inline: 1rem;
+        text-align: center;
       }
       .navbar {
         margin-bottom: 2rem;
@@ -82,41 +86,48 @@
         </a>
       </div>
     </nav>
-    <form id="forgotForm" novalidate>
+    <form id="forgotForm">
       <div class="mb-3">
         <label for="email" class="form-label">Enter your email</label>
-        <input type="email" class="form-control" id="email" required />
+        <input type="email" class="form-control" id="email" autocomplete="email" required />
         <div class="invalid-feedback">Please enter your email.</div>
       </div>
       <button type="submit" class="btn btn-dark">Send Reset Link</button>
     </form>
-    <div id="forgotMsg" class="mt-2"></div>
+    <div id="forgotMsg" class="mt-2" role="status"></div>
     <div class="text-center mt-3">
       <a href="login.html" class="btn btn-link text-warning">← Back to Login</a>
     </div>
     <script>
-      document
-        .getElementById("forgotForm")
-        .addEventListener("submit", function (e) {
-          e.preventDefault();
-          const email = document.getElementById("email").value.trim();
-          fetch("/api/forgot", {
+      const form = document.getElementById("forgotForm");
+      const message = document.getElementById("forgotMsg");
+      const submit = form.querySelector('[type="submit"]');
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const email = document.getElementById("email").value.trim();
+        submit.disabled = true;
+        message.textContent = "Requesting a reset link…";
+        try {
+          const response = await fetch("/api/forgot", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email }),
-          })
-            .then((res) => res.json())
-            .then((data) => {
-              if (data.success) {
-                document.getElementById(
-                  "forgotMsg"
-                ).innerHTML = `Reset link: <a href="${data.resetLink}">${data.resetLink}</a>`;
-              } else {
-                document.getElementById("forgotMsg").textContent =
-                  data.error || "Error sending reset link.";
-              }
-            });
-        });
+          });
+          const data = await response.json();
+          if (!response.ok || !data.success) {
+            message.textContent = data.error || "Please try again.";
+            return;
+          }
+          form.reset();
+          message.textContent =
+            "If an account matches that email, you’ll receive a link valid for 15 minutes.";
+        } catch {
+          message.textContent = "Could not reach the server. Please try again.";
+        } finally {
+          submit.disabled = false;
+        }
+      });
     </script>
   </body>
 </html>
