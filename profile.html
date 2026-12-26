@@ -17,50 +17,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     />
-    <style>
-      body {
-        background-color: #111;
-        color: #fff;
-        min-height: 90vh;
-      }
-      .profile-container {
-        max-width: 500px;
-        margin: 3rem auto;
-        background: #181a1b;
-        border-radius: 12px;
-        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
-        padding: 2rem;
-      }
-      .profile-header {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-bottom: 2rem;
-      }
-      .profile-header i {
-        font-size: 2.5rem;
-        color: #fff;
-      }
-      .profile-name {
-        font-size: 1.5rem;
-        font-weight: bold;
-      }
-      .btn-change-password {
-        background: #fff;
-        color: #181a1b;
-        font-weight: 600;
-        border: none;
-        border-radius: 25px;
-        padding: 0.5rem 1.5rem;
-        margin-top: 1.5rem;
-        transition: background 0.2s, color 0.2s;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      }
-      .btn-change-password:hover {
-        background: #222;
-        color: #fff;
-      }
-    </style>
+    <link rel="stylesheet" href="assets/css/account.css">
     <link rel="stylesheet" href="assets/css/shared.css">
   </head>
   <body>
@@ -72,7 +29,6 @@
             src="assets/images/logo.png"
             alt="Portfolio Maker home"
             class="logo"
-            style="height: 50px; width: auto"
           />
         </a>
         <button
@@ -218,13 +174,10 @@
         ?.addEventListener("click", clearSessionTime);
 
       // Fetch user info for profile page
-      fetch("/api/user")
-        .then((res) => {
-          if (!res.ok) throw new Error("Network response was not ok");
-          return res.json();
-        })
+      currentUser
         .then((data) => {
-          if (data && data.authenticated) {
+          if (!data) return;
+          if (data.authenticated) {
             document.getElementById("profilePageUserName").textContent =
               data.name || "";
             if (data.email) {

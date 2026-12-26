@@ -1,0 +1,65 @@
+body { background: #111; color: white; min-height: 100vh; }
+.login-outer, .register-outer {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  place-items: center;
+  padding-block: 1.5rem;
+}
+.login-container, .register-container, #forgotForm, #resetForm, .profile-container {
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 6vw, 2rem);
+  background: #181a1b;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px #0009;
+}
+.register-container { max-width: 450px; }
+#forgotForm, #resetForm { margin-top: 2rem; }
+.form-control, .form-check-input { background-color: #181a1b; border-color: #73777a; color: white; }
+.form-control:focus { background-color: #222; color: white; border-color: white; box-shadow: none; }
+.form-control::placeholder { color: #b8bdc1; }
+.form-label { font-weight: 500; }
+.btn-dark { background-color: #efefef; color: #181a1b; width: 100%; font-weight: 600; border-radius: 25px; }
+.btn-dark:hover, .btn-dark:focus { background-color: #ffda6a; color: #181a1b; }
+.text-muted, .text-muted a { color: #c9cdd0 !important; }
+.text-muted a:hover { text-decoration: underline; }
+.invalid-feedback, .text-danger { color: #ffadb5 !important; }
+#forgotMsg, #resetMsg {
+  color: #ffda6a;
+  font-weight: 600;
+  max-width: 400px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  text-align: center;
+}
+button[aria-label="Toggle password visibility"] {
+  top: 2rem !important;
+  height: 38px !important;
+  width: 2rem;
+  justify-content: center;
+  color: #e1e5e8 !important;
+}
+
+.profile-container {
+  max-width: 500px;
+  margin: 3rem auto;
+  background: #181a1b;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+  padding: 2rem;
+}
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.profile-header i {
+  font-size: 2.5rem;
+  color: #fff;
+}
+.profile-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+}

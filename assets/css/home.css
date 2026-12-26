@@ -1,0 +1,119 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+body {
+  background-color: #111;
+  color: white;
+}
+.hero {
+  /* background: linear-gradient(to right, #1a1a1a, #2c2c2c); */
+  background-image: url("../images/hero-bg.svg");
+  background-size: cover;
+  background-position: center;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 1rem;
+}
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+.card {
+  background-image: url("../images/wave-card-bg.svg");
+  background-position: center;
+  background-size: cover;
+  background-color: #1e1e1e;
+  border: none;
+  color: white;
+}
+.card-title {
+  font-weight: bold;
+}
+.btn-custom {
+  background-color: white;
+  color: black;
+  font-weight: 600;
+}
+.template-img {
+  border-radius: 10px;
+  max-width: 100%;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.template-img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 32px rgba(53, 188, 251, 0.18),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+footer a {
+  color: #aaa;
+  text-decoration: none;
+  margin: 0 10px;
+}
+footer a:hover {
+  color: white;
+}
+
+/* button */
+/* From Uiverse.io by SalladShooter */
+.button {
+  cursor: pointer;
+  padding: 1em;
+  font-size: 1em;
+  width: auto;
+  aspect-ratio: 1/0.25;
+  color: white;
+  background: #212121;
+  background-size: cover;
+  background-blend-mode: overlay;
+  border-radius: 0.5em;
+  outline: 0.1em solid #353535;
+  border: 0;
+  box-shadow: 0 0 1em 1em rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    outline 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 1em 0.45em rgba(0, 0, 0, 0.1);
+  background: radial-gradient(
+    circle at bottom,
+    rgba(50, 100, 180, 0.5) 10%,
+    #212121 70%
+  );
+  outline: 0;
+}
+
+.icon {
+  fill: white;
+  width: 1em;
+  aspect-ratio: 1;
+  top: 0;
+  left: 0;
+  margin: auto;
+  transform: translate(-35%, 10%);
+}
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  background-color: #000 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+#contact {
+  background-image: url("../images/hero-bg.svg");
+  /* background-image: url("../images/hero-bg.svg"); */
+  background-size: cover;
+  background-position: center;
+  /* min-height: 500px; */
+}

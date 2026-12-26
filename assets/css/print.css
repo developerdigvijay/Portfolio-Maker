@@ -1,0 +1,37 @@
+@page { size: A4; margin: 13mm; }
+
+@media print {
+  body.bg-dark { background: white !important; }
+  body > nav, main > :not(#preview-section), #preview-section > h2 {
+    display: none !important;
+  }
+  main.container, #preview-section.container, #portfolio-output {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    border: 0 !important;
+  }
+  #portfolio-output, #portfolio-output * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    min-height: 0 !important;
+    box-shadow: none !important;
+  }
+  #portfolio-output .row, #portfolio-output .cv-layout {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: flex-start;
+    margin: 0;
+  }
+  #portfolio-output :is(.col-md-4, .col-md-8) {
+    padding: 3mm !important;
+  }
+  #portfolio-output .col-md-4 { width: 32%; }
+  #portfolio-output .col-md-8 { width: 66%; }
+  #portfolio-output .template3-card { max-width: none !important; }
+  #portfolio-output h5, #portfolio-output .icon-title { break-after: avoid; }
+  #portfolio-output li { break-inside: avoid; }
+  #portfolio-output ul { padding-left: 1.1rem; }
+  #portfolio-output [hidden] { display: none !important; }
+}

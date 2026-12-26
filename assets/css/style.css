@@ -1,6 +1,5 @@
 html { scroll-behavior: smooth; }
 
-
 #preview-img {
   border-radius: 50% !important;
   object-fit: cover;
@@ -25,51 +24,11 @@ html { scroll-behavior: smooth; }
   color: #333;
   border: 1px solid #e0e0e0;
 }
-@page { size: A4; margin: 13mm; }
-
-@media print {
-  body.bg-dark { background: white !important; }
-  body > nav, main > :not(#preview-section), #preview-section > h2 {
-    display: none !important;
-  }
-  main.container, #preview-section.container, #portfolio-output {
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: white !important;
-    border: 0 !important;
-  }
-  #portfolio-output, #portfolio-output * {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-    min-height: 0 !important;
-    box-shadow: none !important;
-  }
-  #portfolio-output .card { border: 0; padding: 0 !important; }
-  #portfolio-output .row, #portfolio-output .cv-layout {
-    display: flex !important;
-    flex-flow: row nowrap !important;
-    align-items: flex-start;
-    margin: 0;
-  }
-  #portfolio-output :is(.col-md-4, .col-md-8) {
-    padding: 3mm !important;
-  }
-  #portfolio-output .col-md-4 { width: 32%; }
-  #portfolio-output .col-md-8 { width: 66%; }
-  #portfolio-output .template3-card { max-width: none !important; }
-  #portfolio-output h5, #portfolio-output .icon-title { break-after: avoid; }
-  #portfolio-output li { break-inside: avoid; }
-  #portfolio-output ul { padding-left: 1.1rem; }
-  #portfolio-output [hidden] { display: none !important; }
-}
-
 @media screen and (max-width: 767px) {
   #portfolio-output { padding: .5rem !important; }
   .cv-layout { flex-direction: column; }
   .cv-layout, .cv-layout > div { min-height: auto !important; }
-  .cv-layout > div, #portfolio-output .card { padding: 1rem !important; }
-  #portfolio-output .border-end { border: 0 !important; }
+  .cv-layout > div { padding: 1rem !important; }
 }
 
 main.editor { max-width: 1060px; }
@@ -105,10 +64,6 @@ main.editor { max-width: 1060px; }
   #draft-status { display: block; margin-top: .5rem; }
 }
 
-.template3-card a, .left-panel a { color: #ffda6a; }
-.template3-section { margin-top: 1.5rem; }
-
-#portfolio-output { overflow-wrap: anywhere; }
 #portfolio-output :is(.row, .cv-layout) > *, #preview-skills li { min-width: 0; max-width: 100%; }
 #preview-about, #preview-address, #portfolio-output li div { white-space: pre-line; }
 

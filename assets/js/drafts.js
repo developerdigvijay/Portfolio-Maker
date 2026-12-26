@@ -152,3 +152,12 @@ window.addEventListener('beforeunload', event => {
   }
 });
 loadDraft();
+
+async function flushDraft() {
+  if (saving || readingPhoto) {
+    statusLine.textContent = 'Please wait for saving to finish before signing out.';
+    return false;
+  }
+  if (dirty) await saveDraft();
+  return !dirty;
+}

@@ -1,36 +1,43 @@
-  // Check authentication and update navbar
-  fetch('/api/user')
-    .then(res => res.json())
-    .then(data => {
-      const userDropdown = document.getElementById("userDropdown");
-      const signupNav = document.getElementById("signupNav");
-      const loginNav = document.getElementById("loginNav");
-      const navbarUserName = document.getElementById("navbarUserName");
-      if (data.authenticated) {
-        // If logged in, show user dropdown and hide signup/login links
-        userDropdown.style.display = "block";
-        signupNav.style.display = "none";
-        loginNav.style.display = "none";
-        navbarUserName.textContent = data.name;
-      } else {
-        // If not logged in, show signup/login links and hide user dropdown
-        userDropdown.style.display = "none";
-        signupNav.style.display = "";
-        loginNav.style.display = "";
-        navbarUserName.textContent = "";
-      }
-    });
+const accountStatus = document.createElement('div');
+accountStatus.className = 'text-center bg-dark text-warning';
+accountStatus.setAttribute('role', 'status');
+document.querySelector('nav').after(accountStatus);
 
-// Handle logout button click
-  // Logout handler
-  document.addEventListener("DOMContentLoaded", function () {
-    const logoutBtn = document.getElementById("logoutBtn");
-    if (logoutBtn) {
-      logoutBtn.addEventListener("click", function(e) {
-        e.preventDefault();
-        // Send logout request to server and redirect to login page
-        fetch('/api/logout', { method: 'POST' })
-          .then(() => window.location.href = '/login.html');
-      });
-    }
+function showAccount(data) {
+  document.getElementById('userDropdown').style.display = data.authenticated ? '' : 'none';
+  for (const id of ['loginNav', 'signupNav']) {
+    document.getElementById(id).hidden = data.authenticated;
+  }
+  document.getElementById('navbarUserName').textContent = data.name || '';
+}
+
+const currentUser = fetch('/api/user', { cache: 'no-store' })
+  .then(response => {
+    if (!response.ok) throw new Error();
+    return response.json();
+  })
+  .then(data => {
+    showAccount(data);
+    return data;
+  })
+  .catch(() => {
+    accountStatus.textContent = 'Could not load your account. Refresh to retry.';
+    return null;
   });
+
+document.getElementById('logoutBtn').addEventListener('click', async event => {
+  event.preventDefault();
+  const button = event.currentTarget;
+  if (button.getAttribute('aria-busy') === 'true') return;
+  button.setAttribute('aria-busy', 'true');
+  try {
+    if (window.flushDraft && !await window.flushDraft()) return;
+    const response = await fetch('/api/logout', { method: 'POST' });
+    if (!response.ok) throw new Error();
+    location.assign('/login.html');
+  } catch {
+    accountStatus.textContent = 'Could not log out. Please retry.';
+  } finally {
+    button.removeAttribute('aria-busy');
+  }
+});
