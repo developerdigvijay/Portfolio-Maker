@@ -5,6 +5,7 @@ const session = require('express-session');
 const MongoStore = require('connect-mongo');
 const bcrypt = require('bcryptjs');
 const { installRecovery, recoveryMail } = require('./recovery');
+const publicFiles = require('./public-files');
 const path = require('path');
 
 const app = express();
@@ -125,7 +126,6 @@ app.get('/form.html', requireAuth, (req, res) => {
 app.delete('/api/delete-account', async (req, res) => {
   if (!req.session.userId) return res.status(401).json({ error: 'Not authenticated.' });
   try {
-// Serve static files (CSS, JS, images, etc.)
     await User.deleteOne({ _id: req.session.userId });
     req.session.destroy(() => {
 // Start the server and listen for requests
@@ -137,13 +137,7 @@ app.delete('/api/delete-account', async (req, res) => {
   }
 });
 
-// Serve landing page at root (should be after all other routes)
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-// Serve static files (should be after the above routes)
-app.use(express.static(path.join(__dirname)));
+app.use(publicFiles);
 
 // Start the server and listen for requests
 app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
