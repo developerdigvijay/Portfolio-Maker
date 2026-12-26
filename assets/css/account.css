@@ -44,12 +44,8 @@ button[aria-label="Toggle password visibility"] {
 .profile-container {
   max-width: 500px;
   margin: 3rem auto;
-  background: #181a1b;
-  border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
-  padding: 2rem;
+  overflow-wrap: anywhere;
 }
-.profile-container { overflow-wrap: anywhere; }
 #account-details > :is(section, form, details) { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #454b50; }
 #account-details .danger-zone { border-color: #ac4551; color: #ffc6cc; }
 #account-details [role=status] { color: #ffda6a; }

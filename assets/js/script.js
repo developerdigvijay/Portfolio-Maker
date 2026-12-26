@@ -92,12 +92,27 @@ function populatePortfolio() {
   }
   for (const id of ['phone', 'email', 'address', 'github', 'linkedin']) {
     const content = byId('preview-' + id);
-    const row = content.tagName === 'SPAN' ? content.parentElement : content;
-    row.hidden = !content.textContent.trim();
+    content.parentElement.hidden = !content.textContent.trim();
   }
 }
 
 builder.addEventListener('input', populatePortfolio);
+builder.querySelectorAll('[data-add]').forEach(button => {
+  button.addEventListener('click', () => {
+    const type = button.dataset.add;
+    addEntry(type);
+    byId(type + '-section').lastElementChild.querySelector('input').focus();
+  });
+});
+byId('preview-button').addEventListener('click', () => {
+  if (!validateForm()) return;
+  const preview = byId('preview-section');
+  preview.focus({ preventScroll: true });
+  preview.scrollIntoView();
+});
+byId('print-button').addEventListener('click', () => {
+  if (validateForm()) printPortfolio();
+});
 byId('templateSelector').addEventListener('change', generatePreview);
 document.addEventListener('DOMContentLoaded', generatePreview);
 

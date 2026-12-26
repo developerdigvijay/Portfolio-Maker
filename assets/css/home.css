@@ -7,7 +7,6 @@ body {
   color: white;
 }
 .hero {
-  /* background: linear-gradient(to right, #1a1a1a, #2c2c2c); */
   background-image: url("../images/hero-bg.svg");
   background-size: cover;
   background-position: center;
@@ -32,11 +31,6 @@ body {
 }
 .card-title {
   font-weight: bold;
-}
-.btn-custom {
-  background-color: white;
-  color: black;
-  font-weight: 600;
 }
 .template-img {
   display: block;
@@ -99,15 +93,6 @@ footer a:hover {
   outline: 0;
 }
 
-.icon {
-  fill: white;
-  width: 1em;
-  aspect-ratio: 1;
-  top: 0;
-  left: 0;
-  margin: auto;
-  transform: translate(-35%, 10%);
-}
 .navbar {
   position: sticky;
   top: 0;
@@ -117,8 +102,6 @@ footer a:hover {
 }
 #contact {
   background-image: url("../images/hero-bg.svg");
-  /* background-image: url("../images/hero-bg.svg"); */
   background-size: cover;
   background-position: center;
-  /* min-height: 500px; */
 }

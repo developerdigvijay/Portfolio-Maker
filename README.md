@@ -1,67 +1,54 @@
 # Portfolio Maker
 
-Portfolio Maker is a web application for creating and managing personal portfolios. It features user authentication, profile management, and multiple portfolio templates.
+Build a portfolio, save a draft to your account and print it or save it as a PDF. Open a sample design from the homepage or choose **Create my portfolio** to start editing.
 
-## Features
+## Run locally
 
-- User registration, login, and password reset
-- Profile editing and management
-- Multiple portfolio templates
-- Responsive design
-
-## Technologies Used
-
-- Node.js
-- Express.js
-- HTML, CSS, JavaScript
-
-## Setup Instructions
-
-### 1. Clone the Repository
-
-```sh
-git clone https://github.com/developerdigvijay/Portfolio-Maker.git
-cd Portfolio-Maker
-```
-
-### 2. Install Dependencies
-
-```sh
-npm install
-```
-
-### 3. Configure Environment Variables
-
-Copy `.env.example` to `.env` in the project root. Set `DB_URI` to your
-MongoDB connection string. The app uses this database for accounts and
-sessions. Set `SESSION_SECRET` to the output of this command:
+1. Install Node.js 22 or later and make sure a local or hosted MongoDB database is reachable.
+2. Run `npm ci` from the project root.
+3. For a new setup, copy `.env.example` to `.env`. Keep any existing `.env` file. Set `DB_URI` to the database connection string and set `SESSION_SECRET` to the output of the following command.
 
 ```sh
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
-Keep the secret private and stable across restarts. Changing it signs users
-out. Set a separate secret for each deployment. Never commit `.env`.
-The server defaults to port 3000. If you change `PORT`, update `APP_URL`
-to match the address users visit.
+4. Run `npm start` and open [Portfolio Maker](http://localhost:3000). The server waits for MongoDB before listening. Use `npm run dev` to restart when server files change.
 
-Password recovery uses `APP_URL`, `SMTP_URL` and `MAIL_FROM`. Use your public
-HTTPS origin in production, URL-encode SMTP credentials, and use a verified
-sender. Keep these settings private. Without all three, recovery requests
-return a temporary-unavailability message. Each link works once for 15 minutes.
-Requests within one minute reuse the existing email without sending another.
+Keep `.env` private. Hosting platforms may supply the same variables directly. Host values take precedence. Changing the session secret signs users out.
 
-### 4. Run the Project
+| Setting | Purpose |
+| --- | --- |
+| `DB_URI` | MongoDB database for users, drafts and sessions |
+| `SESSION_SECRET` | Random session signing secret, unique per deployment |
+| `PORT` | Optional port, defaults to 3000 |
+| `APP_URL` | Website origin for emailed links, HTTPS outside local development |
+| `SMTP_URL` | SMTP connection URL with URL-encoded credentials |
+| `MAIL_FROM` | Verified sender address |
 
-```sh
-node server.js
-```
+Password recovery needs all three email settings. Without them the app still starts and reports that recovery is unavailable. Reset links work once for 15 minutes. The server limits requests to one email per account per minute.
 
-Node.js 20.12+ and 22+ load the local `.env` automatically. On Node.js
-20.6–20.11 use `node --env-file=.env server.js`. Hosting environments can
-provide the variables directly without a file. Host values take precedence.
+## Editing and saving
 
-The application will be available at `http://localhost:3000`.
+- Each account has one draft. Changes save automatically after a short pause. Use **Save now** before leaving and check the save message. Concurrent tabs can overwrite each other.
+- **Profile** lets you reopen your draft, edit your display name, change your password or delete your account. Account deletion also removes the draft.
+- Only name and email are required for preview and printing. Expand optional sections to add details. Empty sections stay out of the exported document.
+- The editor crops the photo to a 360 × 360 JPEG. Each draft request is limited to 1 MB. **Reset** clears the saved draft after confirmation.
+- Choose Minimal, Professional or Modern. Use **Print / Save as PDF** and select the browser’s PDF destination. Print styles target A4. Check page breaks before saving.
+
+## Checks
+
+Run `npm run check` to check startup syntax and run the Node tests. `npm test` runs just the tests. The app serves static HTML, CSS and JavaScript directly, with no separate bundling step. Automated tests use in-memory data and do not contact MongoDB or send email.
+
+For visual checks, test the homepage, authentication pages, editor, profile and design samples at 320, 390 and 1440 pixels. Verify that a saved draft survives a reload, preview all three designs with long links, and print both short and multi-page examples. Bootstrap and Font Awesome normally load from CDNs.
+
+## Code map
+
+- `server.js` connects to MongoDB. `config.js` reads and validates settings.
+- `app.js` creates the Express app and handles authentication and sessions. `public-files.js` lists the files and folders available to browsers.
+- `drafts.js`, `profile.js` and `recovery.js` handle their respective account operations.
+- `assets/js/` contains browser behavior. The editor and standalone examples in `templates/` both use `assets/js/templates.js`.
+- `assets/css/` contains shared, home, account, editor, template and print styles.
+- `test/` covers accounts, drafts, recovery, file access, configuration and frontend references.
 
 ## Contributing
 
