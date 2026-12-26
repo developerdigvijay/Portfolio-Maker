@@ -97,6 +97,7 @@
         height: 145% !important;
       }
     </style>
+    <link rel="stylesheet" href="assets/css/shared.css">
   </head>
   <body>
     <!-- Navbar Start -->
@@ -105,14 +106,14 @@
         <a class="navbar-brand" href="index.html">
           <img
             src="assets/images/logo.png"
-            alt=""
+            alt="Portfolio Maker home"
             srcset=""
             class="logo"
             style="height: 50px; width: auto"
           />
         </a>
         <button
-          class="navbar-toggler"
+          class="navbar-toggler" aria-label="Toggle navigation" aria-controls="navbarNav" aria-expanded="false"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarNav"
@@ -156,7 +157,7 @@
                 class="dropdown-menu dropdown-menu-end"
                 aria-labelledby="navbarUserDropdown"
               >
-                <li><a class="dropdown-item" href="#">Profile</a></li>
+                <li><a class="dropdown-item" href="profile.html">Profile</a></li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
                   <a class="dropdown-item" href="#" id="logoutBtn">Logout</a>
@@ -198,7 +199,6 @@
             <button
               type="button"
               class="btn btn-sm btn-link position-absolute end-0 top-0 h-100 d-flex align-items-center me-2 p-0"
-              tabindex="-1"
               style="color: #888"
               onclick="togglePassword('password', this)"
               aria-label="Toggle password visibility"
@@ -219,7 +219,7 @@
             >
           </div>
         </form>
-        <div id="loginError" class="text-danger mt-2"></div>
+        <div id="loginError" role="alert" class="text-danger mt-2"></div>
       </div>
     </div>
 

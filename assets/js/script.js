@@ -19,6 +19,7 @@ function addEntry(type) {
     group.nextElementSibling.focus();
   });
   row.append(remove);
+  setupFields(row);
   group.append(row);
   scheduleSave();
 }
@@ -56,7 +57,7 @@ function renderEntry(type, values) {
   const item = document.createElement('li');
   if (title) item.append(element('strong', title));
   if (type === 'project') {
-    if (safeURL(detail)) item.append(title ? ' · ' : '', link(detail, detail));
+    if (safeURL(detail)) item.append(title ? ' · ' : '', link(detail, 'View project'));
     if (end) item.append(element('div', end));
     if (start) item.append(element('em', start));
   } else {
@@ -103,7 +104,16 @@ builder.addEventListener('input', populatePortfolio);
 byId('templateSelector').addEventListener('change', generatePreview);
 document.addEventListener('DOMContentLoaded', generatePreview);
 
+const designs = builder.querySelectorAll('[data-design]');
+designs.forEach(button => button.addEventListener('click', () => {
+  byId('templateSelector').value = button.dataset.design;
+  generatePreview();
+  scheduleSave();
+}));
+
 function generatePreview() {
+  designs.forEach(button => button.setAttribute('aria-pressed',
+    String(button.dataset.design === byId('templateSelector').value)));
   renderTemplate();        // Loads the selected template into preview area
   populatePortfolio();     // Fills in the data from the form
 }
@@ -206,14 +216,14 @@ function renderTemplate() {
 
   if (selectedTemplate === "template3") {
     templateHTML = `
-      <div class="template3-card" style="background:#749BC2;color:#FFFBDE;border-radius:10px;max-width:800px;margin:auto;padding: 20px;">
+      <div class="template3-card" style="background:#254767;color:#FFFFFF;border-radius:10px;max-width:800px;margin:auto;padding: 20px;">
         <div class="template3-header">
           <div id="preview-img-container" style="display:none;">
             <img id="preview-img" src="" class="template3-img  mb-3 photo mb-3 mx-auto d-block" width="120" height="120" style="object-fit:cover; display:none;" alt="Profile Photo">
           </div>
           <div>
             <h1 id="preview-name" class="template3-title"></h1>
-            <div id="preview-role" class="fw-bold" style="color:#FFFBDE;"></div>
+            <div id="preview-role" class="fw-bold" style="color:#FFFFFF;"></div>
           </div>
         </div>
         <div class="template3-contact">
@@ -257,15 +267,15 @@ function renderTemplate() {
   if (selectedTemplate === "template3") {
     const card = output.querySelector('.template3-card');
     if (card) {
-      card.style.background = "#749BC2";
-      card.style.color = "#FFFBDE";
+      card.style.background = "#254767";
+      card.style.color = "#FFFFFF";
     }
     const skillsList = output.querySelector('.template3-skills');
     if (skillsList) {
       skillsList.querySelectorAll('li').forEach(li => {
-        li.style.background = "#5b7fa3";
-        li.style.color = "#FFFBDE";
-        li.style.border = "1px solid #FFFBDE";
+        li.style.background = "#20344a";
+        li.style.color = "#FFFFFF";
+        li.style.border = "1px solid #FFFFFF";
       });
     }
     // Add spacing to contact icons in preview (clean, JS-based)
@@ -306,17 +316,51 @@ function fieldError(input) {
   return input.validationMessage;
 }
 
+function showError(field, message) {
+  const feedback = field.parentElement.querySelector('.field-error');
+  field.classList.toggle('is-invalid', Boolean(message));
+  field.setAttribute('aria-invalid', String(Boolean(message)));
+  feedback.textContent = message;
+  feedback.hidden = !message;
+}
+
+builder.addEventListener('input', event => {
+  const field = event.target;
+  if (field.classList.contains('is-invalid')) showError(field, fieldError(field));
+});
+
 function validateForm() {
-  for (const field of builder.querySelectorAll('input, textarea')) {
+  let first;
+  for (const field of builder.querySelectorAll('input.form-control, textarea')) {
     const error = fieldError(field);
+    showError(field, error);
     if (error) {
-      alert(error);
-      field.focus();
-      return false;
+      field.closest('details').open = true;
+      first ||= field;
     }
   }
-  return true;
+  first?.focus();
+  return !first;
 }
+
+let nextFieldId = 1;
+function setupFields(root) {
+  root.querySelectorAll('input.form-control, textarea').forEach(field => {
+    const parent = field.parentElement;
+    if (!field.id || root !== builder) field.id = 'entry-' + nextFieldId++;
+    parent.querySelector('label').htmlFor = field.id;
+    parent.querySelector('.field-error')?.remove();
+    const feedback = element('div', '');
+    feedback.id = field.id + '-error';
+    field.setAttribute('aria-describedby', feedback.id);
+    feedback.className = 'field-error';
+    feedback.setAttribute('role', 'alert');
+    parent.append(feedback);
+    showError(field, '');
+  });
+}
+
+setupFields(builder);
 
 builder.addEventListener('reset', event => {
   if (!confirm('Clear your saved draft, including added entries and the photo?')) {
@@ -327,6 +371,7 @@ builder.addEventListener('reset', event => {
     const group = byId(type + '-section');
     group.replaceChildren(group.firstElementChild);
   }
+  builder.querySelectorAll('.is-invalid').forEach(field => showError(field, ''));
   clearPhoto();
   queueMicrotask(generatePreview);
 });

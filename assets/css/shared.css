@@ -1,0 +1,12 @@
+body :focus-visible {
+  outline: 3px solid #ffc107 !important;
+  outline-offset: 3px;
+}
+.navbar-brand img { height: 50px; width: auto; }
+#navbarUserName { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 991px) {
+  .navbar-nav { gap: .65rem; padding-block: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}

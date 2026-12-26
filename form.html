@@ -11,7 +11,8 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
-</head>
+  <link rel="stylesheet" href="assets/css/shared.css">
+  </head>
 <body class="bg-dark text-white">
     <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-black">
@@ -19,13 +20,13 @@
     <a class="navbar-brand" href="index.html">
       <img
         src="assets/images/logo.png"
-        alt=""
+        alt="Portfolio Maker home"
         srcset=""
         class="logo"
         style="height: 50px; width: auto"
       />
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <button class="navbar-toggler" aria-label="Toggle navigation" aria-controls="navbarNav" aria-expanded="false" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
@@ -56,19 +57,20 @@
   </div>
 </nav>
 
-    <!-- <header class="bg-dark text-white py-3">
-        <div class="container">
-            <h1 class="display-5">Portfolio Maker</h1>
-        </div>
-    </header> -->
-    <main class="container my-5  text-white">
-      <div class="mb-3"><button type="button" id="save-draft" class="btn btn-outline-light me-2">Save now</button><span id="draft-status" role="status"></span></div>
-      <form id="portfolio-form">
+  <main class="container my-5 text-white editor">
+    <header>
+      <h1>Your portfolio</h1>
+      <div>
+        <button type="button" id="save-draft" class="btn btn-outline-light me-2">Save now</button>
+        <span id="draft-status" role="status"></span>
+      </div>
+    </header>
+    <form id="portfolio-form">
       <p>Only name and email are required. Leave other fields blank to omit them.</p>
 
     <!-- Personal Information -->
-<section class="container my-5 ">
-    <h2 class="mb-4">Personal Information</h2>
+<details open>
+    <summary>Personal Information</summary>
     <div class="row g-3">
       <div class="col-md-6">
         <label for="fullName" class="form-label">Full Name *</label>
@@ -105,10 +107,10 @@
         <textarea id="about" class="form-control" rows="4" placeholder="Brief introduction about yourself"></textarea>
       </div>
     </div>
-  </section>
+  </details>
   <!-- Education Section -->
-<section class="container my-5">
-    <h2 class="mb-4">Education</h2>
+<details>
+    <summary>Education</summary>
     <div id="education-section">
       <div class="education-entry row g-3 mb-3">
         <div class="col-md-4">
@@ -134,10 +136,10 @@
       </div>
     </div>
     <button type="button" class="btn btn-outline-primary" onclick="addEntry('education')">+ Add education</button>
-  </section>
+  </details>
   <!-- Work Experience -->
-<section class="container my-5">
-    <h2 class="mb-4">Work Experience</h2>
+<details>
+    <summary>Work Experience</summary>
     <div id="experience-section">
       <div class="experience-entry row g-3 mb-3">
         <div class="col-md-4">
@@ -163,10 +165,10 @@
       </div>
     </div>
     <button type="button" class="btn btn-outline-primary" onclick="addEntry('experience')">+ Add experience</button>
-  </section>
+  </details>
 <!-- Projects -->
-<section class="container my-5">
-    <h2 class="mb-4">Projects</h2>
+<details>
+    <summary>Projects</summary>
     <div id="project-section">
       <div class="project-entry row g-3 mb-3">
         <div class="col-md-4">
@@ -188,20 +190,20 @@
       </div>
     </div>
     <button type="button" class="btn btn-outline-primary" onclick="addEntry('project')">+ Add project</button>
-  </section>
+  </details>
     <!-- Skills Section -->
-<section class="container my-5">
-    <h2 class="mb-4">Skills</h2>
+<details>
+    <summary>Skills</summary>
     <div class="row g-3">
       <div class="col-12">
         <label class="form-label">Enter Skills (comma separated)</label>
         <input type="text" id="skills" class="form-control" placeholder="e.g. HTML, CSS, JavaScript, Bootstrap">
       </div>
     </div>
-  </section>
+  </details>
 <!-- Certifications -->
-<section class="container my-5">
-    <h2 class="mb-4">Certifications & Achievements</h2>
+<details>
+    <summary>Certifications & Achievements</summary>
     <div id="certification-section">
       <div class="certification-entry row g-3 mb-3">
         <div class="col-md-4">
@@ -223,19 +225,20 @@
       </div>
     </div>
     <button type="button" class="btn btn-outline-primary" onclick="addEntry('certification')">+ Add certification</button>
-  </section>
+  </details>
     <!-- Template and Action Buttons -->
-<section class="container my-5">
-    <h2 class="mb-4">Portfolio Template</h2>
+<section class="design-panel"><h2 class="h4">Choose a design</h2>
     <!-- Template Selector -->
-  <div class="mb-4">
-    <label for="templateSelector" class="form-label">Choose Template</label>
-    <select id="templateSelector" class="form-select">
-      <option value="template1">Template 1</option>
-      <option value="template2">Template 2</option>
-      <option value="template3">Template 3</option>
+    <div class="design-options" role="group" aria-label="Portfolio design">
+      <button type="button" data-design="template1"><img src="assets/images/t-img-1.jpg" alt="">Minimal</button>
+      <button type="button" data-design="template2"><img src="assets/images/t-img-2.jpg" alt="">Professional</button>
+      <button type="button" data-design="template3"><img src="assets/images/t-img-3.png" alt="">Modern</button>
+    </div>
+    <select id="templateSelector" aria-label="Selected design" hidden>
+      <option value="template1">Minimal</option>
+      <option value="template2">Professional</option>
+      <option value="template3">Modern</option>
     </select>
-  </div>
 
     <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
         <button type="button" class="btn btn-success" onclick="if(validateForm()) document.getElementById('preview-section').scrollIntoView()">Preview portfolio</button>

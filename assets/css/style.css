@@ -71,3 +71,63 @@ html { scroll-behavior: smooth; }
   .cv-layout > div, #portfolio-output .card { padding: 1rem !important; }
   #portfolio-output .border-end { border: 0 !important; }
 }
+
+main.editor { max-width: 1060px; }
+.editor > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.editor > header h1 { letter-spacing: -.04em; margin: 0; font-weight: 650; }
+#draft-status { color: #ced4da; font-size: .9rem; }
+#portfolio-form { margin-block: 1.5rem; }
+#portfolio-form > p { color: #c7cdd4; }
+#portfolio-form details, .design-panel {
+  background: #191d21;
+  border: 1px solid #41484f;
+  border-radius: 14px;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  margin-bottom: .85rem;
+}
+#portfolio-form summary { font-weight: 600; font-size: 1.15rem; }
+#portfolio-form summary::marker { color: #ffc107; }
+#portfolio-form details[open] summary { margin-bottom: 1.25rem; }
+#portfolio-form .form-control {
+  background-color: #242a30;
+  border-color: #65717c;
+  color: white;
+  color-scheme: dark;
+}
+#portfolio-form .form-control::placeholder { color: #acb5be; }
+#portfolio-form .btn-outline-primary { --bs-btn-color: #9ec5fe; --bs-btn-border-color: #6ea8fe; }
+#portfolio-form .btn-outline-danger { --bs-btn-color: #ffa4ae; }
+#portfolio-form label { color: #e0e5ec; font-size: .92rem; }
+#portfolio-form .row > * { min-width: 0; }
+#portfolio-form input[type=month] { min-width: 0; }
+@media screen and (max-width: 575px) {
+  .editor > header { align-items: start; flex-direction: column; }
+  #draft-status { display: block; margin-top: .5rem; }
+}
+
+.template3-card a, .left-panel a { color: #ffda6a; }
+.template3-section { margin-top: 1.5rem; }
+
+#portfolio-output { overflow-wrap: anywhere; }
+#portfolio-output :is(.row, .cv-layout) > *, #preview-skills li { min-width: 0; max-width: 100%; }
+#preview-about, #preview-address, #portfolio-output li div { white-space: pre-line; }
+
+.field-error, #photo-error { color: #ffadb5; font-size: .9rem; margin-top: .4rem; }
+#portfolio-form .form-control.is-invalid { border-color: #ff939e; }
+
+.design-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.design-options button {
+  border: 2px solid #57606a;
+  background: #242a30;
+  color: white;
+  border-radius: .75rem;
+  padding: .65rem;
+  font-weight: 600;
+}
+.design-options img { display: block; width: 100%; aspect-ratio: 1.55; object-fit: cover; object-position: top; border-radius: .3rem; margin-bottom: .5rem; }
+.design-options button[aria-pressed=true] { color: #ffda6a; border-color: #ffc107; background: #322d1d; }
+@media (max-width: 575px) {
+  .design-options { grid-template-columns: 1fr; gap: .5rem; }
+  .design-options button { display: flex; align-items: center; gap: .8rem; }
+  .design-options img { width: 30%; margin: 0; }
+}
