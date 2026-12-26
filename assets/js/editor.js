@@ -50,3 +50,34 @@ document.addEventListener('keydown', event => {
 });
 builder.addEventListener('submit', event => event.preventDefault());
 selectPanel(0, false);
+
+// Resolve the incoming design only after the account draft has loaded.
+function offerDesign(draft) {
+  const requested = requestedDesign();
+  if (!requested) return;
+  if (!draft) {
+    byId('templateSelector').value = requested;
+    generatePreview();
+    byId('draft-status').textContent = designNames[requested] + ' selected. Autosave on';
+    return;
+  }
+  clearDesignLink();
+  if (draft.templateSelector === requested) return;
+
+  const dialog = byId('design-choice');
+  if (!dialog.showModal) return;
+  for (const button of dialog.querySelectorAll('button')) {
+    const keep = button.value === 'keep';
+    const id = keep ? draft.templateSelector : requested;
+    button.querySelector('span').textContent = (keep ? 'Keep ' : 'Use ') + designNames[id];
+    button.prepend(byId(id).querySelector('img').cloneNode());
+  }
+  dialog.addEventListener('close', () => {
+    if (dialog.returnValue === 'switch') selectDesign(requested);
+  }, { once: true });
+  dialog.showModal();
+}
+
+function clearDesignLink() {
+  if (requestedDesign()) history.replaceState(history.state, '', location.pathname + location.search);
+}

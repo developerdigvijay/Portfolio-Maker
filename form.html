@@ -253,9 +253,9 @@
             <h2 tabindex="-1">Choose a design</h2>
             <!-- Template Selector -->
             <div class="design-options" role="group" aria-label="Portfolio design">
-              <button type="button" data-design="template1"><img src="assets/images/design-1.png" alt="">Minimal</button>
-              <button type="button" data-design="template2"><img src="assets/images/design-2.png" alt="">Professional</button>
-              <button type="button" data-design="template3"><img src="assets/images/design-3.png" alt="">Modern</button>
+              <button type="button" id="template1" data-design="template1"><img src="assets/images/design-1.png" alt="">Minimal</button>
+              <button type="button" id="template2" data-design="template2"><img src="assets/images/design-2.png" alt="">Professional</button>
+              <button type="button" id="template3" data-design="template3"><img src="assets/images/design-3.png" alt="">Modern</button>
             </div>
           </section>
           <div class="step-buttons">
@@ -280,6 +280,16 @@
         </div>
       </section>
     </main>
+    <dialog id="design-choice" aria-labelledby="choice-title" aria-describedby="choice-help">
+      <p class="caption">Saved draft</p>
+      <h2 id="choice-title">Which design would you like?</h2>
+      <p id="choice-help">Only the layout will change. Your text and photo stay in place.</p>
+      <form method="dialog">
+        <button value="keep" autofocus><span>Keep current</span></button>
+        <button value="switch"><span>Use selected</span></button>
+      </form>
+    </dialog>
+    <script src="assets/js/design-choice.js"></script>
     <script src="assets/js/templates.js"></script>
     <script src="assets/js/portfolio.js"></script>
     <script src="assets/js/script.js"></script>

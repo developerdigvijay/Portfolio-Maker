@@ -1,6 +1,6 @@
 # Portfolio Maker
 
-Build a portfolio, save a draft to your account and print it or save it as a PDF. Open a sample design from the homepage or choose **Create my portfolio** to start editing.
+Build a portfolio, save a draft to your account and print it or save it as a PDF. Choose **Create my portfolio** to start editing, or open a sample and select **Use template**. Your selection follows you through login or registration. If your saved draft uses another design, you can keep it or switch without retyping your details.
 
 ## Run locally
 

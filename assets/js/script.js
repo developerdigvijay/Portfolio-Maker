@@ -61,11 +61,13 @@ byId('templateSelector').addEventListener('change', () => {
 document.addEventListener('DOMContentLoaded', generatePreview);
 
 const designs = builder.querySelectorAll('[data-design]');
-designs.forEach(button => button.addEventListener('click', () => {
-  byId('templateSelector').value = button.dataset.design;
+designs.forEach(button => button.addEventListener('click', () => selectDesign(button.dataset.design)));
+
+function selectDesign(id) {
+  byId('templateSelector').value = id;
   generatePreview();
   scheduleSave();
-}));
+}
 
 function generatePreview() {
   designs.forEach(button => button.setAttribute('aria-pressed',

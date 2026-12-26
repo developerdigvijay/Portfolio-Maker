@@ -72,6 +72,7 @@ h1 em { font-family: Georgia, serif; font-weight: 400; font-size: 1.11em; color:
 .primary-action:hover, #signupNav .btn:hover { background: #b1ffe7; color: #111; }
 .showcase { position: relative; isolation: isolate; min-width: 0; }
 .showcase::before {
+  pointer-events: none;
   content: "";
   position: absolute;
   inset: -20%;

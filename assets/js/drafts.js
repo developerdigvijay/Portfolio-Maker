@@ -41,7 +41,10 @@ async function loadDraft() {
   statusLine.textContent = 'Opening your draft…';
   try {
     const response = await fetch('/api/draft');
-    if (response.status === 401) return location.replace('/login.html');
+    if (response.status === 401) {
+      const design = requestedDesign();
+      return location.replace('/login.html' + (design ? '#' + design : ''));
+    }
     if (!response.ok) throw new Error();
     const data = await response.json();
     owner = data.owner;
@@ -53,6 +56,7 @@ async function loadDraft() {
     builder.inert = false;
     byId('print-button').disabled = false;
     byId('templateSelector').disabled = false;
+    offerDesign(draft);
   } catch {
     statusLine.textContent = 'Could not open your draft. Retry before editing.';
     saveButton.textContent = 'Retry';
@@ -86,6 +90,7 @@ async function saveDraft() {
       body: JSON.stringify({ owner, draft: empty ? null : draft }),
     });
     if (!response.ok) throw new Error(String(response.status));
+    clearDesignLink();
     statusLine.textContent = empty ? 'No saved draft.' : 'Saved to your account.';
     if (dirty) scheduleSave();
   } catch (error) {

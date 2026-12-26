@@ -161,3 +161,34 @@ main.editor {
   .tools { margin-right: .35rem; }
   .step-buttons button { font-size: .75rem; padding: .5rem; }
 }
+
+#design-choice {
+  width: min(92%, 34rem);
+  max-height: 90dvh;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  color: #f7fafb;
+  background: #121c24;
+  border: 1px solid #384751;
+  border-radius: 1.2rem;
+  box-shadow: 0 1rem 4rem #0006;
+}
+#design-choice::backdrop { background: #03090dce; }
+#design-choice h2 { font-size: clamp(1.35rem, 4vw, 1.65rem); font-weight: 650; letter-spacing: -.035em; }
+#choice-help { font-size: .94rem; color: var(--muted); margin-bottom: 1.4rem; }
+#design-choice form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+#design-choice button {
+  border: 1px solid #54636f;
+  background: #0d151b;
+  border-radius: .75rem;
+  padding: .55rem;
+  font-size: .92rem;
+  font-weight: 600;
+}
+#design-choice button[value=switch] { color: var(--mint); background: #193932; border-color: #427966; }
+#design-choice button:hover { border-color: var(--mint); }
+#design-choice img { display: block; width: 100%; border-radius: .4rem; margin-bottom: .6rem; }
+@media (max-width: 420px) {
+  #design-choice form { grid-template-columns: 1fr; gap: .75rem; }
+  #design-choice button { display: flex; gap: .7rem; align-items: center; text-align: left; }
+  #design-choice img { width: 34%; margin-bottom: 0; }
+}

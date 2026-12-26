@@ -25,10 +25,9 @@ async function showPortfolio(hasDraft) {
     const { draft } = await response.json();
     message.hidden = true;
     if (!draft) return showEmptyPortfolio();
-    const designs = { template1: 'Minimal', template2: 'Professional', template3: 'Modern' };
     const projects = draft.project.filter(row => row.some(value => value.trim())).length;
     const skills = draft.skills.split(',').filter(value => value.trim()).length;
-    field('draft-title').textContent = designs[draft.templateSelector] + ' template';
+    field('draft-title').textContent = designNames[draft.templateSelector] + ' template';
     field('draft-summary').textContent = [
       projects + (projects === 1 ? ' project' : ' projects'),
       skills + (skills === 1 ? ' skill' : ' skills'),

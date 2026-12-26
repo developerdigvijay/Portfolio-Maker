@@ -31,3 +31,25 @@ test('frontend scripts parse and local links and assets resolve', () => {
     }
   }
 });
+
+test('each sample opens its own editor design and unrelated fragments are ignored', () => {
+  const source = fs.readFileSync(path.join(root, 'assets/js/design-choice.js'), 'utf8');
+  const context = vm.createContext({ location: { hash: '' } });
+  vm.runInContext(source, context);
+  const design = vm.runInContext('requestedDesign', context);
+  for (const id of ['template1', 'template2', 'template3']) {
+    const sample = fs.readFileSync(path.join(root, 'templates', id + '.html'), 'utf8');
+    const link = sample.match(/href="\/form\.html(#[^"]+)"/);
+    assert.ok(link, id + ' should link to the editor');
+    context.location.hash = link[1];
+    assert.equal(design(), id);
+    for (const page of ['login.html', 'register.html', 'form.html']) {
+      const html = fs.readFileSync(path.join(root, page), 'utf8');
+      assert.ok(html.includes('data-design="' + id + '"'), page + ' should offer ' + id);
+    }
+  }
+  for (const hash of ['', '#template4', '#constructor', '#templates', '#template1/extra']) {
+    context.location.hash = hash;
+    assert.equal(design(), null);
+  }
+});

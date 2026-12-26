@@ -5,6 +5,16 @@ const feedback = document.getElementById(action + 'Error');
 const submit = accountForm.querySelector('[type=submit]');
 const label = submit.textContent;
 
+const chosenDesign = requestedDesign();
+if (chosenDesign) {
+  const stack = document.querySelector('.stack');
+  stack.append(stack.querySelector('[data-design="' + chosenDesign + '"]'));
+  const start = registering ? 'Sign up' : 'Log in';
+  document.querySelector('.subtitle').textContent =
+    start + ' to continue with the ' + designNames[chosenDesign] + ' template.';
+  document.querySelector('.alternate a').hash = chosenDesign;
+}
+
 accountForm.addEventListener('input', () => {
   feedback.textContent = '';
   if (registering) document.getElementById('confirmPassword').setCustomValidity('');
@@ -37,7 +47,7 @@ accountForm.addEventListener('submit', async event => {
     });
     const data = await response.json();
     if (response.ok && data.success) {
-      location.assign('/form.html');
+      location.assign('/form.html' + (chosenDesign ? '#' + chosenDesign : ''));
       return;
     }
     feedback.textContent = data.error || 'Please try again.';
