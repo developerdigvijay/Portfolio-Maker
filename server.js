@@ -9,11 +9,11 @@ const publicFiles = require('./public-files');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
+const { port: PORT, dbUri, sessionSecret } = require('./config').loadConfig();
 // Create Express app and set port number
 
 // MongoDB connection
-mongoose.connect('mongodb://localhost:27017/portfolio_auth', { useNewUrlParser: true, useUnifiedTopology: true });
+mongoose.connect(dbUri);
 // Connect to MongoDB database
 
 // User Schema
@@ -33,10 +33,10 @@ app.use(express.urlencoded({ extended: true }));
 // Set up session management with MongoDB store
 app.use(express.json());
 app.use(session({
-  secret: 'portfolio_secret',
+  secret: sessionSecret,
   resave: false,
   saveUninitialized: false,
-  store: MongoStore.create({ mongoUrl: 'mongodb://localhost:27017/portfolio_auth' }),
+  store: MongoStore.create({ mongoUrl: dbUri }),
   cookie: { maxAge: 1000 * 60 * 60 * 24 }
 }));
 // Middleware to protect routes (only logged-in users can access)

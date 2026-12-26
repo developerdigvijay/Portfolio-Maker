@@ -32,16 +32,18 @@ npm install
 
 ### 3. Configure Environment Variables
 
-Create a `.env` file in the root directory and add your configuration:
+Copy `.env.example` to `.env` in the project root. Set `DB_URI` to your
+MongoDB connection string. The app uses this database for accounts and
+sessions. Set `SESSION_SECRET` to the output of this command:
 
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
-PORT=3000
-DB_URI=your_database_uri
-SESSION_SECRET=your_secret
-APP_URL=http://localhost:3000
-SMTP_URL=smtps://username:password@smtp.example.com:465
-MAIL_FROM=accounts@example.com
-```
+
+Keep the secret private and stable across restarts. Changing it signs users
+out. Set a separate secret for each deployment. Never commit `.env`.
+The server defaults to port 3000. If you change `PORT`, update `APP_URL`
+to match the address users visit.
 
 Password recovery uses `APP_URL`, `SMTP_URL` and `MAIL_FROM`. Use your public
 HTTPS origin in production, URL-encode SMTP credentials, and use a verified
@@ -52,11 +54,12 @@ Requests within one minute reuse the existing email without sending another.
 ### 4. Run the Project
 
 ```sh
-node --env-file=.env server.js
+node server.js
 ```
 
-This command requires Node.js 20.6 or later. If your hosting environment
-supplies the variables directly, use `node server.js`.
+Node.js 20.12+ and 22+ load the local `.env` automatically. On Node.js
+20.6–20.11 use `node --env-file=.env server.js`. Hosting environments can
+provide the variables directly without a file. Host values take precedence.
 
 The application will be available at `http://localhost:3000`.
 
