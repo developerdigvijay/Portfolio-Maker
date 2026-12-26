@@ -54,8 +54,10 @@ function renderTemplate(design) {
 }
 
 const example = document.querySelector('[data-example]');
-if (example) {
-  renderTemplate(example.dataset.example);
+if (example) renderExample(example.dataset.example);
+
+function renderExample(design) {
+  renderTemplate(design);
   const sample = {
     name: 'Avery Patel', email: 'avery@example.com', phone: '+1 202 555 0148',
     address: 'Pune, India', about: 'I build accessible websites and design systems for small teams.',

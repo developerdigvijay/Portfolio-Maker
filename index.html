@@ -17,13 +17,14 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     />
+    <link rel="stylesheet" href="assets/css/templates.css">
     <link rel="stylesheet" href="assets/css/home.css">
     <link rel="stylesheet" href="assets/css/shared.css">
   </head>
-  <body>
+  <body id="top">
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black">
-      <div class="container">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="wrap">
         <a class="navbar-brand" href="index.html">
           <img
             src="assets/images/logo.png"
@@ -46,7 +47,7 @@
         >
           <ul class="navbar-nav align-items-center">
             <li class="nav-item">
-              <a class="nav-link" href="index.html">Home</a>
+              <a class="nav-link" href="#templates">Templates</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="#about">About</a>
@@ -54,11 +55,11 @@
             <li class="nav-item">
               <a class="nav-link" href="#contact">Contact</a>
             </li>
-            <li class="nav-item me-2" id="signupNav">
-              <a class="btn btn-light" href="register.html">Sign up</a>
-            </li>
             <li class="nav-item" id="loginNav">
               <a class="btn btn-outline-light" href="login.html">Log in</a>
+            </li>
+            <li class="nav-item" id="signupNav">
+              <a class="btn" href="register.html">Sign up</a>
             </li>
             <!-- User Profile Dropdown -->
             <li
@@ -98,185 +99,93 @@
       </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="bg-img">
-        <div class="container">
-          <h1>
-            Create a professional
-            <span class="font-monospace text-bg-light"> portfolio</span> in
-            minutes
-          </h1>
-          <p class="lead mt-3">
-            Showcase your skills and experience with a stunning online
-            portfolio. Choose from a variety of templates and customize it to
-            reflect your unique brand.
-          </p>
-          <div id="portfolio-alert"></div>
-          <a class="button d-inline-block text-decoration-none" href="form.html" id="createPortfolioBtn">
-            Create my portfolio
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="intro">
+            <p class="eyebrow">Portfolio builder</p>
+            <h1>Your work,<br>beautifully<br><em>presented.</em></h1>
+            <p class="description">Turn your projects, skills and experience into a polished portfolio. Pick a design, make it yours and save it as a PDF.</p>
+            <div class="actions">
+              <a class="primary-action" href="form.html" id="createPortfolioBtn">
+                Create my portfolio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="#templates">View templates</a>
+            </div>
+          </div>
+          <div class="showcase" aria-label="Interactive portfolio example" role="group">
+            <div class="window">
+              <div class="window-bar">
+                <span class="lights" aria-hidden="true"></span>
+                <span>Portfolio preview</span>
+                <a href="templates/template2.html" id="open-example" aria-label="Open Professional sample">
+                  <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="paper">
+                <div id="portfolio-output" data-example="template2"></div>
+              </div>
+            </div>
+            <div class="design-switch" role="group" aria-label="Preview a design">
+              <button type="button" data-sample="template1" aria-pressed="false"><i class="fa-regular fa-file" aria-hidden="true"></i>Minimal</button>
+              <button type="button" data-sample="template2" aria-pressed="true"><i class="fa-solid fa-table-columns" aria-hidden="true"></i>Professional</button>
+              <button type="button" data-sample="template3" aria-pressed="false"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Modern</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps" id="how" aria-label="How it works">
+        <ol class="wrap">
+          <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <div><h2>Choose a template</h2><p>Switch designs without retyping.</p></div></li>
+          <li><i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+            <div><h2>Add your details</h2><p>Your draft saves as you edit.</p></div></li>
+          <li><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+            <div><h2>Export your work</h2><p>Print or save a PDF to share.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="wrap gallery" id="templates">
+        <p class="eyebrow">Templates</p>
+        <h2>Find your layout</h2>
+        <div class="samples">
+          <a href="templates/template1.html">
+            <img src="assets/images/design-1.png" alt="" loading="lazy">
+            <h3>Minimal <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></h3>
+            <p>A clean layout with skills beside your work.</p>
+          </a>
+          <a href="templates/template2.html">
+            <img src="assets/images/design-2.png" alt="" loading="lazy">
+            <h3>Professional <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></h3>
+            <p>A dark sidebar for your contact details and education.</p>
+          </a>
+          <a href="templates/template3.html">
+            <img src="assets/images/design-3.png" alt="" loading="lazy">
+            <h3>Modern <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></h3>
+            <p>A single column with a deep blue background.</p>
           </a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Features Section -->
-    <section class="py-5">
-      <div class="container text-center">
-        <h2 class="fw-bold mb-4">Build your portfolio with ease</h2>
-        <p class="mb-5">
-          Our intuitive platform makes it simple to create a portfolio that
-          stands out.
-        </p>
-        <div class="row">
-          <div class="col-md-4 mb-4">
-            <div class="card h-100 p-4">
-              <h5 class="card-title">Choose a template</h5>
-              <p class="card-text">
-                Select from a range of professionally designed templates to
-                match your style and industry.
-              </p>
-            </div>
+      <div class="wrap creator">
+        <section id="about">
+          <h2>About the developer</h2>
+          <p>I'm Digvijay Bamaniya, a software developer with a background in computer science. I build web applications with JavaScript, React, Node.js and REST APIs.</p>
+        </section>
+        <section id="contact">
+          <h2>Get in touch</h2>
+          <a href="mailto:digvijaybamaniya@gmail.com">digvijaybamaniya@gmail.com</a>
+          <div class="social">
+            <a href="https://www.linkedin.com/in/digvijay-bamaniya-778287282/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/developerdigvijay" target="_blank" rel="noopener">GitHub</a>
           </div>
-          <div class="col-md-4 mb-4">
-            <div class="card h-100 p-4">
-              <h5 class="card-title">Customize your content</h5>
-              <p class="card-text">
-                Easily add your projects, skills, and experience with our
-                user-friendly editor.
-              </p>
-            </div>
-          </div>
-          <div class="col-md-4 mb-4">
-            <div class="card h-100 p-4">
-              <h5 class="card-title">Share your work</h5>
-              <p class="card-text">
-                Save your portfolio as a PDF to share with others,
-                or print it directly from your browser.
-              </p>
-            </div>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
-
-    <!-- Templates Section -->
-    <section class="py-5">
-      <div class="container">
-        <h2 class="fw-bold mb-3">Stunning templates to showcase your work</h2>
-        <p class="mb-4">
-          Choose from a variety of modern and professional templates, designed
-          to highlight your best work.
-        </p>
-        <div class="row g-4">
-          <div class="col-md-4">
-            <a class="d-block text-light" href="templates/template1.html">
-              <img src="assets/images/design-1.png" class="template-img mb-2" alt="">
-              <h6 class="fw-bold">Minimal sample</h6>
-            </a>
-            <p class="text-white-50">
-              A classic design that puts your content front and center.
-            </p>
-          </div>
-          <div class="col-md-4">
-            <a class="d-block text-light" href="templates/template2.html">
-              <img src="assets/images/design-2.png" class="template-img mb-2" alt="">
-              <h6 class="fw-bold">Professional sample</h6>
-            </a>
-            <p class="text-white-50">
-              Keep contact details and education in a dedicated sidebar.
-            </p>
-          </div>
-          <div class="col-md-4">
-            <a class="d-block text-light" href="templates/template3.html">
-              <img src="assets/images/design-3.png" class="template-img mb-2" alt="">
-              <h6 class="fw-bold">Modern sample</h6>
-            </a>
-            <p class="text-white-50">
-              A sleek and sophisticated design for a refined presentation.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Me Section -->
-    <section class="py-5 text-white" id="about">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 text-center">
-            <h2 class="fw-bold mb-3">About Me</h2>
-            <p class="lead">
-              I'm a software developer with a passion for building efficient,
-              user-focused web applications. With a background in computer
-              science and experience across front-end and back-end technologies,
-              I enjoy turning complex problems into simple, elegant solutions.
-              My core skills include <strong>JavaScript</strong>,
-              <strong>React</strong>, <strong>Node.js</strong>, and
-              <strong>RESTful APIs</strong>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Me Section -->
-    <section class="py-5 text-white" id="contact">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 text-center">
-            <h2 class="fw-bold mb-3">Contact Me</h2>
-            <p class="lead mb-4">
-              Feel free to reach out for collaboration or project inquiries:
-            </p>
-            <ul class="list-unstyled fs-5 mb-0">
-              <li class="mb-2">
-                <i class="fa-solid fa-envelope me-2 text-warning"></i>
-                <a
-                  href="mailto:digvijaybamaniya@gmail.com"
-                  class="text-white text-decoration-underline"
-                  >digvijaybamaniya@gmail.com</a
-                >
-              </li>
-              <li class="mb-2">
-                <i class="fa-brands fa-linkedin me-2 text-primary"></i>
-                <a
-                  href="https://www.linkedin.com/in/digvijay-bamaniya-778287282/"
-                  target="_blank"
-                  class="text-white text-decoration-underline"
-                  >digvijay-bamaniya</a
-                >
-              </li>
-              <li>
-                <i class="fa-brands fa-github me-2" style="color: #fff"></i>
-                <a
-                  href="https://github.com/developerdigvijay"
-                  target="_blank"
-                  class="text-white text-decoration-underline"
-                  >developerdigvijay</a
-                >
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- footer -->
-    <footer class="py-3 my-4">
-      <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-        <li class="nav-item">
-          <a href="#" class="nav-link px-2 text-light">Home</a>
-        </li>
-        <li class="nav-item">
-          <a href="#about" class="nav-link px-2 text-light">About</a>
-        </li>
-        <li class="nav-item">
-          <a href="#contact" class="nav-link px-2 text-light">Contact</a>
-        </li>
-      </ul>
-      <p class="text-center text-light">© 2025 devfolio</p>
-    </footer>
-
+    </main>
+    <footer class="wrap"><span>© 2026 Portfolio Maker</span><a href="#top">Back to top ↑</a></footer>
+    <script src="assets/js/templates.js"></script>
+    <script src="assets/js/home.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/navbar.js"></script>
   </body>
