@@ -1,37 +1,24 @@
 @page { size: A4; margin: 13mm; }
 
 @media print {
-  body.bg-dark { background: white !important; }
-  .preview-bar, #example-note, #portfolio-output.sample, body > nav, main > :not(#preview-section), #preview-section > h2 {
+  .preview-bar, #example-note, #portfolio-output.sample, body > nav,
+  main.editor > :not(#preview-section), .sample-page h1 {
     display: none !important;
   }
-  main.editor, main.container, #preview-section.container, #portfolio-output {
+  body.bg-dark, body.sample-page, main.editor, #preview-section, #portfolio-output {
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
     background: white !important;
     border: 0 !important;
   }
-  #portfolio-output, #portfolio-output * {
+  #portfolio-output {
+    font-size: 10pt;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
-    min-height: 0 !important;
-    box-shadow: none !important;
   }
-  #portfolio-output .row, #portfolio-output .cv-layout {
-    display: flex !important;
-    flex-flow: row nowrap !important;
-    align-items: flex-start;
-    margin: 0;
-  }
-  #portfolio-output :is(.col-md-4, .col-md-8) {
-    padding: 3mm !important;
-  }
-  #portfolio-output .col-md-4 { width: 32%; }
-  #portfolio-output .col-md-8 { width: 66%; }
-  #portfolio-output .template3-card { max-width: none !important; }
-  #portfolio-output h5, #portfolio-output .icon-title { break-after: avoid; }
-  #portfolio-output li { break-inside: avoid; }
-  #portfolio-output ul { padding-left: 1.1rem; }
+  #portfolio-output article { border-radius: 0; box-shadow: none; }
+  #portfolio-output h3, #preview-name { break-after: avoid; }
+  #portfolio-output header, #portfolio-output li, .contact-list { break-inside: avoid; }
   #portfolio-output [hidden] { display: none !important; }
 }

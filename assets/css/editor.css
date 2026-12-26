@@ -119,17 +119,8 @@ main.editor {
   flex: 1;
   container-type: inline-size;
 }
-#portfolio-output { margin-inline: auto; max-width: 1000px; font-size: clamp(.78rem,1.85cqw,1rem); }
+#portfolio-output { margin-inline: auto; max-width: 1000px; font-size: clamp(.875rem,1.85cqw,1rem); }
 #portfolio-output article { box-shadow: 0 1rem 3rem #0003; border-radius: .8rem; }
-#portfolio-output h5 { font-size: 1.24em; }
-#portfolio-output #preview-name { font-size: 1.8em; }
-#portfolio-output :is(.left-panel,.right-panel,.template3-card) { padding: 1.65em; }
-#portfolio-output section { margin-top: 1.6em; }
-#portfolio-output .right-panel section:first-child { margin: 0; }
-#portfolio-output .left-panel { border-radius: .8rem 0 0 .8rem; }
-#portfolio-output #preview-img { max-width: 100%; height: auto; }
-.sample #preview-img-container { border-radius: 50%; background: url("../images/avery.svg") center / cover; width: 6.5em; height: 6.5em; margin-bottom: 1rem; }
-.minimal-layout #preview-img-container { margin-inline: auto; }
 #example-note { color: #c5d5da; font-size: .87rem; text-align: center; margin: 1.25rem auto 0; }
 .editor.expanded { grid-template-columns: 1fr; }
 .editor.expanded :is(.rail,.fields) { display: none; }
@@ -162,8 +153,6 @@ main.editor {
   .rail { padding-inline: .65rem; }
   #section-list button { font-size: .85rem; }
   .step-buttons button { padding: .7rem; font-size: .84rem; }
-  #portfolio-output .left-panel { border-radius: .8rem .8rem 0 0; }
-  .canvas #portfolio-output { padding: 0 !important; }
 }
 @media (max-width: 360px) {
   .preview-bar { padding-inline: .65rem; gap: .3rem; }

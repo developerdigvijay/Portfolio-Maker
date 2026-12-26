@@ -1,36 +1,5 @@
 html { scroll-behavior: smooth; }
 
-#preview-img {
-  border-radius: 50% !important;
-  object-fit: cover;
-  object-position: center;
-}
-
-#preview-skills {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 0.5rem !important;
-  justify-content: center !important;
-  align-items: center !important;
-  list-style: none !important;
-  padding-left: 0 !important;
-  margin-bottom: 1rem !important;
-}
-#preview-skills li {
-  background: #f5f5f5;
-  border-radius: 20px;
-  padding: 0.3em 1em;
-  font-size: 1em;
-  color: #333;
-  border: 1px solid #e0e0e0;
-}
-@media screen and (max-width: 767px) {
-  #portfolio-output { padding: .5rem !important; }
-  .cv-layout { flex-direction: column; }
-  .cv-layout, .cv-layout > div { min-height: auto !important; }
-  .cv-layout > div { padding: 1rem !important; }
-}
-
 main.editor { max-width: 1060px; }
 .editor > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .editor > header h1 { letter-spacing: -.04em; margin: 0; font-weight: 650; }
@@ -64,9 +33,6 @@ main.editor { max-width: 1060px; }
   #draft-status { display: block; margin-top: .5rem; }
 }
 
-#portfolio-output :is(.row, .cv-layout) > *, #preview-skills li { min-width: 0; max-width: 100%; }
-#preview-about, #preview-address, #portfolio-output li div { white-space: pre-line; }
-
 .field-error, #photo-error { color: #ffadb5; font-size: .9rem; margin-top: .4rem; }
 #portfolio-form .form-control.is-invalid { border-color: #ff939e; }
 
@@ -79,7 +45,7 @@ main.editor { max-width: 1060px; }
   padding: .65rem;
   font-weight: 600;
 }
-.design-options img { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; object-position: top; border-radius: .3rem; margin-bottom: .5rem; }
+.design-options img { display: block; width: 100%; aspect-ratio: 25 / 19; object-fit: cover; object-position: top; border-radius: .3rem; margin-bottom: .5rem; }
 .design-options button[aria-pressed=true] { color: #ffda6a; border-color: #ffc107; background: #322d1d; }
 @media (max-width: 575px) {
   .design-options { grid-template-columns: 1fr; gap: .5rem; }

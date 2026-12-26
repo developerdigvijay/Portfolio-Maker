@@ -28,6 +28,14 @@ function link(value, label) {
   });
 }
 
+const monthFormat = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+function formatMonth(value) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(value)) return value;
+  const date = new Date(value + '-01T00:00:00Z');
+  return monthFormat.format(date);
+}
+
 function renderEntry(type, values) {
   const [title, detail, start, end, description] = values.map(v => v.trim());
   const item = document.createElement('li');
@@ -37,10 +45,10 @@ function renderEntry(type, values) {
     if (end) item.append(element('div', end));
     if (start) item.append(element('em', start));
   } else {
-    if (detail) item.append(title ? ' – ' : '', detail);
+    if (detail) item.append(title ? ' · ' : '', detail);
     const certificate = type === 'certification';
-    const dates = certificate ? start : [start, end].filter(Boolean).join(' – ');
-    if (dates) item.append(' (' + dates + ')');
+    const dates = (certificate ? [start] : [start, end]).filter(Boolean).map(formatMonth);
+    if (dates.length) item.append(element('small', dates.join(' – ')));
     const summary = certificate ? end : description;
     if (summary) item.append(element('div', summary));
   }
@@ -81,7 +89,6 @@ function renderPhoto(photo) {
   const img = new Image(120, 120);
   img.id = 'preview-img';
   img.alt = 'Profile';
-  img.className = 'mb-3';
   img.src = photo;
   container.append(img);
 }
