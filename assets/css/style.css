@@ -79,7 +79,7 @@ main.editor { max-width: 1060px; }
   padding: .65rem;
   font-weight: 600;
 }
-.design-options img { display: block; width: 100%; aspect-ratio: 1.55; object-fit: cover; object-position: top; border-radius: .3rem; margin-bottom: .5rem; }
+.design-options img { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; object-position: top; border-radius: .3rem; margin-bottom: .5rem; }
 .design-options button[aria-pressed=true] { color: #ffda6a; border-color: #ffc107; background: #322d1d; }
 @media (max-width: 575px) {
   .design-options { grid-template-columns: 1fr; gap: .5rem; }
