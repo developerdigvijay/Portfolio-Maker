@@ -50,7 +50,6 @@
           type="button"
           class="btn btn-sm btn-link position-absolute end-0 top-0 h-100 d-flex align-items-center me-2 p-0"
           style="color: #888"
-          onclick="togglePassword('password', this)"
           aria-label="Toggle password visibility"
         >
           <i class="fa fa-eye" aria-hidden="true"></i>
@@ -64,20 +63,8 @@
       <a href="forgot.html" class="btn btn-link text-warning" id="retry" hidden>Request a new link</a>
       <a href="login.html" class="btn btn-link text-warning">← Back to Login</a>
     </div>
+    <script src="assets/js/password.js"></script>
     <script>
-      function togglePassword(inputId, btn) {
-        const input = document.getElementById(inputId);
-        const icon = btn.querySelector("i");
-        if (input.type === "password") {
-          input.type = "text";
-          icon.classList.remove("fa-eye");
-          icon.classList.add("fa-eye-slash");
-        } else {
-          input.type = "password";
-          icon.classList.remove("fa-eye-slash");
-          icon.classList.add("fa-eye");
-        }
-      }
       const token = new URLSearchParams(location.hash.slice(1)).get("token");
       history.replaceState(null, "", location.pathname);
       const retry = document.getElementById("retry");

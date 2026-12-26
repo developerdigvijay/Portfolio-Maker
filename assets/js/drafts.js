@@ -86,6 +86,10 @@ async function saveDraft() {
     if (dirty) scheduleSave();
   } catch (error) {
     dirty = true;
+    if (error.message === '413') {
+      statusLine.textContent = 'Draft exceeds 1 MB. Shorten your entries and save again.';
+      return;
+    }
     statusLine.textContent = error.message === '401'
       ? 'Session expired. Log in again in another tab, then save.'
       : 'Could not save. Check your connection and retry.';

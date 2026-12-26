@@ -67,27 +67,40 @@ app.get('/register.html', disableAuthPages, (req, res) => {
 
 // Registration
 app.post('/api/register', async (req, res) => {
-  const { name, email, password } = req.body;
-  if (!name || !email || !password) return res.status(400).json({ error: 'All fields required.' });
+  const { name, email, password } = req.body || {};
+  if (typeof name !== 'string' || !name.trim() || name.trim().length > 100) {
+    return res.status(400).json({ error: 'Enter a name of 1 to 100 characters.' });
+  }
+  if (typeof email !== 'string' || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) {
+    return res.status(400).json({ error: 'Enter a valid email address.' });
+  }
+  if (typeof password !== 'string' || password.length < 6 || bcrypt.truncates(password)) {
+    return res.status(400).json({ error: 'Use at least 6 characters and at most 72 bytes.' });
+  }
   const existing = await User.findOne({ email });
   if (existing) return res.status(400).json({ error: 'Email already registered.' });
 // Login route: check credentials
   const hash = await bcrypt.hash(password, 10);
-  const user = await User.create({ name, email, password: hash });
+  const user = await User.create({ name: name.trim(), email, password: hash });
   req.session.userId = user._id;
+  req.session.startedAt = Date.now();
   req.session.userName = user.name;
   res.json({ success: true });
 });
 
 // Login
 app.post('/api/login', async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
+  if (typeof email !== 'string' || typeof password !== 'string') {
+    return res.status(400).json({ error: 'Email and password are required.' });
+  }
   const user = await User.findOne({ email });
 // Logout route: destroy session
   if (!user) return res.status(400).json({ error: 'Invalid credentials.' });
   const match = await bcrypt.compare(password, user.password);
   if (!match) return res.status(400).json({ error: 'Invalid credentials.' });
   req.session.userId = user._id;
+  req.session.startedAt = Date.now();
   req.session.userName = user.name;
   res.json({ success: true, name: user.name });
 });
@@ -106,18 +119,21 @@ app.get('/api/user', async (req, res) => {
   if (!req.session.userId) return res.json({ authenticated: false });
   // Fetch user from DB to get email and joining date
 // Forgot password: generate reset link
-  const user = await User.findById(req.session.userId);
+  const user = await User.findById(req.session.userId, 'name email createdAt draft.templateSelector');
   if (!user) return res.json({ authenticated: false });
   res.json({
     authenticated: true,
     name: user.name,
     email: user.email,
+    hasDraft: Boolean(user.draft?.templateSelector),
+    sessionStart: req.session.startedAt,
     joinedAt: user.createdAt
   });
 });
 
 installRecovery(app, User, recoveryMail(process.env));
 require('./drafts').installDrafts(app, User);
+require('./profile').installProfile(app, User);
 
 // Protect main form/page
 app.get('/form.html', requireAuth, (req, res) => {
@@ -138,6 +154,14 @@ app.delete('/api/delete-account', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete account.' });
   }
+});
+
+app.use('/api', (error, req, res, next) => {
+  if (res.headersSent) return next(error);
+  if (error.code === 11000) return res.status(409).json({ error: 'Email already registered.' });
+  if (error.status === 413) return res.status(413).json({ error: 'Request too large.' });
+  if (error.status === 400) return res.status(400).json({ error: 'Invalid request.' });
+  res.status(500).json({ error: 'Could not complete your request. Please try again.' });
 });
 
 app.use(publicFiles);

@@ -49,17 +49,9 @@ button[aria-label="Toggle password visibility"] {
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
   padding: 2rem;
 }
-.profile-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-.profile-header i {
-  font-size: 2.5rem;
-  color: #fff;
-}
-.profile-name {
-  font-size: 1.5rem;
-  font-weight: bold;
-}
+.profile-container { overflow-wrap: anywhere; }
+#account-details > :is(section, form, details) { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #454b50; }
+#account-details .danger-zone { border-color: #ac4551; color: #ffc6cc; }
+#account-details [role=status] { color: #ffda6a; }
+
+.was-validated .position-relative input.form-control { background-image: none; }
