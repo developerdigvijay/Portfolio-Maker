@@ -72,6 +72,22 @@ function renderEntry(type, values) {
 }
 
 function populatePortfolio() {
+  const output = byId('portfolio-output');
+  const design = byId('templateSelector').value;
+  const empty = !photo && ![...builder.querySelectorAll('input, textarea')]
+    .some(field => field.type !== 'file' && field.value.trim());
+  byId('example-note').hidden = !empty;
+  byId('preview-title').textContent = empty ? 'Sample preview' : 'Live preview';
+  if (empty) {
+    renderExample(design);
+    output.classList.add('sample');
+    return;
+  }
+  if (output.classList.contains('sample')) {
+    output.classList.remove('sample');
+    renderTemplate(design);
+    updateProfileImage();
+  }
   for (const field of ['fullName', 'email', 'phone', 'address', 'about']) {
     byId('preview-' + (field === 'fullName' ? 'name' : field)).textContent = byId(field).value;
   }
@@ -104,16 +120,13 @@ builder.querySelectorAll('[data-add]').forEach(button => {
     byId(type + '-section').lastElementChild.querySelector('input').focus();
   });
 });
-byId('preview-button').addEventListener('click', () => {
-  if (!validateForm()) return;
-  const preview = byId('preview-section');
-  preview.focus({ preventScroll: true });
-  preview.scrollIntoView();
-});
 byId('print-button').addEventListener('click', () => {
-  if (validateForm()) printPortfolio();
+  if (ready && validateForm()) printPortfolio();
 });
-byId('templateSelector').addEventListener('change', generatePreview);
+byId('templateSelector').addEventListener('change', () => {
+  generatePreview();
+  scheduleSave();
+});
 document.addEventListener('DOMContentLoaded', generatePreview);
 
 const designs = builder.querySelectorAll('[data-design]');
@@ -177,11 +190,14 @@ function validateForm() {
     const error = fieldError(field);
     showError(field, error);
     if (error) {
-      field.closest('details').open = true;
       first ||= field;
     }
   }
-  first?.focus();
+  if (first) {
+    const panel = first.closest('section');
+    selectPanel(steps.findIndex(button => button.getAttribute('aria-controls') === panel.id));
+    first.focus();
+  }
   return !first;
 }
 
@@ -215,5 +231,7 @@ builder.addEventListener('reset', event => {
   }
   builder.querySelectorAll('.is-invalid').forEach(field => showError(field, ''));
   clearPhoto();
-  queueMicrotask(generatePreview);
+  selectPanel(0);
+  // Wait for the browser to reset the inputs and associated design selector.
+  setTimeout(generatePreview, 0);
 });

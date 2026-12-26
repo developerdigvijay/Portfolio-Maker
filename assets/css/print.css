@@ -2,10 +2,10 @@
 
 @media print {
   body.bg-dark { background: white !important; }
-  body > nav, main > :not(#preview-section), #preview-section > h2 {
+  .preview-bar, #example-note, #portfolio-output.sample, body > nav, main > :not(#preview-section), #preview-section > h2 {
     display: none !important;
   }
-  main.container, #preview-section.container, #portfolio-output {
+  main.editor, main.container, #preview-section.container, #portfolio-output {
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;

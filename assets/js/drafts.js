@@ -35,6 +35,8 @@ function restore(draft) {
 
 async function loadDraft() {
   builder.inert = true;
+  byId('print-button').disabled = true;
+  byId('templateSelector').disabled = true;
   saveButton.disabled = true;
   statusLine.textContent = 'Opening your draft…';
   try {
@@ -47,8 +49,10 @@ async function loadDraft() {
     if (draft) restore(draft);
     ready = true;
     saveButton.textContent = 'Save now';
-    statusLine.textContent = draft ? 'Saved draft restored.' : 'Changes save to your account automatically.';
+    statusLine.textContent = draft ? 'Saved draft restored.' : 'Autosave on';
     builder.inert = false;
+    byId('print-button').disabled = false;
+    byId('templateSelector').disabled = false;
   } catch {
     statusLine.textContent = 'Could not open your draft. Retry before editing.';
     saveButton.textContent = 'Retry';
@@ -134,6 +138,7 @@ byId('profileImg').addEventListener('change', async event => {
   } finally {
     readingPhoto = false;
     updateProfileImage();
+    populatePortfolio();
     scheduleSave();
   }
 });
@@ -143,6 +148,7 @@ function clearPhoto() {
   byId('profileImg').value = '';
   byId('photo-error').textContent = '';
   updateProfileImage();
+  populatePortfolio();
   scheduleSave();
 }
 

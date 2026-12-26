@@ -1,0 +1,52 @@
+const workspace = document.querySelector('.editor');
+const fields = document.querySelector('.fields');
+const steps = [...document.querySelectorAll('#section-list button')];
+const previewButton = byId('preview-button');
+const preview = byId('preview-section');
+let stepIndex = 0;
+
+function setPreview(expanded) {
+  workspace.classList.toggle('expanded', expanded);
+  previewButton.setAttribute('aria-pressed', String(expanded));
+  previewButton.querySelector('span').textContent = expanded ? 'Edit' : 'Preview';
+  previewButton.querySelector('i').className = expanded ? 'fa-solid fa-pen' : 'fa-regular fa-eye';
+  if (expanded) {
+    preview.focus({ preventScroll: true });
+    preview.querySelector('.canvas').scrollTop = 0;
+  }
+}
+
+function selectPanel(index, focus = true) {
+  setPreview(false);
+  stepIndex = index;
+  steps.forEach((button, i) => {
+    const panel = byId(button.getAttribute('aria-controls'));
+    panel.hidden = i !== index;
+    if (i === index) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
+  byId('previous').disabled = index === 0;
+  byId('next').textContent = index === steps.length - 1
+    ? 'Preview portfolio' : 'Next · ' + steps[index + 1].textContent;
+  fields.scrollTop = 0;
+  if (focus) {
+    steps[index].scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    byId('panel-' + index).querySelector('h2').focus({ preventScroll: true });
+  }
+}
+
+steps.forEach((button, i) => button.addEventListener('click', () => selectPanel(i)));
+byId('previous').addEventListener('click', () => selectPanel(stepIndex - 1));
+byId('next').addEventListener('click', () => {
+  if (stepIndex === steps.length - 1) setPreview(true);
+  else selectPanel(stepIndex + 1);
+});
+previewButton.addEventListener('click', () => setPreview(!workspace.classList.contains('expanded')));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && workspace.classList.contains('expanded')) {
+    setPreview(false);
+    previewButton.focus();
+  }
+});
+builder.addEventListener('submit', event => event.preventDefault());
+selectPanel(0, false);
