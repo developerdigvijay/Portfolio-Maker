@@ -121,7 +121,7 @@ function setupFields(root) {
     parent.querySelector('.field-error')?.remove();
     const feedback = element('div', '');
     feedback.id = field.id + '-error';
-    field.setAttribute('aria-describedby', feedback.id);
+    field.setAttribute('aria-describedby', field.id === 'profileImg' ? 'photo-error ' + feedback.id : feedback.id);
     feedback.className = 'field-error';
     feedback.setAttribute('role', 'alert');
     parent.append(feedback);

@@ -100,7 +100,13 @@
               <div class="col-md-6">
                 <label for="profileImg" class="form-label">Profile photo</label>
                 <input type="file" id="profileImg" class="form-control" accept="image/jpeg,image/png,image/webp">
-                <button type="button" class="btn btn-link text-warning" id="remove-photo" hidden>Remove photo</button>
+                <div id="photo-tools" hidden>
+                  <img id="photo-thumbnail" width="40" height="40" alt="Current profile photo">
+                  <button type="button" id="adjust-photo" aria-haspopup="dialog" aria-controls="photo-editor">Adjust photo</button>
+                  <button type="button" id="remove-photo" aria-label="Remove photo" title="Remove photo">
+                    <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                  </button>
+                </div>
                 <div id="photo-error" role="alert"></div>
               </div>
               <div class="col-md-6">
@@ -299,6 +305,28 @@
         <button type="button">Undo</button>
       </div>
     </template>
+    <dialog id="photo-editor" aria-labelledby="crop-title" aria-describedby="crop-help">
+      <form method="dialog">
+        <div class="crop-heading">
+          <h2 id="crop-title">Adjust photo</h2>
+          <button type="button" id="reset-crop">Reset</button>
+        </div>
+        <p id="crop-help">Zoom in to crop. Drag the photo or use the arrow keys to position it.</p>
+        <div class="crop-frame">
+          <canvas width="360" height="360" tabindex="0" id="crop-preview" aria-label="Photo position" aria-describedby="crop-help" autofocus></canvas>
+        </div>
+        <div class="crop-zoom">
+          <label for="photo-zoom">Zoom</label>
+          <input type="range" id="photo-zoom" min="100" max="300" value="100">
+          <output for="photo-zoom" id="zoom-value">100%</output>
+        </div>
+        <p id="crop-note">Choose the original file again to include more of the picture.</p>
+        <div class="crop-actions">
+          <button type="button" id="cancel-crop">Cancel</button>
+          <button type="submit" id="apply-crop">Apply crop</button>
+        </div>
+      </form>
+    </dialog>
     <dialog id="draft-conflict" aria-labelledby="conflict-heading" aria-describedby="conflict-note">
       <p class="caption">Autosave paused</p>
       <h2 id="conflict-heading">Your draft changed elsewhere</h2>
@@ -333,6 +361,7 @@
     <script src="assets/js/validation.js"></script>
     <script src="assets/js/entries.js"></script>
     <script src="assets/js/editor.js"></script>
+    <script src="assets/js/photo.js"></script>
     <script src="assets/js/drafts.js"></script>
     <script src="assets/js/draft-conflict.js"></script>
     <script src="assets/js/navbar.js"></script>

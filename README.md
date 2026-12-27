@@ -33,7 +33,7 @@ Password recovery needs all three email settings. Without them the app still sta
 - **Profile** lets you reopen your draft, edit your display name, change your password or delete your account. Account deletion also removes the draft.
 - Use the up and down arrows to order entries in Education, Work experience, Projects and Certifications. The preview and PDF follow that order. **Undo** restores the last removal in each section until you remove another entry there, reset the portfolio or leave the editor.
 - You can preview your work at any time. Printing requires a name and email. If **Print / PDF** flags any fields, use **Next issue** to move between them. Section counts update as you edit. Empty optional sections stay out of the PDF.
-- The editor crops the photo to a 360 × 360 JPEG. Each draft request is limited to 1 MB. **Reset** clears the saved draft after confirmation.
+- The editor centers the photo by default. Click **Adjust photo** to zoom and reposition it by dragging or using the arrow keys. **Apply crop** updates the preview and saves only the 360 × 360 JPEG. The original stays in the tab until you reload, leave, remove or replace the photo. After a reload, select the original again to recover areas outside the saved crop. Each draft request is limited to 1 MB. **Reset** clears the saved draft after confirmation.
 - Choose Minimal, Professional or Modern. Use **Print / Save as PDF** and select the browser’s PDF destination. Print styles target A4. Check page breaks before saving.
 
 ## Checks

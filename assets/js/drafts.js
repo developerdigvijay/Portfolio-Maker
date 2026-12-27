@@ -141,55 +141,6 @@ async function writeDraft() {
   }
 }
 
-function updateProfileImage() {
-  byId('remove-photo').hidden = !photo;
-  renderPhoto(photo);
-}
-
-byId('profileImg').addEventListener('change', event => {
-  const file = event.target.files[0];
-  if (!file) return;
-  showDraftStatus('Preparing photo…', 'busy');
-  const task = readPhoto(file);
-  pendingPhoto = task;
-  task.finally(() => {
-    if (pendingPhoto !== task) return;
-    pendingPhoto = null;
-    updateProfileImage();
-    populatePortfolio();
-    scheduleSave();
-  });
-});
-
-async function readPhoto(file) {
-  try {
-    const image = await createImageBitmap(file);
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 360;
-    const side = Math.min(image.width, image.height);
-    canvas.getContext('2d').drawImage(image, (image.width - side) / 2, (image.height - side) / 2,
-      side, side, 0, 0, 360, 360);
-    image.close();
-    if (byId('profileImg').files[0] !== file) return;
-    photo = canvas.toDataURL('image/jpeg', 0.9);
-    byId('photo-error').textContent = '';
-  } catch {
-    if (byId('profileImg').files[0] !== file) return;
-    byId('photo-error').textContent = 'Choose a valid JPEG, PNG or WebP picture.';
-  }
-}
-
-function clearPhoto() {
-  pendingPhoto = null;
-  photo = '';
-  byId('profileImg').value = '';
-  byId('photo-error').textContent = '';
-  updateProfileImage();
-  populatePortfolio();
-  scheduleSave();
-}
-
-byId('remove-photo').addEventListener('click', clearPhoto);
 saveButton.addEventListener('click', () => {
   if (conflict) {
     if (pendingPhoto) pendingPhoto.then(reviewConflict);
@@ -198,7 +149,9 @@ saveButton.addEventListener('click', () => {
   else if (pendingPhoto) flushDraft();
   else saveDraft();
 });
-builder.addEventListener('input', scheduleSave);
+builder.addEventListener('input', event => {
+  if (event.target.type !== 'file') scheduleSave();
+});
 window.addEventListener('beforeunload', event => {
   if (dirty || pendingSave || pendingPhoto) {
     event.preventDefault();
