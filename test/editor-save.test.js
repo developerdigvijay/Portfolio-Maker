@@ -36,12 +36,35 @@ async function editor(save, draft = null) {
       context.scheduleSave();
     },
     projects: byId('project-section').children,
+    palette: byId('palette'),
     save: context.saveDraft,
     flush: context.flushDraft,
     status: byId('draft-status'),
     button: byId('save-draft'),
   };
 }
+
+test('a color choice alone is saved and switching back to Original clears an otherwise blank draft', async () => {
+  const writes = [];
+  const session = await editor(({ draft }) => {
+    writes.push(draft);
+    return { ok: true };
+  });
+  session.palette.value = 'Ocean';
+  await session.save();
+  assert.equal(writes[0].palette, 'Ocean');
+  session.palette.value = '';
+  await session.save();
+  assert.equal(writes[1], null);
+});
+
+test('old drafts keep their original colors and newer drafts restore their saved palette', async () => {
+  const draft = { templateSelector: 'template3', project: [['Site', '', '', '']] };
+  const original = await editor(null, draft);
+  assert.equal(original.palette.value, '');
+  const themed = await editor(null, { ...draft, palette: 'Ember' });
+  assert.equal(themed.palette.value, 'Ember');
+});
 
 test('leaving the editor waits for a slow save and then writes the latest edit', async () => {
   const first = Promise.withResolvers();

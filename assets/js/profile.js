@@ -37,6 +37,7 @@ async function showPortfolio(hasDraft) {
     fillPortfolio(draft);
     renderPhoto(draft.photo);
     const output = field('portfolio-output');
+    output.dataset.palette = draft.palette || '';
     if (!draft.photo && ![...output.querySelectorAll('[id^="preview-"]')].some(node => node.textContent.trim())) {
       message.textContent = 'Your design is saved. Add your first details in the editor.';
       message.hidden = false;

@@ -1,10 +1,32 @@
+/* Each palette pairs dark ink on light paper with a lighter accent on dark panels. */
+[data-palette="Ocean"] {
+  --tone: #1356a1; --wash: #e5efff; --highlight: #94dfff;
+  --deep: #112b4a; --mid: #183f6c; --glow: #19557a;
+}
+[data-palette="Plum"] {
+  --tone: #753986; --wash: #f5e9fc; --highlight: #edbfff;
+  --deep: #30203e; --mid: #492f60; --glow: #6b3a69;
+}
+[data-palette="Forest"] {
+  --tone: #176146; --wash: #def3e9; --highlight: #93efc7;
+  --deep: #10332c; --mid: #18483c; --glow: #20584b;
+}
+[data-palette="Ember"] {
+  --tone: #a33819; --wash: #fff0e6; --highlight: #ffc396;
+  --deep: #3e2425; --mid: #5a3030; --glow: #793b28;
+}
+[data-palette="Slate"] {
+  --tone: #3b5069; --wash: #ebeff5; --highlight: #d5e6ff;
+  --deep: #202937; --mid: #344358; --glow: #445669;
+}
+
 /* All measurements scale with the preview, from the homepage to the printed page. */
 #portfolio-output {
   --ink: #152536;
   --subtle: #526174;
-  --accent: #15568a;
+  --accent: var(--tone, #15568a);
   --space: 2em;
-  --chip: #e7eff6;
+  --chip: var(--wash, #e7eff6);
   font-family: "Segoe UI", system-ui, sans-serif;
   line-height: 1.48;
   overflow-wrap: anywhere;
@@ -57,9 +79,9 @@
 
 /* Minimal */
 #portfolio-output .minimal-layout {
-  --accent: #286351;
-  --chip: #e8f2ed;
-  color: #1c352f;
+  --accent: var(--tone, #286351);
+  --chip: var(--wash, #e8f2ed);
+  color: var(--deep, #1c352f);
   border-top: .35em solid var(--accent);
 }
 .minimal-layout .left-panel { border-right: 1px solid #d7e1da; }
@@ -73,9 +95,9 @@
 
 /* Professional */
 .cv-layout .left-panel {
-  --accent: #ffd175;
+  --accent: var(--highlight, #ffd175);
   --subtle: #c4d1de;
-  background: #182938;
+  background: var(--deep, #182938);
   border-radius: .8em 0 0 .8em;
   color: white;
 }
@@ -84,15 +106,15 @@
 #portfolio-output .cv-layout h3 { letter-spacing: -.015em; font-size: 1.2em; text-transform: none; }
 .cv-layout h3 i { margin-right: .55em; font-size: .84em; }
 #portfolio-output .cv-layout .right-panel h3 { color: var(--ink); }
-.cv-layout .right-panel h3 i { color: #a26200; }
-.cv-layout .right-panel ul:not(#preview-skills) li { border-left: .18em solid #efb543; padding-left: .9em; }
+.cv-layout .right-panel h3 i { color: var(--tone, #a26200); }
+.cv-layout .right-panel ul:not(#preview-skills) li { border-left: .18em solid var(--tone, #efb543); padding-left: .9em; }
 
 /* Modern */
 #portfolio-output .template3-card {
-  --accent: #82f1ea;
+  --accent: var(--highlight, #82f1ea);
   --subtle: #bdd0ea;
-  --chip: #234c69;
-  background: #132d4c;
+  --chip: var(--mid, #234c69);
+  background: var(--deep, #132d4c);
   color: #f1f6ff;
   padding: 0 var(--space) .55em;
 }
@@ -100,7 +122,7 @@
   display: flex;
   align-items: center;
   gap: 1.65em;
-  background: radial-gradient(ellipse at 95% 0, #126677, transparent 66%), #1c4169;
+  background: radial-gradient(ellipse at 95% 0, var(--glow, #126677), transparent 66%), var(--mid, #1c4169);
   padding: var(--space);
   margin-inline: calc(-1 * var(--space));
   border-radius: .8em .8em 0 0;

@@ -3,6 +3,7 @@ const groups = { education: 5, experience: 5, project: 4, certification: 4 };
 
 function validDraft(draft) {
   return draft && ['template1', 'template2', 'template3'].includes(draft.templateSelector)
+    && (draft.palette === undefined || ['Ocean', 'Plum', 'Forest', 'Ember', 'Slate'].includes(draft.palette))
     && fields.every(key => typeof draft[key] === 'string')
     && typeof draft.photo === 'string'
     && (!draft.photo || /^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(draft.photo))

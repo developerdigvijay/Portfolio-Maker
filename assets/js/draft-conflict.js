@@ -5,7 +5,7 @@ const compareFields = {
   fullName: 'Name', email: 'Email', phone: 'Phone', address: 'Location',
   linkedin: 'LinkedIn', github: 'GitHub', about: 'About', photo: 'Photo',
   education: 'Education', experience: 'Experience', project: 'Projects',
-  skills: 'Skills', certification: 'Certifications', templateSelector: 'Template',
+  skills: 'Skills', certification: 'Certifications', templateSelector: 'Template', palette: 'Color palette',
 };
 
 function describeValue(id, value, title) {
@@ -34,8 +34,8 @@ function reviewConflict() {
   const saved = conflict.draft;
   table.replaceChildren();
   for (const [id, label] of Object.entries(compareFields)) {
-    const here = local?.[id];
-    const there = saved?.[id];
+    const here = id === 'palette' && local ? local.palette || 'Original' : local?.[id];
+    const there = id === 'palette' && saved ? saved.palette || 'Original' : saved?.[id];
     if (JSON.stringify(here) === JSON.stringify(there)) continue;
     if (!local || !saved) {
       const value = here ?? there;

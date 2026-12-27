@@ -6,7 +6,7 @@ function populatePortfolio() {
   const empty = !photo && ![...builder.querySelectorAll('.form-control, .ongoing:checked')]
     .some(field => field.type !== 'file' && field.value.trim());
   byId('example-note').hidden = !empty;
-  byId('preview-title').textContent = empty ? 'Sample preview' : 'Live preview';
+  byId('preview-state').textContent = empty ? 'Sample' : 'Live';
   if (empty) {
     renderExample(design);
     output.classList.add('sample');
@@ -28,6 +28,33 @@ byId('templateSelector').addEventListener('change', () => {
 });
 document.addEventListener('DOMContentLoaded', generatePreview);
 
+const palette = byId('palette');
+const paletteOptions = byId('palette-options');
+for (const option of palette.options) {
+  const button = element('button', option.textContent);
+  button.type = 'button';
+  button.dataset.palette = option.value;
+  button.addEventListener('click', () => {
+    palette.value = option.value;
+    changePalette();
+  });
+  paletteOptions.append(button);
+}
+
+function showPalette() {
+  byId('portfolio-output').dataset.palette = palette.value;
+  for (const button of paletteOptions.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.palette === palette.value));
+  }
+}
+
+function changePalette() {
+  showPalette();
+  scheduleSave();
+}
+
+palette.addEventListener('change', changePalette);
+
 const designs = builder.querySelectorAll('[data-design]');
 designs.forEach(button => button.addEventListener('click', () => selectDesign(button.dataset.design)));
 
@@ -38,6 +65,7 @@ function selectDesign(id) {
 }
 
 function generatePreview() {
+  showPalette();
   skillEditor.render();
   designs.forEach(button => button.setAttribute('aria-pressed',
     String(button.dataset.design === byId('templateSelector').value)));

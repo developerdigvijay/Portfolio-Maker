@@ -273,7 +273,9 @@
           <section class="design-panel" id="panel-6">
             <p class="caption">Step 7 of 7</p>
             <h2 tabindex="-1">Choose a design</h2>
-            <!-- Template Selector -->
+            <h3 id="palette-heading">Color palette</h3>
+            <div class="palette-options" id="palette-options" role="group" aria-labelledby="palette-heading"></div>
+            <h3>Layout</h3>
             <div class="design-options" role="group" aria-label="Portfolio design">
               <button type="button" id="template1" data-design="template1"><img src="assets/images/design-1.png" alt="">Minimal</button>
               <button type="button" id="template2" data-design="template2"><img src="assets/images/design-2.png" alt="">Professional</button>
@@ -289,7 +291,18 @@
       </div>
       <section id="preview-section" tabindex="-1" aria-label="Portfolio preview">
         <div class="preview-bar">
-          <h2 id="preview-title">Live preview</h2>
+          <h2 id="preview-title"><span id="preview-state">Live</span><span> preview</span></h2>
+          <label>
+            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+            <select id="palette" form="portfolio-form" aria-label="Color palette">
+              <option value="">Original</option>
+              <option>Ocean</option>
+              <option>Plum</option>
+              <option>Forest</option>
+              <option>Ember</option>
+              <option>Slate</option>
+            </select>
+          </label>
           <select id="templateSelector" form="portfolio-form" aria-label="Select preview design">
             <option value="template1">Minimal</option>
             <option value="template2">Professional</option>
