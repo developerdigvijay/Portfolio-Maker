@@ -226,6 +226,33 @@ main.editor {
 @media (pointer: coarse) {
   .entry-tools button, .entry-undo button { min-width: 44px; min-height: 44px; }
 }
+
+#skills { field-sizing: content; min-height: 6rem; max-height: min(14rem, 38dvh); }
+#skill-count {
+  margin: 1.2rem 0 .7rem;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 600;
+}
+#skill-list {
+  display: grid;
+  gap: .5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#skill-list li {
+  min-width: 0;
+  background: #0e151b;
+  border: 1px solid var(--edge);
+  border-radius: .8rem;
+  padding: .45rem .55rem .45rem .9rem;
+}
+#skill-list h3 { font-size: .96rem; overflow-wrap: anywhere; }
+#skill-list button { flex-shrink: 0; scroll-margin-top: 10rem; }
+#panel-4 .entry-undo { margin: .75rem 0; }
+#panel-4 .entry-undo button { scroll-margin-top: 10rem; }
+
 #portfolio-form .btn-outline-primary { --bs-btn-color: var(--mint); --bs-btn-border-color: #427966; --bs-btn-hover-bg: #193932; }
 .step-buttons { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--edge); }
 #next::after { content: "\f061"; font: 900 .82rem "Font Awesome 6 Free"; margin-left: .65rem; }

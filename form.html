@@ -235,12 +235,13 @@
           <section id="panel-4">
             <p class="caption">Step 5 of 7</p>
             <h2 tabindex="-1">Skills</h2>
-            <div class="row g-3">
-              <div class="col-12">
-                <label class="form-label">Enter Skills (comma separated)</label>
-                <input type="text" id="skills" class="form-control" placeholder="e.g. HTML, CSS, JavaScript, Bootstrap">
-              </div>
+            <p id="skills-help" class="hint">Separate skills with commas or new lines. Repeated skills appear once.</p>
+            <div>
+              <label for="skills" class="form-label">Type or paste your skills</label>
+              <textarea id="skills" class="form-control" rows="3" placeholder="HTML, CSS, JavaScript, Figma" aria-describedby="skills-help"></textarea>
             </div>
+            <p id="skill-count" hidden></p>
+            <ol id="skill-list" aria-label="Skills in portfolio order"></ol>
           </section>
           <!-- Certifications -->
           <section id="panel-5">
@@ -370,6 +371,7 @@
     <script src="assets/js/script.js"></script>
     <script src="assets/js/validation.js"></script>
     <script src="assets/js/entries.js"></script>
+    <script src="assets/js/skills.js"></script>
     <script src="assets/js/editor.js"></script>
     <script src="assets/js/photo.js"></script>
     <script src="assets/js/drafts.js"></script>

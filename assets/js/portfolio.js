@@ -55,6 +55,17 @@ function renderEntry(type, values) {
   return item;
 }
 
+// Preserve the first spelling and order across the editor, profile and PDF.
+function parseSkills(text) {
+  const names = new Map();
+  for (const part of text.split(/[,\r\n]+/)) {
+    const name = part.trim().replace(/^(?:[•-](?:\s+|$))+/, '');
+    const key = name.toLowerCase();
+    if (name && !names.has(key)) names.set(key, name);
+  }
+  return [...names.values()];
+}
+
 function fillPortfolio(draft) {
   for (const field of ['fullName', 'email', 'phone', 'address', 'about']) {
     byId('preview-' + (field === 'fullName' ? 'name' : field)).textContent = draft[field];
@@ -62,7 +73,7 @@ function fillPortfolio(draft) {
   for (const [id, label] of [['linkedin', 'LinkedIn'], ['github', 'GitHub']]) {
     byId('preview-' + id).replaceChildren(link(draft[id], label));
   }
-  const skills = draft.skills.split(',').map(v => v.trim()).filter(Boolean);
+  const skills = parseSkills(draft.skills);
   byId('preview-skills').replaceChildren(...skills.map(skill => element('li', skill)));
   for (const [type, output] of Object.entries(sections)) {
     const items = draft[type]

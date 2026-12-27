@@ -38,6 +38,7 @@ function selectDesign(id) {
 }
 
 function generatePreview() {
+  skillEditor.render();
   designs.forEach(button => button.setAttribute('aria-pressed',
     String(button.dataset.design === byId('templateSelector').value)));
   renderTemplate(byId('templateSelector').value);
@@ -73,6 +74,7 @@ builder.addEventListener('reset', event => {
   }
   for (const reset of Object.values(replaceEntries)) reset();
   byId('entry-status').textContent = '';
+  skillEditor.clearUndo();
   clearReview();
   clearPhoto();
   selectPanel(0);
