@@ -4,6 +4,23 @@ const { once } = require('node:events');
 const { MemoryStore } = require('express-session');
 const { createApp } = require('../app');
 
+test('readiness reflects database availability without opening sessions or sharing settings', async t => {
+  let ready = false;
+  const app = createApp({
+    User: {}, sessionSecret: 'test'.repeat(10), store: new MemoryStore(), isReady: () => ready,
+  });
+  const server = app.listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  for (ready of [false, true]) {
+    const response = await fetch('http://127.0.0.1:' + server.address().port + '/healthz');
+    assert.equal(response.status, ready ? 200 : 503);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.equal(response.headers.has('set-cookie'), false);
+    assert.deepEqual(await response.json(), { ready });
+  }
+});
+
 test('guest redirect, profile edits, password change, logout, login and deletion', async t => {
   let account;
   const User = {

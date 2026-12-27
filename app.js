@@ -7,7 +7,8 @@ const { installDrafts } = require('./drafts');
 const { installProfile } = require('./profile');
 const publicFiles = require('./public-files');
 
-function createApp({ User, store, sessionSecret, sendMail, secureCookies = false, trustProxy = false }) {
+function createApp({ User, store, sessionSecret, sendMail, secureCookies = false, trustProxy = false,
+  isReady = () => true }) {
   const app = express();
   app.disable('x-powered-by');
   if (trustProxy) app.set('trust proxy', 1);
@@ -25,6 +26,10 @@ function createApp({ User, store, sessionSecret, sendMail, secureCookies = false
       ].join('; '),
     });
     next();
+  });
+  app.get('/healthz', (req, res) => {
+    const ready = isReady();
+    res.set('Cache-Control', 'no-store').status(ready ? 200 : 503).json({ ready });
   });
   // Static pages contain no account data. Serve them without a session store lookup.
   app.use(publicFiles);

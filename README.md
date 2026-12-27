@@ -47,9 +47,13 @@ Open **Files** from the editor navigation or **Portfolio files** below any step.
 
 **Save backup** downloads an editable JSON copy, including hidden sections. Keep it private. **Open backup** checks a version 1 backup up to 1 MB, shows a summary and asks before replacing your account draft. Save the current draft as a backup first if you want to keep both. Imports support up to 500 entries per group and 1,000 skill fields.
 
+## Hosting and operations
+
+See the [release checklist](RELEASE.md) for production configuration, browser tests and rollback. Use `GET /healthz` to check database readiness. Production enables HTTPS-only session cookies. Set `TRUST_PROXY=1` only behind one trusted reverse proxy.
+
 ## Checks
 
-Run `npm run check` to check startup syntax and run the Node tests. `npm test` runs just the tests. The app serves static HTML, CSS and JavaScript directly, with no separate bundling step. Automated tests use in-memory data and do not contact MongoDB or send email.
+Run `npm run check` to check startup syntax and run the Node tests. `npm test` runs just the tests. The app serves static HTML, CSS and JavaScript directly, with no separate bundling step. The Node tests use in-memory data and do not contact MongoDB or send email. Browser checks use a separate test database.
 
 For visual checks, test the homepage, authentication pages, editor, profile and design samples at 320, 390 and 1440 pixels. Verify that a saved draft survives a reload, preview all three designs with long links, and print both short and multi-page examples. Bootstrap and Font Awesome normally load from CDNs.
 
@@ -57,6 +61,7 @@ For visual checks, test the homepage, authentication pages, editor, profile and 
 
 - `server.js` connects to MongoDB. `config.js` reads and validates settings.
 - `app.js` creates the Express app and handles authentication and sessions. `public-files.js` lists the files and folders available to browsers.
+- `assets/js/draft-format.js` validates both server drafts and imported backups.
 - `drafts.js`, `profile.js` and `recovery.js` handle their respective account operations.
 - `assets/js/` contains browser behavior. The editor and standalone examples in `templates/` both use `assets/js/templates.js`.
 - `assets/css/` contains shared, home, account, editor, template and print styles.

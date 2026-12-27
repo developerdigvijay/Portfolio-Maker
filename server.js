@@ -18,6 +18,7 @@ async function start() {
   const { port, dbUri, sessionSecret } = loadConfig();
   const sendMail = recoveryMail(process.env);
   await mongoose.connect(dbUri);
+  let closing = false;
   const app = createApp({
     User: mongoose.model('User', userSchema),
     store: MongoStore.create({ client: mongoose.connection.getClient(), dbName: mongoose.connection.name }),
@@ -25,8 +26,25 @@ async function start() {
     sendMail,
     secureCookies: process.env.NODE_ENV === 'production',
     trustProxy: process.env.TRUST_PROXY === '1',
+    isReady: () => !closing && mongoose.connection.readyState === 1,
   });
-  app.listen(port, () => console.log(`Server running at http://localhost:${port}`));
+  const server = app.listen(port, () => console.log(`Server running at http://localhost:${port}`));
+  function shutdown() {
+    if (closing) return;
+    closing = true;
+    const deadline = setTimeout(() => process.exit(1), 15000);
+    deadline.unref();
+    server.close(async error => {
+      try {
+        await mongoose.disconnect();
+        process.exitCode = error ? 1 : 0;
+      } catch {
+        process.exitCode = 1;
+      }
+    });
+  }
+  process.once('SIGINT', shutdown);
+  process.once('SIGTERM', shutdown);
 }
 
 start().catch(error => {
