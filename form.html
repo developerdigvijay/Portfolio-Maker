@@ -80,6 +80,10 @@
         <div class="save-line">
           <span id="draft-status" role="status"></span>
           <button type="button" id="save-draft">Save now</button>
+          <div id="export-issues" hidden>
+            <span><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span id="issue-count" role="status"></span></span>
+            <button type="button" id="next-issue"></button>
+          </div>
         </div>
         <form id="portfolio-form" novalidate>
           <div id="entry-status" class="visually-hidden" role="status"></div>
@@ -140,11 +144,11 @@
                   <input type="text" class="form-control" placeholder="XYZ University">
                 </div>
                 <div class="col-md-2">
-                  <label class="form-label">Start Year</label>
+                  <label class="form-label">Start month</label>
                   <input type="month" class="form-control">
                 </div>
                 <div class="col-md-2">
-                  <label class="form-label">End Year</label>
+                  <label class="form-label">End month</label>
                   <input type="month" class="form-control">
                 </div>
                 <div class="col-12">
@@ -326,6 +330,7 @@
     <script src="assets/js/templates.js"></script>
     <script src="assets/js/portfolio.js"></script>
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/validation.js"></script>
     <script src="assets/js/entries.js"></script>
     <script src="assets/js/editor.js"></script>
     <script src="assets/js/drafts.js"></script>

@@ -42,6 +42,7 @@ function setupEntryList(type) {
 
   function changed() {
     updateControls();
+    updateReview();
     populatePortfolio();
     scheduleSave();
   }
