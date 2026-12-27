@@ -37,9 +37,12 @@
 #preview-img-container { width: 6.2em; max-width: 100%; margin-bottom: 1.3em; }
 #preview-img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
 #preview-name { font-size: 1.9em; letter-spacing: -.045em; margin: 0; font-weight: 750; }
+.identity-text, .contact-list > div, .contact-list span { min-width: 0; }
+.identity-text { max-width: 100%; }
 .contact-list { font-size: .92em; }
+#portfolio-output :is(#preview-email, #preview-phone) a { color: inherit; font-weight: inherit; }
 .contact-list > div { display: flex; gap: .65em; align-items: baseline; margin-top: .6em; }
-.contact-list i { text-align: center; width: 1.1em; color: var(--accent); }
+.contact-list i { flex-shrink: 0; text-align: center; width: 1.1em; color: var(--accent); }
 #portfolio-output #preview-skills { display: flex; flex-wrap: wrap; gap: .45em; }
 #portfolio-output #preview-skills li {
   background: var(--chip);

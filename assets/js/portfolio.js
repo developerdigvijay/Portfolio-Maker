@@ -10,22 +10,55 @@ function element(tag, text) {
   return node;
 }
 
-function safeURL(value) {
+const profileDomains = { linkedin: 'linkedin.com', github: 'github.com' };
+
+function safeURL(value, domain) {
+  let address = value.trim();
+  if (/[\r\n\t\\]/.test(address)) return null;
+  // Accept pasted domains without changing what the author typed in the draft.
+  if (/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?::\d+)?(?:[/?#]|$)/i.test(address)) {
+    address = 'https://' + address;
+  }
+  if (!/^https?:\/\/[^/]/i.test(address)) return null;
   try {
-    const url = new URL(value);
-    if (['http:', 'https:'].includes(url.protocol) && !url.username && !url.password) return url;
+    const url = new URL(address);
+    if (url.username || url.password) return null;
+    if (domain && ![domain, 'www.' + domain].includes(url.hostname)) return null;
+    return url;
   } catch {
     // An incomplete URL is normal during typing.
+    return null;
   }
-  return null;
 }
 
-function link(value, label) {
-  const url = safeURL(value);
+function link(value, label, domain) {
+  const url = safeURL(value, domain);
   if (!url) return '';
   return Object.assign(element('a', label), {
     href: url.href, target: '_blank', rel: 'noopener noreferrer',
   });
+}
+
+function phoneHref(value) {
+  const number = value.replace(/[().\s-]/g, '');
+  return /^\+?\d{7,}$/.test(number) ? 'tel:' + number : '';
+}
+
+function emailHref(value) {
+  // Match the editor's native email validation even on the read-only profile.
+  const input = document.createElement('input');
+  input.type = 'email';
+  input.value = value;
+  if (!value || input.value !== value || input.validity.typeMismatch) return '';
+  const [local, domain] = value.split('@');
+  // Keep special characters in the address from becoming mail headers.
+  return 'mailto:' + encodeURIComponent(local).replace(/%2B/g, '+') + '@' + domain;
+}
+
+function renderContact(id, value, href) {
+  const target = byId('preview-' + id);
+  if (href) target.replaceChildren(Object.assign(element('a', value), { href }));
+  else target.textContent = value;
 }
 
 const monthFormat = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -41,7 +74,8 @@ function renderEntry(type, values) {
   const item = document.createElement('li');
   if (title) item.append(element('strong', title));
   if (type === 'project') {
-    if (safeURL(detail)) item.append(title ? ' · ' : '', link(detail, 'View project'));
+    const project = link(detail, 'View project');
+    if (project) item.append(title ? ' · ' : '', project);
     if (end) item.append(element('div', end));
     if (start) item.append(element('em', start));
   } else {
@@ -66,12 +100,16 @@ function parseSkills(text) {
   return [...names.values()];
 }
 
-function fillPortfolio(draft) {
-  for (const field of ['fullName', 'email', 'phone', 'address', 'about']) {
+function fillPortfolio(draft, { sample = false } = {}) {
+  const email = draft.email.trim();
+  const phone = draft.phone.trim();
+  renderContact('email', email, sample ? '' : emailHref(email));
+  renderContact('phone', phone, sample ? '' : phoneHref(phone));
+  for (const field of ['fullName', 'address', 'about']) {
     byId('preview-' + (field === 'fullName' ? 'name' : field)).textContent = draft[field];
   }
   for (const [id, label] of [['linkedin', 'LinkedIn'], ['github', 'GitHub']]) {
-    byId('preview-' + id).replaceChildren(link(draft[id], label));
+    byId('preview-' + id).replaceChildren(link(draft[id], label, profileDomains[id]));
   }
   const skills = parseSkills(draft.skills);
   byId('preview-skills').replaceChildren(...skills.map(skill => element('li', skill)));

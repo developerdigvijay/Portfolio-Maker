@@ -66,7 +66,7 @@ function renderExample(design) {
     education: [['BSc Computer Science', 'Pune University', '2020-07', '2023-05', '']],
     certification: [['Web accessibility fundamentals', '', '2024-03', '']],
     skills: 'HTML, CSS, JavaScript, Figma',
-  });
+  }, { sample: true });
 }
 
 const example = document.querySelector('[data-example]');

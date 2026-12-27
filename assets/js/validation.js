@@ -9,15 +9,14 @@ function fieldError(input) {
   if (!value) return '';
   if (input.type === 'email' && input.validity.typeMismatch) return 'Enter an email like name@example.com.';
   if (input.type === 'url') {
-    const url = safeURL(value);
-    if (!url) return 'Use a complete http:// or https:// link.';
-    const domain = { linkedin: 'linkedin.com', github: 'github.com' }[input.id];
-    if (domain && ![domain, 'www.' + domain].includes(url.hostname)) {
-      return 'Use a link from ' + domain + '.';
+    const domain = profileDomains[input.id];
+    if (!safeURL(value, domain)) {
+      return domain ? 'Use a link from ' + domain + '.' : 'Enter a website like example.com/project.';
     }
+    return '';
   }
-  if (input.type === 'tel' && (!/^[+()\d.\s-]+$/.test(value) || value.replace(/\D/g, '').length < 7)) {
-    return 'Enter a phone number with at least 7 digits.';
+  if (input.type === 'tel' && !phoneHref(value)) {
+    return 'Use at least 7 digits, with an optional + at the start.';
   }
   if (input.type === 'month') {
     const dates = input.closest('.row').querySelectorAll('input[type=month]');
