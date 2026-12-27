@@ -19,7 +19,7 @@ async function editor(save) {
     sections: {}, entryValues() {}, setTimeout() {}, clearTimeout() {},
     offerDesign: loaded.resolve, clearDesignLink() {},
     fetch: async (url, options) => {
-      if (!options) return { ok: true, json: async () => ({ owner: 'alice', draft: null }) };
+      if (!options) return { ok: true, json: async () => ({ owner: 'alice', draft: null, revision: 0 }) };
       return save(JSON.parse(options.body));
     },
   });
@@ -72,4 +72,36 @@ test('a failed save blocks navigation and keeps the draft available for retry', 
   assert.equal(await session.flush(), true);
   assert.equal(writes[0].draft.fullName, 'Still here');
   assert.deepEqual(writes[1], writes[0]);
+});
+
+test('a conflict pauses writes and blocks navigation even after more local edits', async () => {
+  let writes = 0;
+  const session = await editor(() => {
+    writes++;
+    return { ok: false, status: 409, json: async () => ({ owner: 'alice', revision: 2, draft: null }) };
+  });
+  session.edit('Unsaved version');
+  assert.equal(await session.flush(), false);
+  session.edit('More changes');
+  assert.equal(await session.flush(), false);
+  assert.equal(session.button.textContent, 'Review');
+  assert.equal(writes, 1);
+});
+
+test('retrying an already accepted write uses the saved revision without a conflict', async () => {
+  const revisions = [];
+  const session = await editor(({ draft, revision }) => {
+    revisions.push(revision);
+    if (revisions.length === 1) throw new Error('Response lost');
+    if (revisions.length === 2) {
+      return { status: 409, json: async () => ({ owner: 'alice', revision: 1, draft }) };
+    }
+    return { ok: true };
+  });
+  session.edit('Already saved');
+  assert.equal(await session.flush(), false);
+  assert.equal(await session.flush(), true);
+  session.edit('Next edit');
+  assert.equal(await session.flush(), true);
+  assert.deepEqual(revisions, [0, 0, 1]);
 });

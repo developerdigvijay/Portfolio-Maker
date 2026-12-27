@@ -205,3 +205,52 @@ main.editor {
   #design-choice button { display: flex; gap: .7rem; align-items: center; text-align: left; }
   #design-choice img { width: 34%; margin-bottom: 0; }
 }
+
+#draft-conflict {
+  width: min(94%, 40rem);
+  max-height: 94dvh;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  color: #f7fafb;
+  background: #121c24;
+  border: 1px solid #384751;
+  border-radius: 1.2rem;
+  box-shadow: 0 1rem 4rem #0006;
+}
+#draft-conflict::backdrop { background: #03090dce; }
+#draft-conflict h2 { font-size: clamp(1.24rem, 4vw, 1.65rem); font-weight: 650; letter-spacing: -.03em; }
+#conflict-note, #choice-result { font-size: .9rem; color: #c1d0db; }
+#draft-differences {
+  max-height: 36dvh;
+  overflow: auto;
+  border: 1px solid #384751;
+  border-radius: .7rem;
+  background: #0d151b;
+  font-size: .9rem;
+}
+#draft-differences h3 { background: #1b2b34; padding: .55rem .8rem; margin: 0; font-size: .85rem; font-weight: 600; }
+#draft-differences .versions, #draft-conflict fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.versions > div { padding: .75rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+.versions > div + div { border-left: 1px solid #384751; }
+.versions small { display: block; color: var(--mint); font-weight: 600; margin-bottom: .3rem; }
+.versions img { width: min(100%, 5rem); border-radius: 50%; }
+#draft-conflict fieldset { margin-top: 1rem; gap: .6rem; }
+#draft-conflict label, .conflict-actions button {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .7rem;
+  font-size: .9rem;
+  font-weight: 600;
+  border: 1px solid #54636f;
+  border-radius: .65rem;
+  cursor: pointer;
+}
+#draft-conflict input { accent-color: var(--mint); }
+#draft-conflict label:has(:checked) { color: var(--mint); background: #193932; border-color: var(--mint); }
+#choice-result { margin-block: .65rem 1rem; }
+.conflict-actions { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; }
+.conflict-actions button[type=submit] { background: var(--mint); color: #08231b; border-color: transparent; }
+.conflict-actions button:disabled { cursor: default; }
+@media (max-width: 380px) {
+  #draft-conflict label, .conflict-actions button { font-size: .82rem; padding: .65rem .45rem; }
+}

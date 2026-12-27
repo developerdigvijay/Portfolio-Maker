@@ -280,6 +280,24 @@
         </div>
       </section>
     </main>
+    <dialog id="draft-conflict" aria-labelledby="conflict-heading" aria-describedby="conflict-note">
+      <p class="caption">Autosave paused</p>
+      <h2 id="conflict-heading">Your draft changed elsewhere</h2>
+      <p id="conflict-note">Compare the changes and choose one version to keep.</p>
+      <div id="draft-differences" tabindex="0" role="region" aria-label="Draft differences"></div>
+      <form method="dialog">
+        <fieldset>
+          <legend class="visually-hidden">Version to keep</legend>
+          <label><input type="radio" name="version" value="local" required> This tab</label>
+          <label><input type="radio" name="version" value="saved" required> Saved draft</label>
+        </fieldset>
+        <p id="choice-result" role="status"></p>
+        <div class="conflict-actions">
+          <button type="button" id="decide-later" autofocus>Decide later</button>
+          <button type="submit" disabled>Apply choice</button>
+        </div>
+      </form>
+    </dialog>
     <dialog id="design-choice" aria-labelledby="choice-title" aria-describedby="choice-help">
       <p class="caption">Saved draft</p>
       <h2 id="choice-title">Which design would you like?</h2>
@@ -295,6 +313,7 @@
     <script src="assets/js/script.js"></script>
     <script src="assets/js/editor.js"></script>
     <script src="assets/js/drafts.js"></script>
+    <script src="assets/js/draft-conflict.js"></script>
     <script src="assets/js/navbar.js"></script>
   </body>
 </html>

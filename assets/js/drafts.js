@@ -3,6 +3,8 @@ const statusLine = byId('draft-status');
 const saveButton = byId('save-draft');
 let photo = '';
 let owner;
+let revision;
+let conflict = null;
 let ready = false;
 let pendingSave = null;
 let dirty = false;
@@ -10,6 +12,12 @@ let timer;
 let pendingPhoto = null;
 
 function showDraftStatus(message, state = 'saved') {
+  if (conflict) {
+    statusLine.dataset.state = 'error';
+    statusLine.textContent = 'Draft changed elsewhere. Autosave paused.';
+    saveButton.textContent = 'Review';
+    return;
+  }
   statusLine.dataset.state = state;
   statusLine.textContent = message;
   saveButton.textContent = state === 'error' ? 'Retry' : 'Save now';
@@ -54,6 +62,7 @@ async function loadDraft() {
     if (!response.ok) throw new Error();
     const data = await response.json();
     owner = data.owner;
+    revision = data.revision;
     const { draft } = data;
     if (draft) restore(draft);
     ready = true;
@@ -74,14 +83,14 @@ function scheduleSave() {
   dirty = true;
   showDraftStatus('Unsaved changes', 'pending');
   clearTimeout(timer);
-  timer = setTimeout(saveDraft, 500);
+  if (!conflict) timer = setTimeout(saveDraft, 500);
 }
 
 // Keep one write in flight so a slow response cannot overwrite a newer edit.
 function saveDraft() {
   clearTimeout(timer);
   if (pendingSave) return pendingSave;
-  if (!ready || pendingPhoto) return;
+  if (!ready || pendingPhoto || conflict) return;
   dirty = false;
   saveButton.disabled = true;
   showDraftStatus('Saving…', 'busy');
@@ -92,20 +101,40 @@ function saveDraft() {
   return pendingSave;
 }
 
+function currentDraft() {
+  const draft = snapshot();
+  const empty = !photo && draft.templateSelector === 'template1' &&
+    !draftFields.slice(0, -1).some(key => draft[key]) &&
+    Object.keys(sections).every(key => draft[key].length === 1 && !draft[key][0].some(Boolean));
+  return empty ? null : draft;
+}
+
 async function writeDraft() {
   try {
-    const draft = snapshot();
-    const empty = !photo && draft.templateSelector === 'template1' &&
-      !draftFields.slice(0, -1).some(key => draft[key]) &&
-      Object.keys(sections).every(key => draft[key].length === 1 && !draft[key][0].some(Boolean));
+    const draft = currentDraft();
     const response = await fetch('/api/draft', {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ owner, draft: empty ? null : draft }),
+      body: JSON.stringify({ owner, revision, draft }),
     });
-    if (!response.ok) throw new Error(String(response.status));
+    if (response.status === 409) {
+      const latest = await response.json();
+      if (latest.owner !== owner) throw new Error('401');
+      // A retry can follow a successful write whose response never reached this tab.
+      if (JSON.stringify(latest.draft) !== JSON.stringify(draft)) {
+        conflict = latest;
+        dirty = true;
+        clearTimeout(timer);
+        showDraftStatus();
+        return false;
+      }
+      revision = latest.revision;
+    } else {
+      if (!response.ok) throw new Error(String(response.status));
+      revision += 1;
+    }
     clearDesignLink();
     if (dirty) scheduleSave();
-    else showDraftStatus(empty ? 'No saved draft.' : 'Saved to your account.');
+    else showDraftStatus(draft ? 'Saved to your account.' : 'No saved draft.');
     return true;
   } catch (error) {
     dirty = true;
@@ -170,7 +199,10 @@ function clearPhoto() {
 
 byId('remove-photo').addEventListener('click', clearPhoto);
 saveButton.addEventListener('click', () => {
-  if (!ready) loadDraft();
+  if (conflict) {
+    if (pendingPhoto) pendingPhoto.then(reviewConflict);
+    else reviewConflict();
+  } else if (!ready) loadDraft();
   else if (pendingPhoto) flushDraft();
   else saveDraft();
 });
@@ -186,6 +218,7 @@ loadDraft();
 // A new edit can arrive while the previous snapshot is being saved.
 async function flushDraft() {
   while (pendingSave || pendingPhoto || dirty) {
+    if (conflict) return false;
     if (pendingSave) {
       if (!await pendingSave) return false;
     } else if (pendingPhoto) {

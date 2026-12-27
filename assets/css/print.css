@@ -1,7 +1,7 @@
 @page { size: A4; margin: 13mm; }
 
 @media print {
-  #design-choice, .save-line, .preview-bar, #example-note, #portfolio-output.sample, body > nav,
+  #draft-conflict, #design-choice, .save-line, .preview-bar, #example-note, #portfolio-output.sample, body > nav,
   main.editor > :not(#preview-section), .sample-page h1 {
     display: none !important;
   }

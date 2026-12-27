@@ -29,7 +29,7 @@ Password recovery needs all three email settings. Without them the app still sta
 
 ## Editing and saving
 
-- Each account has one draft. Changes save automatically after a short pause. The editor saves pending changes before opening Home or Profile or signing out. If saving fails, the editor stays open. Use **Retry** in the editor or full preview. Check the save message before closing the tab. Concurrent tabs can overwrite each other.
+- Each account has one draft. Changes save automatically after a short pause. The editor saves pending changes before opening Home or Profile or signing out. If saving fails, the editor stays open. Use **Retry** in the editor or full preview. Check the save message before closing the tab. If another tab has saved or reset the draft, autosave pauses. Choose **Review** to compare the differences. You can keep editing locally with **Decide later** or choose one whole version. Keeping **This tab** replaces the reviewed draft. Keeping **Saved draft** discards local edits and reloads the latest version.
 - **Profile** lets you reopen your draft, edit your display name, change your password or delete your account. Account deletion also removes the draft.
 - Only name and email are required for preview and printing. Expand optional sections to add details. Empty sections stay out of the exported document.
 - The editor crops the photo to a 360 × 360 JPEG. Each draft request is limited to 1 MB. **Reset** clears the saved draft after confirmation.

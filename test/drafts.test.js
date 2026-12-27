@@ -15,9 +15,13 @@ test('drafts are private, can be reopened and are cleared by reset', async t => 
   });
   installDrafts(app, {
     findById: id => records.get(id),
-    updateOne({ _id }, update) {
-      if (update.$set) Object.assign(records.get(_id), update.$set);
-      else delete records.get(_id).draft;
+    updateOne({ _id, draftRevision }, update) {
+      const record = records.get(_id);
+      const revision = record.draftRevision ?? null;
+      if (!(draftRevision.$in || [draftRevision]).includes(revision)) return { matchedCount: 0 };
+      record.draftRevision = (revision ?? 0) + update.$inc.draftRevision;
+      if (update.$set) Object.assign(record, update.$set);
+      else delete record.draft;
       return { matchedCount: 1 };
     },
   });
@@ -25,25 +29,36 @@ test('drafts are private, can be reopened and are cleared by reset', async t => 
   t.after(() => server.close());
   await once(server, 'listening');
   const url = 'http://127.0.0.1:' + server.address().port + '/api/draft';
-  const save = draft => fetch(url, {
+  const save = (draft, revision) => fetch(url, {
     method: 'PUT', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ owner: 'alice', draft }),
+    body: JSON.stringify({ owner: 'alice', draft, revision }),
   });
   assert.equal((await fetch(url)).status, 401);
   account = 'alice';
-  assert.equal((await save({})).status, 400);
+  assert.equal((await save({}, 0)).status, 400);
   const draft = {
     fullName: 'Alice', email: '', address: '', phone: '', linkedin: '', github: '',
     about: '', skills: '', photo: '', templateSelector: 'template2',
     project: [['Example', '', '', '']], certification: [['', '', '', '']],
     education: [['', '', '', '', '']], experience: [['', '', '', '', '']],
   };
-  assert.equal((await save(draft)).status, 204);
+  assert.equal((await (await fetch(url)).json()).revision, 0);
+  assert.equal((await save(draft)).status, 400);
+  assert.equal((await save(draft, -1)).status, 400);
+  assert.equal((await save(draft, 0)).status, 204);
+  const stale = await save(null, 0);
+  assert.equal(stale.status, 409);
+  assert.deepEqual(await stale.json(), { owner: 'alice', revision: 1, draft });
   assert.deepEqual((await (await fetch(url)).json()).draft, draft);
   account = 'bob';
   assert.equal((await (await fetch(url)).json()).draft, null);
   assert.equal((await save(null)).status, 401);
   account = 'alice';
-  assert.equal((await save(null)).status, 204);
+  assert.equal((await save(null, 1)).status, 204);
+  assert.equal((await save(draft, 1)).status, 409);
+  assert.equal((await (await fetch(url)).json()).revision, 2);
   assert.equal((await (await fetch(url)).json()).draft, null);
+  const writes = await Promise.all([save(draft, 2), save({ ...draft, fullName: 'Other tab' }, 2)]);
+  assert.deepEqual(writes.map(response => response.status).sort(), [204, 409]);
+  assert.equal((await (await fetch(url)).json()).revision, 3);
 });

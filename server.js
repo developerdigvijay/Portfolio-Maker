@@ -9,6 +9,7 @@ const userSchema = new mongoose.Schema({
   email: { type: String, unique: true },
   password: String,
   draft: { type: mongoose.Schema.Types.Mixed, select: false },
+  draftRevision: Number,
   resetTokenHash: String,
   resetTokenExpiry: Date,
 }, { timestamps: true });
