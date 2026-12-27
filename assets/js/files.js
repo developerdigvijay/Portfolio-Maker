@@ -4,18 +4,23 @@ const backupInput = byId('backup-file');
 const confirmation = byId('restore-confirm');
 let importedDraft;
 
+function showFileStatus(text, state = '') {
+  filesStatus.dataset.state = state;
+  filesStatus.textContent = text;
+}
+
 function cancelRestore() {
   importedDraft = null;
   backupInput.value = '';
   confirmation.hidden = true;
-  filesStatus.textContent = '';
+  showFileStatus('');
 }
 
 for (const button of document.querySelectorAll('[data-files]')) {
   button.addEventListener('click', () => {
     if (!ready) return;
     filesDialog.showModal();
-    filesStatus.textContent = pendingPhoto ? 'Preparing photo…' : '';
+    showFileStatus(pendingPhoto ? 'Preparing photo…' : '');
   });
 }
 byId('files-close').addEventListener('click', () => filesDialog.close());
@@ -41,12 +46,12 @@ byId('backup').addEventListener('click', async () => {
   if (!filesDialog.open) return;
   const draft = currentDraft();
   if (!draft) {
-    filesStatus.textContent = 'Add something to your draft before making a backup.';
+    showFileStatus('Add something to your draft before making a backup.');
     return;
   }
   const date = new Date().toISOString().slice(0, 10);
   download('portfolio-backup-' + date + '.json', JSON.stringify({ version: 1, draft }), 'application/json');
-  filesStatus.textContent = 'Backup download requested.';
+  showFileStatus('Backup download requested.', 'success');
 });
 
 byId('import').addEventListener('click', () => {
@@ -57,7 +62,7 @@ byId('import').addEventListener('click', () => {
 backupInput.addEventListener('change', async () => {
   const file = backupInput.files[0];
   if (!file) return;
-  filesStatus.textContent = 'Checking backup…';
+  showFileStatus('Checking backup…');
   try {
     if (file.size > 1048576) throw new Error();
     const draft = readBackup(await file.text());
@@ -71,13 +76,13 @@ backupInput.addEventListener('change', async () => {
     importedDraft = draft;
     byId('restore-summary').textContent = (draft.fullName || 'Untitled portfolio') + ' · ' +
       designNames[draft.templateSelector] + ' · ' + draft.project.filter(row => row.some(Boolean)).length + ' project(s)';
-    filesStatus.textContent = '';
+    showFileStatus('');
     confirmation.hidden = false;
     byId('cancel-restore').focus();
   } catch {
     if (file === backupInput.files[0]) {
       cancelRestore();
-      filesStatus.textContent = 'Choose a valid Portfolio Maker JSON backup up to 1 MB. Your draft is unchanged.';
+      showFileStatus('Choose a valid Portfolio Maker JSON backup up to 1 MB. Your draft is unchanged.', 'error');
     }
   }
 });
@@ -88,7 +93,7 @@ byId('apply-restore').addEventListener('click', async () => {
   while (pendingPhoto) await pendingPhoto;
   if (!filesDialog.open || importedDraft !== draft) return;
   if (conflict) {
-    filesStatus.textContent = 'Close this window and review the changes from the other tab first.';
+    showFileStatus('Close this window and review the changes from the other tab first.', 'error');
     return;
   }
   clearReview();
@@ -133,6 +138,6 @@ byId('export-html').addEventListener('click', async () => {
     download('portfolio.html', portfolioPage(), 'text/html;charset=utf-8');
   } catch {
     filesDialog.showModal();
-    filesStatus.textContent = 'Could not load the portfolio styles. Please retry.';
+    showFileStatus('Could not load the portfolio styles. Please retry.', 'error');
   }
 });

@@ -14,6 +14,7 @@ if (chosenDesign) {
   document.querySelector('.subtitle').textContent =
     start + ' to continue with the ' + designNames[chosenDesign] + ' template.';
   document.querySelector('.alternate a').hash = chosenDesign;
+  document.querySelector('.intro a').search = '?design=' + chosenDesign;
 }
 
 accountForm.addEventListener('input', () => {

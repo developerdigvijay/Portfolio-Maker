@@ -25,7 +25,7 @@
   --ink: #22221f;
   --subtle: #5d5b56;
   --accent: var(--tone, #7d4412);
-  --space: 2em;
+  --space: 1.85em;
   --chip: var(--wash, #e7eff6);
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.48;
@@ -52,19 +52,19 @@
   color: var(--accent);
   font-size: .9em;
   line-height: 1.35;
-  letter-spacing: .12em;
-  font-weight: 750;
+  letter-spacing: .085em;
+  font-weight: 700;
   text-transform: uppercase;
 }
 #preview-img-container { width: 6.2em; max-width: 100%; margin-bottom: 1.3em; }
 #preview-img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
-#preview-name { font-size: 1.9em; letter-spacing: -.045em; margin: 0; font-weight: 750; }
+#preview-name { font-size: 1.9em; line-height: 1.15; letter-spacing: -.025em; margin: 0; font-weight: 700; }
 .identity-text, .contact-list > div, .contact-list span { min-width: 0; }
 .identity-text { max-width: 100%; }
-.contact-list { font-size: .92em; }
+.contact-list { font-size: .94em; }
 #portfolio-output :is(#preview-email, #preview-phone) a { color: inherit; font-weight: inherit; }
 .contact-list > div { display: flex; gap: .65em; align-items: baseline; margin-top: .6em; }
-.contact-list i { flex-shrink: 0; text-align: center; width: 1.1em; color: var(--accent); }
+.contact-list i { flex-shrink: 0; text-align: center; width: 1.1em; color: var(--accent); font-size: .92em; }
 #portfolio-output #preview-skills { display: flex; flex-wrap: wrap; gap: .45em; }
 #portfolio-output #preview-skills li {
   background: var(--chip);
@@ -89,13 +89,13 @@
   border-top: .22em solid var(--accent);
 }
 .minimal-layout .left-panel { border-right: 1px solid #dedcd5; }
-.minimal-layout #preview-name { font: 500 2.25em/1.08 Georgia, serif; }
+.minimal-layout #preview-name { font: 500 2.15em/1.12 Georgia, serif; }
 .minimal-layout .contact-list i { display: none; }
 .minimal-layout .contact-list > div { margin-top: .4em; }
 .minimal-layout .contact-list { margin-top: 1.15em; }
 #portfolio-output .minimal-layout h3 { display: flex; align-items: center; gap: .8em; }
 .minimal-layout h3::after { content: ""; height: 1px; background: #dedcd5; flex: 1; }
-.minimal-layout #preview-about { font: 1.25em/1.45 Georgia, serif; }
+.minimal-layout #preview-about { font: 1.18em/1.45 Georgia, serif; }
 
 /* Professional */
 .cv-layout .left-panel {
@@ -105,7 +105,7 @@
 
   color: white;
 }
-.cv-layout #preview-img { outline: .15em solid var(--accent); outline-offset: .23em; }
+.cv-layout #preview-img { outline: 1px solid #ffffff66; outline-offset: .18em; }
 .cv-layout .contact-list { color: #e4ecf3; }
 #portfolio-output .cv-layout h3 { letter-spacing: -.015em; font-size: 1.2em; text-transform: none; }
 .cv-layout h3 i { margin-right: .55em; font-size: .84em; }
@@ -134,10 +134,10 @@
 .template3-card #preview-img-container { flex: none; margin: 0; }
 .template3-card #preview-img { border-radius: 28%; }
 .template3-card #preview-name { font-size: 2.3em; }
-.template3-card .contact-list { display: flex; flex-wrap: wrap; gap: 0 1.3em; }
+.template3-card .contact-list { display: flex; flex-wrap: wrap; gap: 0 1.15em; }
 #portfolio-output .template3-card section {
   display: grid;
-  grid-template-columns: 24% minmax(0, 1fr);
+  grid-template-columns: max(24%, 10.5em) minmax(0, 1fr);
   gap: 1em;
   padding-block: 1.15em;
   margin: 0;
@@ -149,10 +149,19 @@
 /* Use the available paper width, including in a narrow split-screen editor. */
 @media screen {
   #portfolio-output { container: portfolio / inline-size; }
+  @container portfolio (min-width: 531px) and (max-width: 670px) {
+    #portfolio-output article { --space: 1.45em; }
+    #portfolio-output .left-panel { padding-inline: 1.1em; }
+    .template3-card header { gap: 1.15em; }
+  }
   @container portfolio (max-width: 530px) {
     #portfolio-output article { --space: 1.45em; }
     #portfolio-output :is(.minimal-layout, .cv-layout) { flex-direction: column; }
     #portfolio-output .left-panel { flex-basis: auto; padding: var(--space); }
+    #portfolio-output .left-panel #preview-img-container { width: 4.6em; float: right; margin: 0 0 .65em .65em; }
+    .left-panel section { clear: both; }
+    #portfolio-output .minimal-layout #preview-skills { display: flex; column-gap: 1.2em; }
+    .minimal-layout .contact-list { margin-top: .65em; }
     .minimal-layout .left-panel { border-right: 0; border-bottom: 1px solid #dedcd5; }
     .template3-card header { flex-direction: column; align-items: start; gap: 1em; }
     #portfolio-output .template3-card section { grid-template-columns: minmax(0, 1fr); gap: .6em; }

@@ -7,6 +7,9 @@ function populatePortfolio() {
   const empty = !photo && !draftFields.slice(0, -1).some(key => draft[key].trim()) &&
     !Object.keys(sections).some(key => draft[key].some(row => row.some(value => value.trim())));
   byId('example-note').hidden = !empty;
+  byId('preview-guide').hidden = empty || draft.hiddenSections?.includes('projects') ||
+    draft.project.some(row => row.some(value => value.trim())) ||
+    draft.experience.some(row => row.some(value => value.trim()));
   byId('preview-state').textContent = empty ? 'Sample' : 'Live';
   if (empty) {
     renderExample(design, layoutSettings());

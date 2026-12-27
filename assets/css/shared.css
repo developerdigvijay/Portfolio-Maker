@@ -31,9 +31,9 @@
   --micro: .75rem;
   --sm: .875rem;
   --base: 1rem;
-  --lead: clamp(1.05rem, 1.32vw, 1.25rem);
-  --title: clamp(2.3rem, 4vw, 4rem);
-  --headline: clamp(4rem, 8.65vw, 8.6rem);
+  --lead: clamp(1.05rem, 1.32vw, 1.1875rem);
+  --title: clamp(2.35rem, 4vw, 3.5rem);
+  --headline: clamp(4rem, 8.25vw, 7.5rem);
   --s1: .25rem;
   --s2: .5rem;
   --s3: .75rem;
@@ -41,7 +41,7 @@
   --s5: 1.5rem;
   --s6: 2rem;
   --s7: 3rem;
-  --s8: clamp(3.5rem, 6vw, 6.25rem);
+  --s8: clamp(3.5rem, 5vw, 5rem);
   --radius: 5px;
   --gutter: clamp(1.25rem, 6vw, 6.75rem);
   --measure: 83rem;
@@ -53,11 +53,12 @@
   --bs-body-color: var(--ink);
   --bs-body-bg: var(--paper);
 }
-/* Small layouts to 575px, tablets to 899px, compact desktops to 1150px.
+/* Small layouts to 575px, tablets to 899px, compact desktops to 1220px.
    Bootstrap's navbar switches at 992px. */
 body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
 .wrap { width: min(var(--measure), 100% - 2 * var(--gutter)); margin-inline: auto; }
 body :focus-visible { outline: 3px solid var(--press) !important; outline-offset: 3px; }
+body .form-control:focus-visible { outline: 2px solid var(--press) !important; outline-offset: -1px; }
 body #portfolio-output a:focus-visible { outline-color: currentColor !important; }
 [hidden] { display: none !important; }
 ::selection { background: #ffc3a9; color: #201d17; }
@@ -75,7 +76,7 @@ button:disabled { cursor: default; opacity: .55; }
   align-items: center;
   gap: .52rem;
   color: var(--ink);
-  letter-spacing: -.058em;
+  letter-spacing: -.04em;
   font: 660 1.35rem/1 var(--sans);
   white-space: nowrap;
   margin: 0;
@@ -93,13 +94,13 @@ button:disabled { cursor: default; opacity: .55; }
   z-index: 6;
 }
 .navbar > :is(.wrap,.container,.container-fluid) {
-  min-height: 80px;
+  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.navbar-toggler { padding: .5rem; border: 0; color: var(--ink); }
+.navbar-toggler { min-height: 44px; min-width: 44px; padding: .5rem; border: 0; color: var(--ink); }
 .navbar-toggler:focus { box-shadow: none; }
 .navbar-toggler-icon { width: 1.3em; height: 1.3em; }
 .navbar-nav { gap: 1rem; font-size: .94rem; font-weight: 510; }
@@ -108,14 +109,14 @@ button:disabled { cursor: default; opacity: .55; }
 .navbar :is(.btn,.nav-link) { font-weight: 510; font-size: inherit; }
 #navbarUserName { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #navbarUserDropdown i { font-size: 1.2em; }
-#signupNav .btn, .ink-action {
+#signupNav .btn {
   background: var(--ink);
   color: white;
   padding: .65rem 1.3rem;
   text-decoration: none;
   border-radius: var(--radius);
 }
-#signupNav .btn:hover, .ink-action:hover { background: var(--press); color: white; }
+#signupNav .btn:hover { background: var(--press); color: white; }
 #loginNav .btn { color: var(--ink); border: none; }
 #loginNav .btn:hover { color: var(--red); background: transparent; }
 .primary-action, .action {
@@ -130,7 +131,8 @@ button:disabled { cursor: default; opacity: .55; }
   font-size: 1rem;
   font-weight: 550;
   line-height: 1.35;
-  padding: 1.05rem 1.45rem;
+  padding: .9rem 1.35rem;
+  min-height: 48px;
   text-decoration: none;
 }
 .primary-action:hover, .action:hover { background: var(--press); color: white; }

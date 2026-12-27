@@ -1,7 +1,10 @@
 /* Controls shared by editor sections, including dynamically added rows. */
-#portfolio-form label { font-size: .89rem; font-weight: 540; }
+#portfolio-form :is(label,.form-label) { font-size: .89rem; font-weight: 550; }
+#portfolio-form .form-label { margin-bottom: .35rem; }
+#portfolio-form textarea { resize: vertical; }
 #portfolio-form .row > *, #portfolio-form input[type=month] { min-width: 0; }
 .field-error, #photo-error { color: var(--danger); font-size: .9rem; margin-top: .4rem; }
+#photo-error:empty { display: none; }
 .design-options { display: grid; gap: .75rem; margin: 1.25rem 0; }
 .design-options button {
   border: 1px solid var(--keyline);

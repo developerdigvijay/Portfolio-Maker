@@ -44,6 +44,7 @@ function selectPanel(index, focus = true) {
 }
 
 steps.forEach((button, i) => button.addEventListener('click', () => selectPanel(i)));
+byId('preview-guide').querySelector('button').addEventListener('click', () => selectPanel(3));
 byId('section-list').addEventListener('keydown', event => {
   const index = steps.indexOf(event.target);
   if (index === -1 || event.altKey || event.ctrlKey || event.metaKey) return;

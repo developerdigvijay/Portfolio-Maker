@@ -66,7 +66,8 @@ function createApp({ User, store, sessionSecret, sendMail, secureCookies = false
 
   function requireAuth(req, res, next) {
     if (req.session.userId) return next();
-    res.redirect('/login.html');
+    // Creation links start at sign-up. Bookmarks to the editor still use login.
+    res.redirect(req.query.start === '1' ? '/register.html' : '/login.html');
   }
 
   const disableAuthPages = (req, res, next) => {

@@ -55,6 +55,7 @@ test('guest redirect, profile edits, password change, logout, login and deletion
     return response;
   }
   assert.equal((await request('/form.html')).headers.get('location'), '/login.html');
+  assert.equal((await request('/form.html?start=1')).headers.get('location'), '/register.html');
   assert.equal((await request('/api/profile', {}, 'PATCH')).status, 401);
   const email = 'member@example.com';
   const password = 'original-password';
@@ -64,6 +65,7 @@ test('guest redirect, profile edits, password change, logout, login and deletion
   assert.notEqual(cookie, sessionCookie);
   const page = await request('/form.html');
   assert.equal(page.status, 200);
+  assert.equal((await request('/form.html?start=1')).status, 200);
   assert.equal(page.headers.get('cache-control'), 'no-store');
   assert.match(page.headers.get('content-security-policy'), /frame-ancestors 'none'/);
   assert.equal(page.headers.get('x-powered-by'), null);

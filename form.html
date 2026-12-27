@@ -23,13 +23,13 @@
     <nav aria-label="Main navigation" class="navbar navbar-expand-lg">
       <div class="container-fluid">
         <a class="navbar-brand" aria-label="Portfolio Maker home" href="index.html"><img src="assets/images/mark.svg" alt=""><span>Portfolio Maker</span></a>
-        <span class="workspace-title">Portfolio editor</span>
+        <span class="workspace-title">Editor</span>
         <div class="tools">
           <button type="button" id="preview-button" aria-controls="preview-section" aria-pressed="false">
             <i class="fa-regular fa-eye" aria-hidden="true"></i><span>Preview</span>
           </button>
-          <button type="button" id="print-button" aria-label="Print or save as PDF">
-            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i><span>Print / PDF</span>
+          <button type="button" id="print-button" aria-label="Print or save as PDF" disabled>
+            <i class="fa-solid fa-print" aria-hidden="true"></i><span>Print / PDF</span>
           </button>
         </div>
         <button class="navbar-toggler" aria-label="Toggle navigation" aria-controls="navbarNav" aria-expanded="false" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -83,14 +83,14 @@
       </aside>
       <div class="fields">
         <div class="save-line">
-          <span id="draft-status" role="status"></span>
-          <button type="button" id="save-draft">Save now</button>
+          <span id="draft-status" role="status" data-state="busy">Opening your draft…</span>
+          <button type="button" id="save-draft" disabled>Save now</button>
           <div id="export-issues" hidden>
             <span><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span id="issue-count" role="status"></span></span>
             <button type="button" id="next-issue"></button>
           </div>
         </div>
-        <form id="portfolio-form" novalidate>
+        <form id="portfolio-form" novalidate inert>
           <div id="entry-status" class="visually-hidden" role="status"></div>
           <!-- Personal details -->
           <section id="panel-0">
@@ -100,17 +100,23 @@
             <div class="row g-3">
               <div class="col-md-6">
                 <label for="fullName" class="form-label">Full name *</label>
-                <input type="text" required id="fullName" class="form-control" placeholder="Avery Patel">
+                <input type="text" required id="fullName" autocomplete="name" class="form-control" placeholder="Avery Patel">
               </div>
               <div class="col-md-6">
-                <label for="profileImg" class="form-label">Profile photo</label>
-                <input type="file" id="profileImg" class="form-control" accept="image/jpeg,image/png,image/webp">
-                <div id="photo-tools" hidden>
-                  <img id="photo-thumbnail" width="40" height="40" alt="Current profile photo">
-                  <button type="button" id="adjust-photo" aria-haspopup="dialog" aria-controls="photo-editor">Adjust photo</button>
-                  <button type="button" id="remove-photo" aria-label="Remove photo" title="Remove photo">
-                    <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
-                  </button>
+                <div class="form-label">Profile photo</div>
+                <div class="photo-control">
+                  <label class="photo-picker">
+                    <input type="file" id="profileImg" aria-describedby="photo-error" accept="image/jpeg,image/png,image/webp">
+                    <span class="add-photo"><i class="fa-regular fa-image" aria-hidden="true"></i> Add photo</span>
+                    <span class="replace-photo">Replace<span class="visually-hidden"> photo</span></span>
+                  </label>
+                  <div id="photo-tools" hidden>
+                    <img id="photo-thumbnail" width="36" height="36" alt="Current profile photo">
+                    <button type="button" id="adjust-photo" aria-label="Adjust photo" aria-haspopup="dialog" aria-controls="photo-editor">Adjust</button>
+                    <button type="button" id="remove-photo" aria-label="Remove photo" title="Remove photo">
+                      <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                    </button>
+                  </div>
                 </div>
                 <div id="photo-error" role="alert"></div>
               </div>
@@ -120,7 +126,7 @@
               </div>
               <div class="col-md-6">
                 <label for="phone" class="form-label">Phone number</label>
-                <input type="tel" id="phone" autocomplete="tel" class="form-control" placeholder="+91-XXXXXXXXXX">
+                <input type="tel" id="phone" autocomplete="tel" class="form-control" placeholder="+91 98765 43210">
               </div>
               <div class="col-md-6">
                 <label for="linkedin" class="form-label">LinkedIn URL</label>
@@ -131,12 +137,12 @@
                 <input type="url" id="github" class="form-control" placeholder="github.com/name">
               </div>
               <div class="col-12">
-                <label for="address" class="form-label">Location (optional)</label>
-                <textarea id="address" class="form-control" rows="1" placeholder="City, State, Country"></textarea>
+                <label for="address" class="form-label">Location</label>
+                <textarea id="address" class="form-control" rows="1" placeholder="Pune, India"></textarea>
               </div>
               <div class="col-12" data-content="about">
                 <label for="about" class="form-label">About me</label>
-                <textarea id="about" class="form-control" rows="3" placeholder="Brief introduction about yourself"></textarea>
+                <textarea id="about" class="form-control" rows="3" placeholder="What do you do, and who do you do it for?"></textarea>
               </div>
             </div>
           </section>
@@ -151,8 +157,8 @@
                   <input type="text" class="form-control" placeholder="BCA, B.Tech, etc.">
                 </div>
                 <div class="col-md-4">
-                  <label class="form-label">Institute Name</label>
-                  <input type="text" class="form-control" placeholder="XYZ University">
+                  <label class="form-label">School or university</label>
+                  <input type="text" class="form-control" placeholder="Pune University">
                 </div>
                 <div class="col-md-2">
                   <label class="form-label">Start month</label>
@@ -182,12 +188,12 @@
             <div id="experience-section">
               <div class="experience-entry row g-3 mb-3">
                 <div class="col-md-4">
-                  <label class="form-label">Job Title</label>
-                  <input type="text" class="form-control" placeholder="Frontend Developer">
+                  <label class="form-label">Job title</label>
+                  <input type="text" class="form-control" placeholder="Product designer">
                 </div>
                 <div class="col-md-4">
-                  <label class="form-label">Company Name</label>
-                  <input type="text" class="form-control" placeholder="ABC Pvt Ltd">
+                  <label class="form-label">Company</label>
+                  <input type="text" class="form-control" placeholder="Independent">
                 </div>
                 <div class="col-md-2">
                   <label class="form-label">Start month</label>
@@ -217,20 +223,20 @@
             <div id="project-section">
               <div class="project-entry row g-3 mb-3">
                 <div class="col-md-4">
-                  <label class="form-label">Project Title</label>
-                  <input type="text" class="form-control" placeholder="Portfolio Website">
+                  <label class="form-label">Project title</label>
+                  <input type="text" class="form-control" placeholder="Pune on foot">
                 </div>
                 <div class="col-md-4">
                   <label class="form-label">Project URL</label>
                   <input type="url" class="form-control" placeholder="example.com/project">
                 </div>
                 <div class="col-md-4">
-                  <label class="form-label">Technologies Used</label>
-                  <input type="text" class="form-control" placeholder="HTML, CSS, JS">
+                  <label class="form-label">Tools and technologies</label>
+                  <input type="text" class="form-control" placeholder="Figma, MapLibre">
                 </div>
                 <div class="col-12">
                   <label class="form-label">Description</label>
-                  <textarea class="form-control" rows="2" placeholder="Brief about the project"></textarea>
+                  <textarea class="form-control" rows="2" placeholder="What did you build, and what changed as a result?"></textarea>
                 </div>
               </div>
             </div>
@@ -259,7 +265,7 @@
                   <input type="text" class="form-control" placeholder="JavaScript Essentials">
                 </div>
                 <div class="col-md-4">
-                  <label class="form-label">Issued By</label>
+                  <label class="form-label">Issued by</label>
                   <input type="text" class="form-control" placeholder="Coursera, Google, etc.">
                 </div>
                 <div class="col-md-4">
@@ -290,7 +296,8 @@
             <h3 id="layout-heading" tabindex="-1">Section order and visibility</h3>
             <p class="layout-help">Use the arrows to reorder sections or the eye to hide one without deleting it. A custom order moves all sections into the main column.</p>
             <ol id="layout-sections" aria-labelledby="layout-heading"></ol>
-            <button type="button" id="restore-sections">Restore order and show all</button>\n            <h3 class="mt-4">Layout</h3>
+            <button type="button" id="restore-sections">Restore order and show all</button>
+            <h3 class="mt-4">Layout</h3>
             <div class="design-options" role="group" aria-label="Portfolio design">
               <button type="button" id="template1" data-design="template1"><img decoding="async" loading="lazy" src="assets/images/design-1.png" alt="">Minimal</button>
               <button type="button" id="template2" data-design="template2"><img decoding="async" loading="lazy" src="assets/images/design-2.png" alt="">Professional</button>
@@ -301,8 +308,10 @@
             <button type="button" id="previous"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
             <button type="button" id="next"></button>
           </div>
-          <button type="button" id="open-files" data-files aria-haspopup="dialog" aria-controls="portfolio-files">Portfolio files</button>
-          <button type="reset" class="reset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset portfolio</button>
+          <div class="draft-tools">
+            <button type="button" id="open-files" data-files aria-haspopup="dialog" aria-controls="portfolio-files"><i class="fa-regular fa-folder-open" aria-hidden="true"></i> Portfolio files</button>
+            <button type="reset" class="reset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset portfolio</button>
+          </div>
         </form>
       </div>
       <section id="preview-section" tabindex="-1" aria-label="Portfolio preview">
@@ -310,7 +319,7 @@
           <h2 id="preview-title"><span id="preview-state">Live</span><span> preview</span></h2>
           <label>
             <i class="fa-solid fa-palette" aria-hidden="true"></i>
-            <select id="palette" form="portfolio-form" aria-label="Color palette">
+            <select id="palette" form="portfolio-form" aria-label="Color palette" disabled>
               <option value="">Original</option>
               <option>Ocean</option>
               <option>Plum</option>
@@ -319,15 +328,19 @@
               <option>Slate</option>
             </select>
           </label>
-          <select id="templateSelector" form="portfolio-form" aria-label="Select preview design">
+          <select id="templateSelector" form="portfolio-form" aria-label="Select preview design" disabled>
             <option value="template1">Minimal</option>
             <option value="template2">Professional</option>
             <option value="template3">Modern</option>
           </select>
         </div>
         <div class="canvas">
+          <p id="example-note" hidden>Start typing to replace this example with your work.</p>
           <div id="portfolio-output"></div>
-          <p id="example-note" hidden>Sample content · Start typing to see your own portfolio.</p>
+          <div id="preview-guide" hidden>
+            <span>Show what you’ve worked on</span>
+            <button type="button" aria-controls="panel-3">Add a project <span aria-hidden="true">→</span></button>
+          </div>
         </div>
       </section>
     </main>
@@ -348,16 +361,16 @@
     <dialog id="portfolio-files" aria-labelledby="files-heading">
       <div class="crop-heading">
         <h2 id="files-heading">Portfolio files</h2>
-        <button type="button" id="files-close" autofocus>Close</button>
+        <button type="button" id="files-close" aria-label="Close" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </div>
       <section>
-        <h3>Share a copy</h3>
-        <p>Download a web page with your visible sections and contact details. It opens offline in a browser.</p>
+        <h3>Offline web page</h3>
+        <p>Share a single HTML file with your contact details and visible sections. It opens in any browser.</p>
         <button type="button" id="export-html">Download HTML</button>
       </section>
       <section>
         <h3>Private backup</h3>
-        <p>Keep this JSON file private. It includes all draft fields, hidden sections and your saved photo.</p>
+        <p>Keep this JSON file private. It includes your entire draft, hidden sections and saved photo.</p>
         <div class="file-actions">
           <button type="button" id="backup">Save backup</button>
           <button type="button" id="import">Open backup</button>

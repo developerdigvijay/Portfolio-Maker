@@ -39,7 +39,7 @@
 .proof-head, .proof-id, .proof-body, .pocket-foot { display: flex; justify-content: space-between; }
 .proof-head { border-bottom: .18cqw solid; padding-bottom: 1.7cqw; }
 .proof-id { padding-block: 2.6cqw; align-items: center; }
-.proof-id b { display: block; font: 450 8cqw/.86 var(--display); letter-spacing: -.065em; margin-bottom: 1.2cqw; }
+.proof-id b { display: block; font: 450 7.6cqw/.94 var(--display); letter-spacing: -.035em; margin-bottom: 1.2cqw; }
 .proof-id span { font: 520 2cqw/1 var(--sans); letter-spacing: -.025em; }
 .proof-id img { width: 17cqw; height: 20cqw; object-fit: cover; filter: grayscale(1) contrast(1.03); }
 .proof-body { padding-top: 1.6cqw; border-top: .16cqw solid; font-size: 1.5cqw; }

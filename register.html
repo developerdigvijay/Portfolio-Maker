@@ -35,7 +35,7 @@
               <img data-design="template2" src="assets/images/design-2.png" alt="">
               <img data-design="template1" src="assets/images/design-1.png" alt="">
             </div>
-            <figcaption><span id="proof-label">01 / Minimal</span><span>Explore templates ↗</span></figcaption>
+            <figcaption><span id="proof-label">01 / Minimal</span><span>Explore templates →</span></figcaption>
           </figure>
         </a>
       </aside>
@@ -75,8 +75,9 @@
           </div>
           <div class="form-check">
             <input type="checkbox" class="form-check-input" id="terms" aria-describedby="terms-hint" required>
-            <label for="terms">I agree to the Terms and Conditions</label>
-            <div class="invalid-feedback" id="terms-hint">You must agree before submitting.</div>
+            <label for="terms">I agree to the<span class="visually-hidden"> Terms and Conditions</span></label>
+            <a id="terms-link" href="terms.html" target="_blank" rel="noopener">Terms and Conditions<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <div class="invalid-feedback" id="terms-hint">Agree to the Terms and Conditions to create your account.</div>
           </div>
           <button type="submit" class="action">Create account</button>
           <div id="registerError" role="alert"></div>

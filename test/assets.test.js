@@ -19,7 +19,8 @@ test('frontend scripts parse and local links and assets resolve', () => {
         if (target.startsWith('#')) {
           assert.ok(source.includes('id="' + target.slice(1) + '"'), file + ' ' + target);
         } else {
-          const [pathname, fragment] = target.split('#');
+          const [url, fragment] = target.split('#');
+          const [pathname] = url.split('?');
           const asset = pathname.startsWith('/') ? path.join(root, pathname) : path.resolve(dir, pathname);
           assert.ok(fs.existsSync(asset), file + ' ' + target);
           if (fragment) {
@@ -32,6 +33,18 @@ test('frontend scripts parse and local links and assets resolve', () => {
   }
 });
 
+test('registration requires consent and opens the terms separately from the form', () => {
+  const html = fs.readFileSync(path.join(root, 'register.html'), 'utf8');
+  const checkbox = html.match(/<input[^>]*id="terms"[^>]*>/)?.[0];
+  assert.match(checkbox, /type="checkbox"/);
+  assert.match(checkbox, /\brequired\b/);
+  assert.doesNotMatch(checkbox, /\bchecked\b/);
+  assert.match(html, /<label for="terms">/);
+  const link = html.match(/<a[^>]*href="terms\.html"[^>]*>/)?.[0];
+  assert.match(link, /target="_blank"/);
+  assert.match(link, /rel="noopener"/);
+});
+
 test('each sample opens its own editor design and unrelated fragments are ignored', () => {
   const source = fs.readFileSync(path.join(root, 'assets/js/design-choice.js'), 'utf8');
   const context = vm.createContext({ location: { hash: '' } });
@@ -39,7 +52,8 @@ test('each sample opens its own editor design and unrelated fragments are ignore
   const design = vm.runInContext('requestedDesign', context);
   for (const id of ['template1', 'template2', 'template3']) {
     const sample = fs.readFileSync(path.join(root, 'templates', id + '.html'), 'utf8');
-    const link = sample.match(/href="\/form\.html(#[^"]+)"/);
+    const link = sample.match(/href="\/form\.html\?start=1(#[^"]+)"/);
+    assert.ok(sample.includes('href="/index.html?design=' + id + '#templates"'));
     assert.ok(link, id + ' should link to the editor');
     context.location.hash = link[1];
     assert.equal(design(), id);

@@ -13,7 +13,7 @@ test('public files are limited to named pages, assets and templates', async t =>
   const base = 'http://127.0.0.1:' + server.address().port;
 
   for (const route of [
-    '/', '/index.html', '/forgot.html', '/reset.html', '/profile.html',
+    '/', '/index.html', '/forgot.html', '/reset.html', '/profile.html', '/terms.html',
     '/assets/css/style.css', '/assets/js/script.js', '/assets/js/navbar.js',
     '/assets/images/logo.png', '/templates/template1.html',
     '/templates/template2.html', '/templates/template3.html',
