@@ -47,7 +47,7 @@ byId('next').addEventListener('click', () => {
 });
 previewButton.addEventListener('click', () => setPreview(!workspace.classList.contains('expanded')));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && workspace.classList.contains('expanded')) {
+  if (event.key === 'Escape' && !document.querySelector('dialog[open]') && workspace.classList.contains('expanded')) {
     setPreview(false);
     previewButton.focus();
   }

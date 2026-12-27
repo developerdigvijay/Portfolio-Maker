@@ -316,7 +316,7 @@ main.editor {
   .step-buttons button { font-size: .75rem; padding: .5rem; }
 }
 
-#photo-editor, #design-choice {
+#portfolio-files, #photo-editor, #design-choice {
   width: min(92%, 34rem);
   max-height: 90dvh;
   padding: clamp(1rem, 4vw, 1.75rem);
@@ -326,8 +326,8 @@ main.editor {
   border-radius: 1.2rem;
   box-shadow: 0 1rem 4rem #0006;
 }
-#photo-editor::backdrop, #design-choice::backdrop { background: #03090dce; }
-#photo-editor h2, #design-choice h2 { font-size: clamp(1.35rem, 4vw, 1.65rem); font-weight: 650; letter-spacing: -.035em; }
+#portfolio-files::backdrop, #photo-editor::backdrop, #design-choice::backdrop { background: #03090dce; }
+#portfolio-files h2, #photo-editor h2, #design-choice h2 { font-size: clamp(1.35rem, 4vw, 1.65rem); font-weight: 650; letter-spacing: -.035em; }
 #choice-help { font-size: .94rem; color: var(--muted); margin-bottom: 1.4rem; }
 #design-choice form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
 #design-choice button {
@@ -546,3 +546,23 @@ main.editor {
   .save-line, .preview-bar { min-height: 0; padding-block: .4rem; }
   .navbar.bg-black { padding-block: .35rem; }
 }
+
+#portfolio-files { width: min(94%, 30rem); overflow-wrap: anywhere; }
+#portfolio-files section, #restore-confirm { border-top: 1px solid var(--edge); margin-top: 1rem; padding-top: 1rem; }
+#portfolio-files h3 { font-size: 1.02rem; }
+#portfolio-files p { color: #c4d1de; font-size: .92rem; margin: .4rem 0 .9rem; }
+#portfolio-files #files-status:not(:empty) { color: var(--mint); margin-top: 1rem; }
+#portfolio-files #files-status:empty { margin: 0; }
+#portfolio-files button, #open-files {
+  min-height: 44px;
+  font-weight: 600;
+  font-size: .9rem;
+  border: 1px solid #526574;
+  border-radius: .65rem;
+  padding: .45rem .75rem;
+}
+#open-files { display: block; width: 100%; margin-top: 1rem; }
+#portfolio-files button:hover, #open-files:hover { border-color: var(--mint); }
+#portfolio-files #export-html { background: var(--mint); color: #09261f; }
+#portfolio-files #apply-restore { color: #ffbcbc; border-color: #bb7777; }
+.file-actions { display:flex; gap:.5rem; flex-wrap:wrap; }

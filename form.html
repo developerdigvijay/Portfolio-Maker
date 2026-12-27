@@ -39,6 +39,7 @@
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
           <ul class="navbar-nav align-items-center">
             <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><button type="button" class="nav-link" data-files aria-haspopup="dialog" aria-controls="portfolio-files">Files</button></li>
             <li class="nav-item me-2" id="signupNav"><a class="btn btn-light" href="register.html">Sign up</a></li>
             <li class="nav-item" id="loginNav"><a class="btn btn-outline-light" href="login.html">Log in</a></li>
             <!-- User Profile Dropdown -->
@@ -296,6 +297,7 @@
             <button type="button" id="previous"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
             <button type="button" id="next"></button>
           </div>
+          <button type="button" id="open-files" data-files aria-haspopup="dialog" aria-controls="portfolio-files">Portfolio files</button>
           <button type="reset" class="reset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset portfolio</button>
         </form>
       </div>
@@ -339,6 +341,35 @@
         <button type="button">Undo</button>
       </div>
     </template>
+    <dialog id="portfolio-files" aria-labelledby="files-heading">
+      <div class="crop-heading">
+        <h2 id="files-heading">Portfolio files</h2>
+        <button type="button" id="files-close" autofocus>Close</button>
+      </div>
+      <section>
+        <h3>Share a copy</h3>
+        <p>Download a web page with your visible sections and contact details. It opens offline in a browser.</p>
+        <button type="button" id="export-html">Download HTML</button>
+      </section>
+      <section>
+        <h3>Private backup</h3>
+        <p>Keep this JSON file private. It includes all draft fields, hidden sections and your saved photo.</p>
+        <div class="file-actions">
+          <button type="button" id="backup">Save backup</button>
+          <button type="button" id="import">Open backup</button>
+        </div>
+        <input id="backup-file" hidden type="file" accept=".json,application/json" aria-label="Choose a portfolio backup">
+      </section>
+      <p id="files-status" role="status"></p>
+      <div id="restore-confirm" hidden>
+        <p id="restore-summary"></p>
+        <p>This will replace your draft and autosave the imported version. Save a backup first to keep your current work.</p>
+        <div class="file-actions">
+          <button type="button" id="cancel-restore">Cancel</button>
+          <button type="button" id="apply-restore">Replace draft</button>
+        </div>
+      </div>
+    </dialog>
     <dialog id="photo-editor" aria-labelledby="crop-title" aria-describedby="crop-help">
       <form method="dialog">
         <div class="crop-heading">
@@ -400,6 +431,8 @@
     <script src="assets/js/layout.js"></script>
     <script src="assets/js/drafts.js"></script>
     <script src="assets/js/draft-conflict.js"></script>
+    <script src="assets/js/draft-format.js"></script>
+    <script src="assets/js/files.js"></script>
     <script src="assets/js/navbar.js"></script>
   </body>
 </html>

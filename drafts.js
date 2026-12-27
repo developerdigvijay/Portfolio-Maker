@@ -1,27 +1,4 @@
-const fields = ['fullName', 'email', 'address', 'phone', 'linkedin', 'github', 'about', 'skills'];
-const groups = { education: 5, experience: 5, project: 4, certification: 4 };
-
-const sectionIds = ['about', 'experience', 'projects', 'education', 'skills', 'certifications'];
-
-function validSections(ids, all) {
-  return ids === undefined || (Array.isArray(ids) &&
-    (!all || ids.length === sectionIds.length) && ids.length <= sectionIds.length &&
-    new Set(ids).size === ids.length && ids.every(id => sectionIds.includes(id)));
-}
-
-function validDraft(draft) {
-  return draft && ['template1', 'template2', 'template3'].includes(draft.templateSelector)
-    && (draft.palette === undefined || ['Ocean', 'Plum', 'Forest', 'Ember', 'Slate'].includes(draft.palette))
-    && (draft.font === undefined || ['Sans', 'Serif', 'Mono'].includes(draft.font))
-    && validSections(draft.order, true) && validSections(draft.hiddenSections, false)
-    && fields.every(key => typeof draft[key] === 'string')
-    && typeof draft.photo === 'string'
-    && (!draft.photo || /^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(draft.photo))
-    && Object.entries(groups).every(([key, size]) =>
-      Array.isArray(draft[key]) && draft[key].length > 0 &&
-      draft[key].every(row => Array.isArray(row) && row.length === size &&
-        row.every(value => typeof value === 'string')));
-}
+const { validDraft } = require('./assets/js/draft-format');
 
 function installDrafts(app, User) {
   async function sendDraft(req, res, status) {

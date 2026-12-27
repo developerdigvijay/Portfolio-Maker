@@ -41,6 +41,12 @@ Password recovery needs all three email settings. Without them the app still sta
 - In **Templates**, select a font and arrange sections with the arrows. A custom order puts all six sections in the main column. The eye hides a section without deleting its content. Hidden sections stay in your draft and are skipped during export validation. **Restore order and show all** returns to the template layout.
 - Use **Print / Save as PDF** and select the browser’s PDF destination. Print styles target A4. Longer entries can continue across pages. Check page breaks before saving.
 
+## Portfolio files
+
+Open **Files** from the editor navigation or **Portfolio files** below any step. **Download HTML** makes an offline page with the visible sections, photo and contact details. It embeds styles and omits the account, scripts, hidden content and external icon fonts. Links still need their usual apps or an internet connection.
+
+**Save backup** downloads an editable JSON copy, including hidden sections. Keep it private. **Open backup** checks a version 1 backup up to 1 MB, shows a summary and asks before replacing your account draft. Save the current draft as a backup first if you want to keep both. Imports support up to 500 entries per group and 1,000 skill fields.
+
 ## Checks
 
 Run `npm run check` to check startup syntax and run the Node tests. `npm test` runs just the tests. The app serves static HTML, CSS and JavaScript directly, with no separate bundling step. Automated tests use in-memory data and do not contact MongoDB or send email.
