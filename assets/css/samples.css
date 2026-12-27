@@ -1,32 +1,16 @@
 @media screen {
-  body.sample-page {
-    background: radial-gradient(ellipse at 40% 25%, #173633, transparent 62%), #0b1015;
-    min-height: 100vh;
-    padding: clamp(1rem, 4vw, 3rem) 4% 4rem;
-  }
+  body.sample-page { background: var(--desk); padding: clamp(1rem, 4vw, 3rem) 4% 4rem; }
   .sample-page nav, .sample-page main { width: min(960px, 100%); margin-inline: auto; }
-  .sample-page nav, .sample-page .switcher {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  .sample-page nav, .sample-page .switcher { display: flex; align-items: center; justify-content: space-between; }
   .sample-page nav { margin-bottom: 2rem; gap: 1em; font-size: .95rem; }
-  .sample-page nav a {
-    color: #e3ecf2;
-    font-weight: 600;
-    text-decoration: none;
-    padding: .7em .8em;
-    border-radius: .6em;
-  }
-  .sample-page nav a:hover, .sample-page nav [aria-current] { background: #203937; color: #80f3ce; }
-  .sample-page nav .open-editor { background: #80f3ce; color: #08231b; padding-inline: 1.1em; }
-  .sample-page nav .open-editor:hover { background: #bdffe9; color: #08231b; }
-  .sample-page .switcher { border: 1px solid #ffffff30; padding: .25em; border-radius: .8em; background: #10191f; }
-  .sample-page article { box-shadow: 0 1rem 3rem #0003; }
+  .sample-page nav a { font-weight: 550; text-decoration: none; padding-block: .7em; }
+  .sample-page nav [aria-current] { border-bottom: 2px solid; color: var(--press); }
+  .sample-page nav .open-editor { padding-inline: 1.1em; }
+  .sample-page .switcher { gap: 1.4rem; }
+  .sample-page article { box-shadow: 0 3px 14px #24190a16; }
 }
 @media screen and (max-width: 740px) {
   .sample-page nav { flex-wrap: wrap; font-size: .9rem; margin-bottom: 1.25rem; }
-  .sample-page .switcher { order: 1; width: 100%; }
-  .sample-page .switcher a { flex: 1; text-align: center; font-size: .88rem; padding-inline: .35em; }
+  .sample-page .switcher { order: 1; width: 100%; gap: .5rem; }
   .sample-page #portfolio-output { font-size: .94rem; }
 }

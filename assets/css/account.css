@@ -1,113 +1,36 @@
-body {
-  --mint: #80f3ce;
-  --line: #ffffff20;
-  --muted: #afbdc8;
-  min-height: 100vh;
-  color: #f7fafb;
-  background: radial-gradient(ellipse at 28% 35%, #112724, transparent 48%), #0b1015;
-  font-family: "Segoe UI", system-ui, sans-serif;
-}
-body :focus-visible { outline-color: var(--mint) !important; }
-.navbar.bg-black { background: #0b1015 !important; border-bottom: 1px solid var(--line); padding-block: .85rem; }
-.navbar .navbar-brand img { height: 41px; }
-.navbar .nav-link { color: #ccd4dc; font-weight: 500; }
-.navbar .nav-link:hover { color: var(--mint); }
-main, .navbar .container { width: min(1180px,90%); margin-inline: auto; max-width: none; padding-inline: 0; }
-main { padding-block: clamp(2rem, 6vh, 4.5rem); overflow-wrap: anywhere; }
-.eyebrow {
-  color: var(--mint);
-  font-size: .75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .17em;
-  margin-bottom: .65rem;
-}
-.eyebrow::before { content: ""; display: inline-block; vertical-align: middle; width: 2rem; height: 2px; background: currentColor; margin-right: .75rem; }
-.welcome, .card-titlebar, .portfolio-actions, .identity {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.welcome { margin-bottom: 2rem; }
-h1 { font-size: clamp(2.4rem, 4.2vw, 4rem); font-weight: 700; letter-spacing: -.055em; margin: 0; }
-h1 em { font: italic 1.07em Georgia,serif; color: var(--mint); }
-.session { flex: none; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.session i { margin-right: .35rem; }
-.workspace { display: grid; grid-template-columns: minmax(0,1.75fr) minmax(340px,1fr); gap: 1.6rem; align-items: start; }
-.panel {
-  --pad: clamp(1.25rem, 2vw, 2rem);
-  background: #131d24;
-  border: 1px solid #304049;
-  border-radius: 1.25rem;
-  overflow: hidden;
-  box-shadow: 0 1rem 3rem #0002;
-}
-.panel > h2, .card-titlebar h2 { font-size: 1.25rem; font-weight: 650; letter-spacing: -.025em; margin: 0; }
-.card-titlebar, .portfolio-actions { padding: 1.35rem var(--pad); }
-#draft-badge { background: #1c3936; color: var(--mint); border-radius: 2rem; padding: .3rem .8rem; font-size: .8rem; font-weight: 600; }
-.stage {
-  background: radial-gradient(#80f3ce23 1px,transparent 1px) 0 0 / 20px 20px, radial-gradient(ellipse at center,#20483f,#0c171d);
-  padding: var(--pad);
-  border-block: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: minmax(0,1fr);
-  place-items: center;
-  min-height: clamp(18rem, 29vw, 24rem);
-  max-height: 29rem;
-  overflow: auto;
-  scrollbar-color: #46626b transparent;
-}
-.stage:focus-visible { outline-offset: -3px; }
-#draft-message { text-align: center; max-width: 20rem; color: #d6e5eb; margin: 0; }
-.samples { position: relative; width: min(90%, 490px); aspect-ratio: 1.65; }
-.samples img { width: 81%; aspect-ratio: 2; object-fit: cover; object-position: top; position: absolute; border-radius: .65rem; box-shadow: 0 1rem 2rem #0005; }
-.samples img:first-child { transform: rotate(8deg); top: 5%; right: 0; }
-.samples img:nth-child(2) { transform: rotate(-6deg); left: 2%; top: 10%; }
-.samples img:last-child { top: 28%; left: 10%; }
-#portfolio-output { width: 100%; font-size: .82rem; }
-.portfolio-actions h3 { font-size: 1.1rem; font-weight: 650; margin-bottom: .25rem; }
-.portfolio-actions p, .identity p { margin: 0; color: var(--muted); font-size: .91rem; }
-.primary, .secondary {
-  border-radius: .65rem;
-  padding: .75rem 1.1rem;
-  text-decoration: none;
-  font-weight: 650;
-  font-size: .94rem;
-}
-.primary { background: var(--mint); color: #09261f; flex: none; text-align: center; }
-.primary::after { content: "\f061"; font: 900 .88em "Font Awesome 6 Free"; margin-left: .75rem; }
-.primary:hover { background: #b1ffe7; color: #09261f; }
-.secondary { color: white; border: 1px solid #54636f; background: transparent; padding-block: .6rem; }
-.secondary:hover { color: var(--mint); border-color: var(--mint); }
-button:disabled { opacity: .65; cursor: wait; }
-.settings { padding: 1.5rem var(--pad) 0; }
-.identity { justify-content: start; margin-block: 1.5rem; }
-#initials { flex: none; display: grid; place-items: center; width: 3.1rem; aspect-ratio: 1; border-radius: 50%; color: var(--mint); background: #1c3936; font-weight: 700; font-size: 1.15rem; }
-#profilePageUserEmail { font-weight: 600; margin-bottom: .15rem; }
-.settings form { padding-bottom: 1.3rem; }
-#name-form, details { border-top: 1px solid var(--line); }
-#name-form { padding-top: 1.3rem; }
-label { font-weight: 550; font-size: .92rem; }
-.form-control { color: white; background: #0b1319; border: 1px solid #465662; padding: .7rem .9rem; border-radius: .65rem; margin: .5rem 0 1rem; }
-.form-control:focus { color: white; background: #0b1319; box-shadow: none; border-color: var(--mint); }
-.settings [role=status]:not(:empty) { color: var(--mint); margin-top: .7rem; }
-.settings [data-error=true]:not(:empty), .danger-zone summary { color: #ffadb5; }
-summary { list-style: none; font-weight: 600; padding-block: 1.25rem; }
-summary::-webkit-details-marker { display: none; }
-summary i { margin-right: .75rem; }
-summary::after { content: "\f078"; font: 900 .8rem "Font Awesome 6 Free"; float: right; margin-top: .3rem; }
-details[open] summary::after { transform: rotate(180deg); }
-.danger-zone[open] { padding-bottom: 1.35rem; }
-@media (max-width: 980px) {
+main { padding-block: var(--s7); overflow-wrap: anywhere; }
+.welcome, .portfolio-actions, .identity, .card-titlebar { display: flex; align-items: center; gap: 1rem; }
+.welcome, .portfolio-actions, .card-titlebar { justify-content: space-between; flex-wrap: wrap; }
+.welcome { padding-bottom: var(--s6); }
+.welcome h1, .panel > h2, .card-titlebar h2 { font: 450 var(--title)/1 var(--display); letter-spacing: -.045em; margin: 0; }
+.welcome em { font-style: normal; }
+.session, .identity p, #draft-summary { font-size: var(--sm); color: var(--sub); margin: 0; }
+.session i, .settings i { margin-right: .6rem; }
+.workspace { display: grid; grid-template-columns: minmax(0,1.72fr) minmax(20rem,1fr); gap: var(--s7); }
+.panel { border-top: 1px solid var(--ink); padding-top: var(--s5); }
+.panel > h2, .card-titlebar h2 { font-size: 2rem; }
+#draft-badge { font-size: var(--sm); color: var(--success); }
+.stage { margin-block: var(--s5); padding: 5%; max-height: 48vh; overflow: auto; background: var(--desk); }
+.samples { max-width: 21rem; margin: auto; }
+#portfolio-output { font-size: .91rem; box-shadow: 0 3px 10px #241c1117; }
+.portfolio-actions h3 { font-size: 1.16rem; font-weight: 620; margin-bottom: .4rem; }
+.portfolio-actions .primary-action { padding-block: .85rem; }
+.identity { margin-block: var(--s5); }
+#initials { display: grid; place-items: center; background: var(--ink); color: var(--sheet); width: 3rem; height: 3rem; flex: none; font-size: 1.2rem; }
+.identity p { margin-top: .3rem; }
+.settings form { display: grid; gap: .65rem; padding-bottom: 1rem; }
+.settings label { font-size: var(--sm); font-weight: 540; }
+.settings .form-control { background: var(--sheet); border-color: var(--keyline); min-height: 44px; box-shadow: none; }
+.secondary { width: fit-content; border: 1px solid var(--keyline); padding: .65rem 1rem; font-size: var(--sm); border-radius: var(--radius); background: none; }
+.secondary:hover { background: var(--ink); color: var(--sheet); }
+.settings details { border-top: 1px solid var(--rule); }
+.settings summary { list-style: none; font-size: .96rem; padding-block: 1.1rem; }
+.settings summary::after { content: "+"; float: right; }
+.settings details[open] summary::after { content: "−"; }
+.settings [role=status]:not(:empty) { color: var(--success); margin-top: .7rem; }
+.settings [data-error=true]:not(:empty), .danger-zone summary { color: var(--danger); }
+@media (max-width:899px) {
   .workspace { grid-template-columns: minmax(0,1fr); }
-  main { max-width: 710px; }
-}
-@media (max-width: 767px) {
-  .welcome { flex-direction: column; align-items: start; margin-bottom: 1.4rem; gap: .55rem; }
-  .stage { min-height: 12rem; max-height: clamp(13rem, 36svh, 23rem); }
-  .portfolio-actions { flex-direction: column; align-items: stretch; }
-  .card-titlebar h2 { font-size: 1.08rem; }
-  #draft-badge { padding-inline: .55rem; }
-  .panel { --pad: 1rem; }
+  .settings form { max-width: 30rem; }
+  main { padding-block: var(--s6); }
 }

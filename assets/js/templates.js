@@ -56,17 +56,17 @@ function renderTemplate(design) {
 
 function renderExample(design, layout = {}) {
   renderTemplate(design);
-  renderPhoto('/assets/images/avery.svg');
+  renderPhoto('/assets/images/portrait.jpg');
   fillPortfolio({
     ...layout,
-    fullName: 'Avery Patel', email: 'avery@example.com', phone: '+1 202 555 0148',
+    fullName: 'Avery Patel', email: 'avery@example.com', phone: '',
     address: 'Pune, India', linkedin: '', github: '',
-    about: 'I build accessible websites and design systems for small teams.',
-    experience: [['Frontend developer', 'Example Studio', '2023-07', 'Present', 'Built a shared library of accessible components.']],
-    project: [['City guide', '', 'JavaScript, CSS', 'A mobile guide to local events and venues.']],
-    education: [['BSc Computer Science', 'Pune University', '2020-07', '2023-05', '']],
+    about: 'I’m a product designer in Pune. I work on maps, public transport and the details that make a city easier to navigate.',
+    experience: [['Product designer', 'Independent', '2023-07', 'Present', 'Designed a route planner that shows walking distances and step-free entrances at each stop.']],
+    project: [['Pune on foot', '', 'Figma, MapLibre', 'A guide to shaded walks and quiet streets, built with notes from local walking groups.']],
+    education: [['Bachelor of Design', 'Pune University', '2020-07', '2023-05', '']],
     certification: [['Web accessibility fundamentals', '', '2024-03', '']],
-    skills: 'HTML, CSS, JavaScript, Figma',
+    skills: 'Interaction design, User research, Prototyping, Figma',
   }, { sample: true });
 }
 

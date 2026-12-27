@@ -5,14 +5,16 @@ const fullSample = document.getElementById('open-example');
 choices.forEach(choice => {
   choice.addEventListener('click', () => {
     const design = choice.dataset.sample;
+    const name = choice.querySelector('strong').textContent;
     renderExample(design);
-    for (const link of document.querySelectorAll('#createPortfolioBtn, #loginNav a, #signupNav a')) {
+    document.getElementById('use-example').textContent = 'Use ' + name;
+    for (const link of document.querySelectorAll('#use-example, #createPortfolioBtn, #loginNav a, #signupNav a')) {
       link.hash = design;
     }
-    createPortfolio.querySelector('span').textContent = 'Use ' + choice.textContent;
+    createPortfolio.querySelector('span').textContent = 'Use ' + name;
     choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
     fullSample.href = 'templates/' + design + '.html';
-    fullSample.setAttribute('aria-label', 'Open ' + choice.textContent + ' sample');
+    fullSample.setAttribute('aria-label', 'Full preview of ' + name);
   });
 });
 

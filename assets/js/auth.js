@@ -7,8 +7,9 @@ const label = submit.textContent;
 
 const chosenDesign = requestedDesign();
 if (chosenDesign) {
-  const stack = document.querySelector('.stack');
-  stack.append(stack.querySelector('[data-design="' + chosenDesign + '"]'));
+  const proof = document.querySelector('.proof-frame');
+  proof.append(proof.querySelector('[data-design="' + chosenDesign + '"]'));
+  document.getElementById('proof-label').textContent = '0' + chosenDesign.slice(-1) + ' / ' + designNames[chosenDesign];
   const start = registering ? 'Sign up' : 'Log in';
   document.querySelector('.subtitle').textContent =
     start + ' to continue with the ' + designNames[chosenDesign] + ' template.';

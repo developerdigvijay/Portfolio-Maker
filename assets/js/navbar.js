@@ -1,7 +1,6 @@
 const accountStatus = document.createElement('div');
 accountStatus.setAttribute('role', 'status');
-accountStatus.className = 'text-center bg-dark text-warning';
-accountStatus.setAttribute('role', 'status');
+accountStatus.className = 'account-message';
 document.querySelector('nav').after(accountStatus);
 
 function showAccount(data) {

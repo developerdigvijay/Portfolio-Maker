@@ -6,8 +6,8 @@
     <title>Dashboard | Portfolio Maker</title>
     <link
       rel="shortcut icon"
-      href="assets/images/favicon.ico"
-      type="image/x-icon"
+      href="assets/images/mark.svg"
+      type="image/svg+xml"
     />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -18,21 +18,16 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     />
     <link rel="stylesheet" href="assets/css/templates.css">
+    <link rel="stylesheet" href="assets/css/folio.css">
     <link rel="stylesheet" href="assets/css/account.css">
     <link rel="stylesheet" href="assets/css/shared.css">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Navbar (reuse the same as index.html) -->
-    <nav aria-label="Main navigation" class="navbar navbar-expand-lg navbar-dark bg-black">
-      <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <img
-            src="assets/images/logo.png"
-            alt="Portfolio Maker home"
-            class="logo"
-          />
-        </a>
+    <nav aria-label="Main navigation" class="navbar navbar-expand-lg">
+      <div class="wrap">
+        <a class="navbar-brand" href="index.html"><img src="assets/images/mark.svg" alt="">Portfolio Maker</a>
         <button
           class="navbar-toggler" aria-label="Toggle navigation" aria-controls="navbarNav" aria-expanded="false"
           type="button"
@@ -93,8 +88,7 @@
       </div>
     </nav>
 
-    <main id="main-content" tabindex="-1" aria-busy="true">
-      <p class="eyebrow">Dashboard</p>
+    <main class="wrap" id="main-content" tabindex="-1" aria-busy="true">
       <p id="loading" role="status">Opening your account…</p>
       <div id="account-details" hidden>
         <header class="welcome">
@@ -110,9 +104,30 @@
             <div class="stage" role="region" aria-label="Portfolio preview">
               <div id="portfolio-output" hidden></div>
               <div class="samples" hidden>
-                <img decoding="async" loading="lazy" src="assets/images/design-3.png" alt="">
-                <img decoding="async" loading="lazy" src="assets/images/design-2.png" alt="">
-                <img decoding="async" loading="lazy" src="assets/images/design-1.png" alt="">
+                <div class="folio" aria-hidden="true">
+                  <div class="folder">
+                    <div class="folder-back"></div>
+                    <div class="print">
+                      <img loading="lazy" src="assets/images/form.jpg" width="800" height="533" alt="">
+                      <span>01 / FORM STUDIES</span>
+                    </div>
+                    <div class="proof">
+                      <div class="proof-head"><span>PORTFOLIO</span><span>2026</span></div>
+                      <div class="proof-id">
+                        <div><b>Avery<br>Patel</b><span>Product designer</span></div>
+                        <img loading="lazy" src="assets/images/portrait.jpg" width="360" height="450" alt="">
+                      </div>
+                      <div class="proof-body"><span>Experience</span><span>Independent designer<br>Pune, India</span></div>
+                    </div>
+                    <div class="pocket">
+                      <span class="pocket-code">PM — 01</span>
+                      <div class="pocket-foot">
+                        <span>Selected work</span>
+                        <div class="stamp"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
               <p id="draft-message" role="status">Loading portfolio…</p>
             </div>
@@ -121,7 +136,7 @@
                 <h3 id="draft-title">Portfolio editor</h3>
                 <p id="draft-summary"></p>
               </div>
-              <a class="primary" id="continue" href="form.html">Open editor</a>
+              <a class="primary-action" id="continue" href="form.html">Open editor</a>
             </div>
           </section>
 

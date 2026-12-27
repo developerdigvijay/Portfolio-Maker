@@ -4,6 +4,9 @@ const saveLine = document.querySelector('.save-line');
 const steps = [...document.querySelectorAll('#section-list button')];
 const previewButton = byId('preview-button');
 const preview = byId('preview-section');
+const sectionJump = byId('section-jump');
+steps.forEach((button, index) => sectionJump.add(new Option(button.textContent, index)));
+sectionJump.addEventListener('change', () => selectPanel(sectionJump.selectedIndex));
 let stepIndex = 0;
 
 function setPreview(expanded) {
@@ -23,6 +26,7 @@ function setPreview(expanded) {
 function selectPanel(index, focus = true) {
   setPreview(false);
   stepIndex = index;
+  sectionJump.selectedIndex = index;
   steps.forEach((button, i) => {
     const panel = byId(button.getAttribute('aria-controls'));
     panel.hidden = i !== index;

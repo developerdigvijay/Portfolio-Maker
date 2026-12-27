@@ -5,7 +5,7 @@
   main.editor > :not(#preview-section), .sample-page h1 {
     display: none !important;
   }
-  body.bg-dark, body.sample-page, main.editor, #preview-section, #portfolio-output {
+  body.studio, body.sample-page, main.editor, #preview-section, #portfolio-output {
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
