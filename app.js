@@ -7,7 +7,7 @@ const { installDrafts } = require('./drafts');
 const { installProfile } = require('./profile');
 const publicFiles = require('./public-files');
 
-function createApp({ User, store, sessionSecret, sendMail, secureCookies = false, trustProxy = false,
+function createApp({ User, store, sessionSecret, sendMail, waitUntil, secureCookies = false, trustProxy = false,
   isReady = () => true }) {
   const app = express();
   app.disable('x-powered-by');
@@ -139,7 +139,7 @@ function createApp({ User, store, sessionSecret, sendMail, secureCookies = false
     });
   });
 
-  installRecovery(app, User, sendMail);
+  installRecovery(app, User, sendMail, waitUntil);
   installDrafts(app, User);
   installProfile(app, User);
 

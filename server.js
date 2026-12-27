@@ -1,33 +1,11 @@
-const mongoose = require('mongoose');
-const MongoStore = require('connect-mongo');
-const { createApp } = require('./app');
 const { loadConfig } = require('./config');
-const { recoveryMail } = require('./recovery');
-
-const userSchema = new mongoose.Schema({
-  name: String,
-  email: { type: String, unique: true },
-  password: String,
-  draft: { type: mongoose.Schema.Types.Mixed, select: false },
-  draftRevision: Number,
-  resetTokenHash: String,
-  resetTokenExpiry: Date,
-}, { timestamps: true });
+const { connectApp } = require('./runtime');
 
 async function start() {
-  const { port, dbUri, sessionSecret } = loadConfig();
-  const sendMail = recoveryMail(process.env);
-  await mongoose.connect(dbUri);
+  const config = loadConfig();
+  const { port } = config;
   let closing = false;
-  const app = createApp({
-    User: mongoose.model('User', userSchema),
-    store: MongoStore.create({ client: mongoose.connection.getClient(), dbName: mongoose.connection.name }),
-    sessionSecret,
-    sendMail,
-    secureCookies: process.env.NODE_ENV === 'production',
-    trustProxy: process.env.TRUST_PROXY === '1',
-    isReady: () => !closing && mongoose.connection.readyState === 1,
-  });
+  const { app, connection } = await connectApp(config, { isClosing: () => closing });
   const server = app.listen(port, () => console.log(`Server running at http://localhost:${port}`));
   function shutdown() {
     if (closing) return;
@@ -36,7 +14,7 @@ async function start() {
     deadline.unref();
     server.close(async error => {
       try {
-        await mongoose.disconnect();
+        await connection.close();
         process.exitCode = error ? 1 : 0;
       } catch {
         process.exitCode = 1;

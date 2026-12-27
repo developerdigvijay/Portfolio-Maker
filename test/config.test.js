@@ -28,3 +28,9 @@ test('missing credentials and invalid settings fail before startup', () => {
     assert.throws(() => readConfig({ ...settings, PORT }), /PORT/);
   }
 });
+
+test('accepts the Atlas integration variable while keeping explicit DB_URI precedence', () => {
+  const MONGODB_URI = 'mongodb+srv://db.example.com/portfolio';
+  assert.equal(readConfig({ SESSION_SECRET: settings.SESSION_SECRET, MONGODB_URI }).dbUri, MONGODB_URI);
+  assert.equal(readConfig({ ...settings, MONGODB_URI }).dbUri, settings.DB_URI);
+});

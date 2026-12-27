@@ -49,6 +49,8 @@ Open **Files** from the editor navigation or **Portfolio files** below any step.
 
 ## Hosting and operations
 
+For the existing Vercel project, follow the [preview deployment steps](RELEASE.md#vercel-preview). The Vercel build copies public files into `dist/` and routes the account pages, API and readiness check through one Node function. Local development still uses `npm start`.
+
 See the [release checklist](RELEASE.md) for production configuration, browser tests and rollback. Use `GET /healthz` to check database readiness. Production enables HTTPS-only session cookies. Set `TRUST_PROXY=1` only behind one trusted reverse proxy.
 
 ## Checks
