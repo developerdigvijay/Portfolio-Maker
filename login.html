@@ -6,8 +6,8 @@
     <title>Login - Portfolio Maker</title>
     <link
       rel="shortcut icon"
-      href="assets/images/favicon.ico"
-      type="image/x-icon"
+      href="assets/images/mark.svg"
+      type="image/svg+xml"
     />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -17,134 +17,56 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="assets/css/account.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
     <link rel="stylesheet" href="assets/css/shared.css">
   </head>
   <body>
-    <!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black">
-      <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <img
-            src="assets/images/logo.png"
-            alt="Portfolio Maker home"
-            srcset=""
-            class="logo"
-          />
-        </a>
-        <button
-          class="navbar-toggler" aria-label="Toggle navigation" aria-controls="navbarNav" aria-expanded="false"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div
-          class="collapse navbar-collapse justify-content-end"
-          id="navbarNav"
-        >
-          <ul class="navbar-nav align-items-center">
-            <li class="nav-item">
-              <a class="nav-link" href="index.html">Home</a>
-            </li>
-            <!-- <li class="nav-item"><a class="nav-link" href="#">About</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li> -->
-            <li class="nav-item me-2" id="signupNav">
-              <a class="btn btn-light" href="register.html">Sign up</a>
-            </li>
-            <li class="nav-item" id="loginNav">
-              <a class="btn btn-outline-light" href="login.html">Log in</a>
-            </li>
-            <!-- User Profile Dropdown -->
-            <li
-              class="nav-item dropdown ms-3"
-              id="userDropdown"
-              style="display: none"
-            >
-              <a
-                class="nav-link dropdown-toggle d-flex align-items-center"
-                href="#"
-                id="navbarUserDropdown"
-                role="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                <i class="fa-solid fa-circle-user fa-2x"></i>
-                <span class="ms-2" id="navbarUserName"></span>
-              </a>
-              <ul
-                class="dropdown-menu dropdown-menu-end"
-                aria-labelledby="navbarUserDropdown"
-              >
-                <li><a class="dropdown-item" href="profile.html">Profile</a></li>
-                <li><hr class="dropdown-divider" /></li>
-                <li>
-                  <a class="dropdown-item" href="#" id="logoutBtn">Logout</a>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-      </div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html"><img src="assets/images/mark.svg" alt="">Portfolio Maker</a>
+      <a href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to home</a>
     </nav>
-    <!-- Navbar End -->
-
-    <div class="login-outer">
-      <div class="login-container">
-        <h2 class="text-center mb-4">Welcome back</h2>
+    <main id="main-content" tabindex="-1" class="access">
+      <aside class="intro" aria-label="Portfolio templates">
+        <a href="index.html#templates">
+          <figure>
+            <div class="proof-frame">
+              <img data-design="template3" src="assets/images/design-3.png" alt="">
+              <img data-design="template2" src="assets/images/design-2.png" alt="">
+              <img data-design="template1" src="assets/images/design-1.png" alt="">
+            </div>
+            <figcaption><span id="proof-label">01 / Minimal</span><span>Explore templates →</span></figcaption>
+          </figure>
+        </a>
+      </aside>
+      <section class="panel" aria-labelledby="heading">
+        <h1 id="heading">Welcome back</h1>
+        <p class="subtitle">Log in to continue editing your portfolio.</p>
         <form id="loginForm" novalidate>
-          <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input
-              type="email"
-              class="form-control"
-              id="email" autocomplete="email"
-              placeholder="Enter your email"
-              required
-            />
-            <div class="invalid-feedback">Please enter your email.</div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" class="form-control" type="email" autocomplete="email"
+              placeholder="you@example.com" required aria-describedby="email-hint">
+            <div class="invalid-feedback" id="email-hint">Enter a valid email address.</div>
           </div>
-
-          <div class="mb-3 position-relative">
-            <label for="password" class="form-label">Password</label>
-            <input
-              type="password"
-              class="form-control"
-              id="password" autocomplete="current-password"
-              placeholder="Enter your password"
-              required
-              style="padding-right: 2.5rem"
-            />
-            <button
-              type="button"
-              class="btn btn-sm btn-link position-absolute end-0 top-0 h-100 d-flex align-items-center me-2 p-0"
-              style="color: #888"
-              aria-label="Toggle password visibility"
-            >
+          <div class="field">
+            <a class="forgot" href="forgot.html">Forgot password?</a>
+            <label for="password">Password</label>
+            <input id="password" class="form-control" type="password" autocomplete="current-password"
+              placeholder="Enter your password" required aria-describedby="password-hint">
+            <button type="button" class="reveal" aria-label="Toggle password visibility" aria-controls="password" aria-pressed="false">
               <i class="fa fa-eye" aria-hidden="true"></i>
             </button>
-            <div class="invalid-feedback">Please enter your password.</div>
+            <div class="invalid-feedback" id="password-hint">Enter your password.</div>
           </div>
-
-          <button type="submit" class="btn btn-dark">Login</button>
-
-          <div class="text-center mt-3">
-            <a href="forgot.html" class="d-block text-muted"
-              >Forgot Password?</a
-            >
-            <span class="text-muted"
-              >Don't have an account? <a href="register.html">Sign Up</a></span
-            >
-          </div>
+          <button type="submit" class="action">Log in</button>
+          <div id="loginError" role="alert"></div>
         </form>
-        <div id="loginError" role="alert" class="text-danger mt-2"></div>
-      </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/navbar.js"></script>
+        <p class="alternate">New here? <a href="register.html">Create an account</a></p>
+      </section>
+    </main>
     <script src="assets/js/password.js"></script>
+    <script src="assets/js/design-choice.js"></script>
     <script src="assets/js/auth.js"></script>
   </body>
 </html>

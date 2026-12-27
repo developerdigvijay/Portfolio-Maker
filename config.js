@@ -1,6 +1,7 @@
 const path = require('node:path');
 
-function readConfig({ DB_URI, SESSION_SECRET, PORT = '3000' }) {
+function readConfig({ DB_URI, MONGODB_URI, SESSION_SECRET, PORT = '3000' }) {
+  DB_URI = DB_URI || MONGODB_URI;
   if (!/^mongodb(?:\+srv)?:\/\/[^\s/]+/.test(DB_URI?.trim())) {
     throw new Error('Set DB_URI to a MongoDB connection string.');
   }

@@ -5,7 +5,7 @@ const bcrypt = require('bcryptjs');
 const { installRecovery, recoveryMail } = require('../recovery');
 
 // Exercise the real HTTP routes without contacting MongoDB or sending email.
-async function fixture(t, configured = true) {
+async function fixture(t, configured = true, waitUntil) {
   const user = { email: 'sample@example.com' };
   const sent = [];
   const matches = query => user.resetTokenHash === query.resetTokenHash &&
@@ -26,7 +26,7 @@ async function fixture(t, configured = true) {
   };
   const app = express();
   app.use(express.json());
-  installRecovery(app, User, configured ? (email, token) => sent.push({ email, token }) : null);
+  installRecovery(app, User, configured ? (email, token) => sent.push({ email, token }) : null, waitUntil);
   const server = app.listen(0, '127.0.0.1');
   await require('node:events').once(server, 'listening');
   t.after(() => server.close());
@@ -59,6 +59,17 @@ test('no mail settings disables recovery without revealing a link', async t => {
   assert.equal(recoveryMail({}), null);
   const { user, post } = await fixture(t, false);
   assert.equal((await post('forgot', { email: user.email })).status, 503);
+});
+
+test('the function host tracks recovery work after the generic response', async t => {
+  const tasks = [];
+  const { user, post, sent } = await fixture(t, true, task => tasks.push(task));
+  for (const email of [user.email, 'unknown@example.com']) {
+    assert.deepEqual(await post('forgot', { email }), { status: 200, data: { success: true } });
+  }
+  assert.equal(tasks.length, 2);
+  await Promise.all(tasks);
+  assert.equal(sent.length, 1);
 });
 
 test('private response, send cooldown and single use under concurrent submissions', async t => {

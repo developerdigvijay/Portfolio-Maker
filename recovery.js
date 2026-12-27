@@ -49,7 +49,7 @@ async function requestReset(User, email, sendMail) {
   }
 }
 
-function installRecovery(app, User, sendMail) {
+function installRecovery(app, User, sendMail, waitUntil) {
   app.post('/api/forgot', (req, res) => {
     if (!sendMail) {
       return res.status(503).json({ error: 'Password recovery is unavailable. Please try again later.' });
@@ -59,11 +59,12 @@ function installRecovery(app, User, sendMail) {
         !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) {
       return res.status(400).json({ error: 'Enter a valid email address.' });
     }
-    // Respond before lookup and SMTP delivery so account existence stays private.
-    res.json({ success: true });
-    requestReset(User, email, sendMail).catch(() => {
+    // Keep delivery alive after the generic response on serverless hosts.
+    const delivery = requestReset(User, email, sendMail).catch(() => {
       console.error('Password recovery request failed. Check database and SMTP settings.');
     });
+    waitUntil?.(delivery);
+    res.json({ success: true });
   });
 
   app.post('/api/reset', async (req, res) => {

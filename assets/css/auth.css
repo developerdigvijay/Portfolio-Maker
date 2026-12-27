@@ -1,0 +1,77 @@
+body > nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 72px;
+  padding-inline: max(var(--gutter), (100% - var(--measure)) / 2);
+  border-bottom: 1px solid var(--rule);
+}
+nav a:last-child, .alternate, .form-check, .forgot { font-size: var(--sm); }
+nav a:last-child { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+nav a i { margin-right: .4rem; }
+.access, .recovery { margin: auto; width: min(68rem,100% - 2 * var(--gutter)); padding-block: clamp(2rem,5vh,4rem); }
+.access {
+  display: grid;
+  grid-template-columns: minmax(0,1.28fr) minmax(0,1fr);
+  gap: clamp(3rem,6.5vw,6.25rem);
+  align-items: center;
+  min-height: calc(100svh - 72px);
+}
+.intro figure { margin: 0; }
+.intro a { text-decoration: none; display: block; }
+.intro a:hover figcaption span:last-child { text-decoration: underline; }
+.proof-frame { display: grid; background: var(--desk); padding: 5%; aspect-ratio: 1.2; align-items: center; }
+.proof-frame img { display: block; width: 100%; box-shadow: 0 2px 12px #231d121f; }
+.proof-frame img:not(:last-child) { display: none; }
+figcaption { display: flex; justify-content: space-between; margin-top: 1rem; font-size: var(--sm); }
+figcaption span:first-child { color: var(--sub); font-weight: 550; font-variant-numeric: tabular-nums; }
+figcaption span:last-child { font-weight: 550; }
+.panel { width: min(100%,27rem); margin: auto; }
+.panel h1 { font: 460 clamp(2.2rem,3.9vw,3rem)/1.1 var(--display); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.subtitle { margin: .5rem 0 1.5rem; color: var(--sub); }
+.field { position: relative; margin-bottom: var(--s4); }
+.field label { display: block; line-height: 1.3rem; margin-bottom: .45rem; font-weight: 550; font-size: var(--sm); }
+.field .form-control {
+  border: 1px solid var(--keyline);
+  background-color: var(--sheet);
+  color: var(--ink);
+  min-height: 3rem;
+  box-shadow: none;
+}
+.field .form-control::placeholder { color: #696b63; }
+.field:has(.reveal) .form-control { padding-right: 3rem; background-image: none; }
+.field .form-control.is-invalid { border-color: var(--danger); }
+.field .form-control:focus { border-color: var(--press); box-shadow: none; }
+.was-validated .field .form-control:valid { border-color: var(--keyline); background-image: none; }
+.was-validated .field .form-control:invalid { border-color: var(--danger); }
+.reveal { position: absolute; top: 1.85rem; right: .2rem; border: none; color: var(--sub); background: transparent; width: 44px; height: 44px; }
+.reveal:hover, .reveal[aria-pressed=true] { color: var(--red); }
+.form-check-input { border-color: var(--keyline); background-color: var(--sheet); }
+.form-check-input:checked { background-color: var(--red); border-color: var(--red); }
+#terms-link { color: var(--press); font-weight: 550; }
+.terms-page { margin: 0; line-height: 1.6; }
+.terms-page nav { box-sizing: border-box; }
+.terms-page main { width: min(40rem, 100% - 2 * var(--gutter)); padding-block: var(--s8); }
+.terms-page h2 { margin: 1.75rem 0 .35rem; font-size: 1.1rem; font-weight: 620; }
+.terms-page p { margin: 0; color: var(--sub); }
+.forgot { float: right; position: relative; z-index: 1; }
+.panel .action { width: 100%; margin-top: var(--s5); }
+#loginForm .action { margin-top: .5rem; }
+.alternate { margin: 1.25rem 0 0; text-align: center; }
+.alternate a, .forgot { font-weight: 580; color: var(--press); }
+.panel a:hover { text-decoration-thickness: 2px; }
+.recovery { margin-top: 6vh; }
+[role=alert]:not(:empty), [role=status]:not(:empty) { margin-top: 1rem; font-size: .95rem; }
+[role=alert], .invalid-feedback, [data-state=error] { color: var(--danger); }
+[data-state=success] { color: var(--success); }
+@media (max-width:899px) {
+  .intro { display: none; }
+  .access { display: block; }
+  body > nav { min-height: 68px; }
+}
+@media (max-width:410px) {
+  nav a:last-child i { display: none; }
+  body > nav { padding-inline: 1rem; }
+  nav a:last-child { font-size: .82rem; }
+  .panel h1 { font-size: clamp(1.85rem,9.1vw,2.2rem); }
+}

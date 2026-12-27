@@ -1,0 +1,16 @@
+@media screen {
+  body.sample-page { background: var(--desk); padding: clamp(1rem, 4vw, 3rem) 4% 4rem; }
+  .sample-page nav, .sample-page main { width: min(960px, 100%); margin-inline: auto; }
+  .sample-page nav, .sample-page .switcher { display: flex; align-items: center; justify-content: space-between; }
+  .sample-page nav { margin-bottom: 2rem; gap: 1em; font-size: .95rem; }
+  .sample-page nav a { font-weight: 550; text-decoration: none; padding-block: .7em; }
+  .sample-page nav [aria-current] { border-bottom: 2px solid; color: var(--press); }
+  .sample-page nav .open-editor { padding-inline: 1.1em; }
+  .sample-page .switcher { gap: 1.4rem; }
+  .sample-page article { box-shadow: 0 3px 14px #24190a16; }
+}
+@media screen and (max-width: 740px) {
+  .sample-page nav { flex-wrap: wrap; font-size: .9rem; margin-bottom: 1.25rem; }
+  .sample-page .switcher { order: 1; width: 100%; gap: .5rem; }
+  .sample-page #portfolio-output { font-size: .94rem; }
+}

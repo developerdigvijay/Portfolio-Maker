@@ -7,8 +7,43 @@ const { installDrafts } = require('./drafts');
 const { installProfile } = require('./profile');
 const publicFiles = require('./public-files');
 
-function createApp({ User, store, sessionSecret, sendMail }) {
+function createApp({ User, store, sessionSecret, sendMail, waitUntil, secureCookies = false, trustProxy = false,
+  isReady = () => true }) {
   const app = express();
+  app.disable('x-powered-by');
+  if (trustProxy) app.set('trust proxy', 1);
+  app.use((req, res, next) => {
+    res.set({
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
+      'X-Frame-Options': 'DENY',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      'Content-Security-Policy': [
+        "default-src 'self'", "base-uri 'none'", "object-src 'none'", "frame-ancestors 'none'",
+        "form-action 'self'", "img-src 'self' data:", "font-src 'self' https://cdnjs.cloudflare.com",
+        "script-src 'self' https://cdn.jsdelivr.net",
+        "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com",
+      ].join('; '),
+    });
+    next();
+  });
+  app.get('/healthz', (req, res) => {
+    const ready = isReady();
+    res.set('Cache-Control', 'no-store').status(ready ? 200 : 503).json({ ready });
+  });
+  // Static pages contain no account data. Serve them without a session store lookup.
+  app.use(publicFiles);
+  app.use('/api', (req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+      const origin = req.get('Origin');
+      if (req.get('Sec-Fetch-Site') === 'cross-site' ||
+          (origin && origin !== req.protocol + '://' + req.get('host'))) {
+        return res.status(403).json({ error: 'Open the app directly and try again.' });
+      }
+    }
+    next();
+  });
   app.use(express.urlencoded({ extended: true }));
   app.use('/api/draft', express.json({ limit: '1mb' }));
   app.use(express.json());
@@ -17,15 +52,13 @@ function createApp({ User, store, sessionSecret, sendMail }) {
     resave: false,
     saveUninitialized: false,
     store,
-    cookie: { maxAge: 1000 * 60 * 60 * 24, sameSite: 'lax' },
+    cookie: { maxAge: 1000 * 60 * 60 * 24, sameSite: 'lax', httpOnly: true, secure: secureCookies },
   }));
 
-  app.use('/api', (req, res, next) => {
-    res.set('Cache-Control', 'no-store');
-    next();
-  });
-
-  function startSession(req, user) {
+  async function startSession(req, user) {
+    await new Promise((resolve, reject) => {
+      req.session.regenerate(error => error ? reject(error) : resolve());
+    });
     req.session.userId = user._id;
     req.session.startedAt = Date.now();
     req.session.userName = user.name;
@@ -33,7 +66,8 @@ function createApp({ User, store, sessionSecret, sendMail }) {
 
   function requireAuth(req, res, next) {
     if (req.session.userId) return next();
-    res.redirect('/login.html');
+    // Creation links start at sign-up. Bookmarks to the editor still use login.
+    res.redirect(req.query.start === '1' ? '/register.html' : '/login.html');
   }
 
   const disableAuthPages = (req, res, next) => {
@@ -63,7 +97,7 @@ function createApp({ User, store, sessionSecret, sendMail }) {
     if (existing) return res.status(400).json({ error: 'Email already registered.' });
     const hash = await bcrypt.hash(password, 10);
     const user = await User.create({ name: name.trim(), email, password: hash });
-    startSession(req, user);
+    await startSession(req, user);
     res.json({ success: true });
   });
 
@@ -72,11 +106,12 @@ function createApp({ User, store, sessionSecret, sendMail }) {
     if (typeof email !== 'string' || typeof password !== 'string') {
       return res.status(400).json({ error: 'Email and password are required.' });
     }
+    if (bcrypt.truncates(password)) return res.status(400).json({ error: 'Invalid credentials.' });
     const user = await User.findOne({ email });
     if (!user) return res.status(400).json({ error: 'Invalid credentials.' });
     const match = await bcrypt.compare(password, user.password);
     if (!match) return res.status(400).json({ error: 'Invalid credentials.' });
-    startSession(req, user);
+    await startSession(req, user);
     res.json({ success: true, name: user.name });
   });
 
@@ -104,11 +139,12 @@ function createApp({ User, store, sessionSecret, sendMail }) {
     });
   });
 
-  installRecovery(app, User, sendMail);
+  installRecovery(app, User, sendMail, waitUntil);
   installDrafts(app, User);
   installProfile(app, User);
 
   app.get('/form.html', requireAuth, (req, res) => {
+    res.set('Cache-Control', 'no-store');
     res.sendFile(path.join(__dirname, 'form.html'));
   });
 
@@ -133,7 +169,6 @@ function createApp({ User, store, sessionSecret, sendMail }) {
     res.status(500).json({ error: 'Could not complete your request. Please try again.' });
   });
 
-  app.use(publicFiles);
   return app;
 }
 

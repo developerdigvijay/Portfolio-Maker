@@ -3,14 +3,29 @@ const statusLine = byId('draft-status');
 const saveButton = byId('save-draft');
 let photo = '';
 let owner;
+let revision;
+let conflict = null;
 let ready = false;
-let saving = false;
+let pendingSave = null;
 let dirty = false;
 let timer;
-let readingPhoto = false;
+let pendingPhoto = null;
+
+function showDraftStatus(message, state = 'saved') {
+  if (conflict) {
+    statusLine.dataset.state = 'error';
+    statusLine.textContent = 'Draft changed elsewhere. Autosave paused.';
+    saveButton.textContent = 'Review';
+    return;
+  }
+  statusLine.dataset.state = state;
+  statusLine.textContent = message;
+  saveButton.textContent = state === 'error' ? 'Retry' : 'Save now';
+}
 
 function snapshot() {
-  const draft = { photo };
+  const draft = { photo, ...layoutSettings() };
+  if (byId('palette').value) draft.palette = byId('palette').value;
   for (const field of draftFields) draft[field] = byId(field).value;
   for (const type of Object.keys(sections)) {
     draft[type] = Array.from(byId(type + '-section').children, entryValues);
@@ -20,38 +35,39 @@ function snapshot() {
 
 function restore(draft) {
   for (const field of draftFields) byId(field).value = draft[field];
+  byId('palette').value = draft.palette || '';
+  restoreLayout(draft);
   photo = draft.photo;
-  for (const type of Object.keys(sections)) {
-    const group = byId(type + '-section');
-    draft[type].forEach((values, index) => {
-      if (index) addEntry(type);
-      group.children[index].querySelectorAll('input, textarea').forEach((input, i) => {
-        input.value = values[i];
-      });
-    });
-  }
+  for (const type of Object.keys(sections)) replaceEntries[type](draft[type]);
   generatePreview();
 }
 
 async function loadDraft() {
   builder.inert = true;
+  byId('print-button').disabled = true;
+  byId('palette').disabled = byId('templateSelector').disabled = true;
   saveButton.disabled = true;
-  statusLine.textContent = 'Opening your draft…';
+  showDraftStatus('Opening your draft…', 'busy');
   try {
     const response = await fetch('/api/draft');
-    if (response.status === 401) return location.replace('/login.html');
+    if (response.status === 401) {
+      const design = requestedDesign();
+      return location.replace('/login.html' + (design ? '#' + design : ''));
+    }
     if (!response.ok) throw new Error();
     const data = await response.json();
     owner = data.owner;
+    revision = data.revision;
     const { draft } = data;
     if (draft) restore(draft);
     ready = true;
-    saveButton.textContent = 'Save now';
-    statusLine.textContent = draft ? 'Saved draft restored.' : 'Changes save to your account automatically.';
+    showDraftStatus(draft ? 'Saved draft restored.' : 'Autosave on');
     builder.inert = false;
+    byId('print-button').disabled = false;
+    byId('palette').disabled = byId('templateSelector').disabled = false;
+    offerDesign(draft);
   } catch {
-    statusLine.textContent = 'Could not open your draft. Retry before editing.';
-    saveButton.textContent = 'Retry';
+    showDraftStatus('Could not open your draft. Retry before editing.', 'error');
   } finally {
     saveButton.disabled = false;
   }
@@ -60,108 +76,104 @@ async function loadDraft() {
 function scheduleSave() {
   if (!ready) return;
   dirty = true;
-  statusLine.textContent = 'Unsaved changes';
+  showDraftStatus('Unsaved changes', 'pending');
   clearTimeout(timer);
-  timer = setTimeout(saveDraft, 500);
+  if (!conflict) timer = setTimeout(saveDraft, 500);
 }
 
-async function saveDraft() {
+// Keep one write in flight so a slow response cannot overwrite a newer edit.
+function saveDraft() {
   clearTimeout(timer);
-  if (saving || readingPhoto) return;
-  saving = true;
+  if (pendingSave) return pendingSave;
+  if (!ready || pendingPhoto || conflict) return;
   dirty = false;
   saveButton.disabled = true;
-  statusLine.textContent = 'Saving…';
+  showDraftStatus('Saving…', 'busy');
+  pendingSave = writeDraft().finally(() => {
+    pendingSave = null;
+    saveButton.disabled = false;
+  });
+  return pendingSave;
+}
+
+function currentDraft() {
+  const draft = snapshot();
+  const empty = !photo && !draft.palette && !draft.font && !draft.order && !draft.hiddenSections && draft.templateSelector === 'template1' &&
+    !draftFields.slice(0, -1).some(key => draft[key]) &&
+    Object.keys(sections).every(key => draft[key].length === 1 && !draft[key][0].some(Boolean));
+  return empty ? null : draft;
+}
+
+async function writeDraft() {
   try {
-    const draft = snapshot();
-    const empty = !photo && draft.templateSelector === 'template1' &&
-      !draftFields.slice(0, -1).some(key => draft[key]) &&
-      Object.keys(sections).every(key => draft[key].length === 1 && !draft[key][0].some(Boolean));
+    const draft = currentDraft();
     const response = await fetch('/api/draft', {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ owner, draft: empty ? null : draft }),
+      body: JSON.stringify({ owner, revision, draft }),
     });
-    if (!response.ok) throw new Error(String(response.status));
-    statusLine.textContent = empty ? 'No saved draft.' : 'Saved to your account.';
+    if (response.status === 409) {
+      const latest = await response.json();
+      if (latest.owner !== owner) throw new Error('401');
+      // A retry can follow a successful write whose response never reached this tab.
+      if (JSON.stringify(latest.draft) !== JSON.stringify(draft)) {
+        conflict = latest;
+        dirty = true;
+        clearTimeout(timer);
+        showDraftStatus();
+        return false;
+      }
+      revision = latest.revision;
+    } else {
+      if (!response.ok) throw new Error(String(response.status));
+      revision += 1;
+    }
+    clearDesignLink();
     if (dirty) scheduleSave();
+    else showDraftStatus(draft ? 'Saved to your account.' : 'No saved draft.');
+    return true;
   } catch (error) {
     dirty = true;
     if (error.message === '413') {
-      statusLine.textContent = 'Draft exceeds 1 MB. Shorten your entries and save again.';
-      return;
+      showDraftStatus('Draft exceeds 1 MB. Shorten your entries and save again.', 'error');
+      return false;
     }
-    statusLine.textContent = error.message === '401'
+    showDraftStatus(error.message === '401'
       ? 'Session expired. Log in again in another tab, then save.'
-      : 'Could not save. Check your connection and retry.';
-  } finally {
-    saving = false;
-    saveButton.disabled = false;
+      : 'Could not save. Check your connection and retry.', 'error');
+    return false;
   }
 }
 
-function updateProfileImage() {
-  const container = byId('preview-img-container');
-  container.replaceChildren();
-  container.hidden = !photo;
-  container.style.display = '';
-  byId('remove-photo').hidden = !photo;
-  if (!photo) return;
-  const img = new Image(120, 120);
-  img.id = 'preview-img';
-  img.alt = 'Profile';
-  img.className = 'mb-3';
-  img.src = photo;
-  container.append(img);
-}
-
-byId('profileImg').addEventListener('change', async event => {
-  const input = event.target;
-  const file = input.files[0];
-  if (!file) return;
-  readingPhoto = true;
-  try {
-    const image = await createImageBitmap(file);
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 360;
-    const side = Math.min(image.width, image.height);
-    canvas.getContext('2d').drawImage(image, (image.width - side) / 2, (image.height - side) / 2,
-      side, side, 0, 0, 360, 360);
-    image.close();
-    if (input.files[0] === file) photo = canvas.toDataURL('image/jpeg', 0.9);
-    byId('photo-error').textContent = '';
-  } catch {
-    byId('photo-error').textContent = 'Choose a valid JPEG, PNG or WebP picture.';
-  } finally {
-    readingPhoto = false;
-    updateProfileImage();
-    scheduleSave();
-  }
+saveButton.addEventListener('click', () => {
+  if (conflict) {
+    if (pendingPhoto) pendingPhoto.then(reviewConflict);
+    else reviewConflict();
+  } else if (!ready) loadDraft();
+  else if (pendingPhoto) flushDraft();
+  else saveDraft();
 });
-
-function clearPhoto() {
-  photo = '';
-  byId('profileImg').value = '';
-  byId('photo-error').textContent = '';
-  updateProfileImage();
-  scheduleSave();
-}
-
-byId('remove-photo').addEventListener('click', clearPhoto);
-saveButton.addEventListener('click', () => ready ? saveDraft() : loadDraft());
-builder.addEventListener('input', scheduleSave);
+builder.addEventListener('input', event => {
+  if (event.target.type !== 'file') scheduleSave();
+});
 window.addEventListener('beforeunload', event => {
-  if (dirty || saving || readingPhoto) {
+  if (dirty || pendingSave || pendingPhoto) {
     event.preventDefault();
     event.returnValue = true;
   }
 });
 loadDraft();
 
+// A new edit can arrive while the previous snapshot is being saved.
 async function flushDraft() {
-  if (saving || readingPhoto) {
-    statusLine.textContent = 'Please wait for saving to finish before signing out.';
-    return false;
+  while (pendingSave || pendingPhoto || dirty) {
+    if (conflict) return false;
+    if (pendingSave) {
+      if (!await pendingSave) return false;
+    } else if (pendingPhoto) {
+      await pendingPhoto;
+    } else if (!await saveDraft()) {
+      return false;
+    }
   }
-  if (dirty) await saveDraft();
-  return !dirty;
+  return true;
 }

@@ -4,31 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio editor | Portfolio Maker</title>
-    <link rel="shortcut icon" href="assets/images/favicon.ico" type="image/x-icon" />
+    <link rel="shortcut icon" href="assets/images/mark.svg" type="image/svg+xml" />
 
     <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
     <link rel="stylesheet" href="assets/css/shared.css">
     <link rel="stylesheet" href="assets/css/templates.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/editor.css" media="screen">
     <link rel="stylesheet" href="/assets/css/print.css" media="print">
   </head>
-  <body class="bg-dark text-white">
+  <body class="studio">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black">
-      <div class="container">
-        <a class="navbar-brand" href="index.html">
-          <img src="assets/images/logo.png" alt="Portfolio Maker home" class="logo">
-        </a>
+    <nav aria-label="Main navigation" class="navbar navbar-expand-lg">
+      <div class="container-fluid">
+        <a class="navbar-brand" aria-label="Portfolio Maker home" href="index.html"><img src="assets/images/mark.svg" alt=""><span>Portfolio Maker</span></a>
+        <span class="workspace-title">Editor</span>
+        <div class="tools">
+          <button type="button" id="preview-button" aria-controls="preview-section" aria-pressed="false">
+            <i class="fa-regular fa-eye" aria-hidden="true"></i><span>Preview</span>
+          </button>
+          <button type="button" id="print-button" aria-label="Print or save as PDF" disabled>
+            <i class="fa-solid fa-print" aria-hidden="true"></i><span>Print / PDF</span>
+          </button>
+        </div>
         <button class="navbar-toggler" aria-label="Toggle navigation" aria-controls="navbarNav" aria-expanded="false" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
           <ul class="navbar-nav align-items-center">
             <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><button type="button" class="nav-link" data-files aria-haspopup="dialog" aria-controls="portfolio-files">Files</button></li>
             <li class="nav-item me-2" id="signupNav"><a class="btn btn-light" href="register.html">Sign up</a></li>
             <li class="nav-item" id="loginNav"><a class="btn btn-outline-light" href="login.html">Log in</a></li>
             <!-- User Profile Dropdown -->
@@ -52,212 +62,394 @@
       </div>
     </nav>
 
-    <main class="container my-5 text-white editor">
-      <header>
-        <h1>Your portfolio</h1>
-        <div>
-          <button type="button" id="save-draft" class="btn btn-outline-light me-2">Save now</button>
-          <span id="draft-status" role="status"></span>
+    <main id="main-content" tabindex="-1" class="editor">
+      <h1 class="visually-hidden">Portfolio editor</h1>
+      <aside class="rail" aria-label="Portfolio sections">
+        <p class="caption">Sections</p>
+        <label class="section-jump">
+          <span class="visually-hidden">Jump to section</span>
+          <select id="section-jump"></select>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </label>
+        <div id="section-list">
+          <button type="button" aria-controls="panel-0"><i class="fa-solid fa-user" aria-hidden="true"></i>Personal</button>
+          <button type="button" aria-controls="panel-1"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Education</button>
+          <button type="button" aria-controls="panel-2"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Experience</button>
+          <button type="button" aria-controls="panel-3"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>Projects</button>
+          <button type="button" aria-controls="panel-4"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Skills</button>
+          <button type="button" aria-controls="panel-5"><i class="fa-solid fa-award" aria-hidden="true"></i>Certifications</button>
+          <button type="button" aria-controls="panel-6"><i class="fa-solid fa-table-columns" aria-hidden="true"></i>Templates</button>
         </div>
-      </header>
-      <form id="portfolio-form">
-        <p>Only name and email are required. Leave other fields blank to omit them.</p>
-
-        <!-- Personal Information -->
-        <details open>
-          <summary>Personal Information</summary>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label for="fullName" class="form-label">Full Name *</label>
-              <input type="text" required id="fullName" class="form-control" placeholder="John Doe">
-            </div>
-            <div class="col-md-6">
-              <label for="profileImg" class="form-label">Profile Picture</label>
-              <input type="file" id="profileImg" class="form-control" accept="image/jpeg,image/png,image/webp">
-              <button type="button" class="btn btn-link text-warning" id="remove-photo" hidden>Remove photo</button>
-              <div id="photo-error" role="alert"></div>
-            </div>
-            <div class="col-md-6">
-              <label for="email" class="form-label">Email Address *</label>
-              <input type="email" required id="email" class="form-control" placeholder="example@email.com">
-            </div>
-            <div class="col-md-6">
-              <label for="phone" class="form-label">Phone Number</label>
-              <input type="tel" id="phone" class="form-control" placeholder="+91-XXXXXXXXXX">
-            </div>
-            <div class="col-md-6">
-              <label for="linkedin" class="form-label">LinkedIn URL</label>
-              <input type="url" id="linkedin" class="form-control" placeholder="https://linkedin.com/in/username">
-            </div>
-            <div class="col-md-6">
-              <label for="github" class="form-label">GitHub URL</label>
-              <input type="url" id="github" class="form-control" placeholder="https://github.com/username">
-            </div>
-            <div class="col-12">
-              <label for="address" class="form-label">Location (optional)</label>
-              <textarea id="address" class="form-control" rows="2" placeholder="City, State, Country"></textarea>
-            </div>
-            <div class="col-12">
-              <label for="about" class="form-label">About Me</label>
-              <textarea id="about" class="form-control" rows="4" placeholder="Brief introduction about yourself"></textarea>
-            </div>
+      </aside>
+      <div class="fields">
+        <div class="save-line">
+          <span id="draft-status" role="status" data-state="busy">Opening your draft…</span>
+          <button type="button" id="save-draft" disabled>Save now</button>
+          <div id="export-issues" hidden>
+            <span><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span id="issue-count" role="status"></span></span>
+            <button type="button" id="next-issue"></button>
           </div>
-        </details>
-        <!-- Education Section -->
-        <details>
-          <summary>Education</summary>
-          <div id="education-section">
-            <div class="education-entry row g-3 mb-3">
-              <div class="col-md-4">
-                <label class="form-label">Degree</label>
-                <input type="text" class="form-control" placeholder="BCA, B.Tech, etc.">
+        </div>
+        <form id="portfolio-form" novalidate inert>
+          <div id="entry-status" class="visually-hidden" role="status"></div>
+          <!-- Personal details -->
+          <section id="panel-0">
+            <p class="caption">Step 1 of 7</p>
+            <h2 tabindex="-1">Personal details</h2>
+            <p class="hint">Only your name and email are required.</p>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full name *</label>
+                <input type="text" required id="fullName" autocomplete="name" class="form-control" placeholder="Avery Patel">
               </div>
-              <div class="col-md-4">
-                <label class="form-label">Institute Name</label>
-                <input type="text" class="form-control" placeholder="XYZ University">
+              <div class="col-md-6">
+                <div class="form-label">Profile photo</div>
+                <div class="photo-control">
+                  <label class="photo-picker">
+                    <input type="file" id="profileImg" aria-describedby="photo-error" accept="image/jpeg,image/png,image/webp">
+                    <span class="add-photo"><i class="fa-regular fa-image" aria-hidden="true"></i> Add photo</span>
+                    <span class="replace-photo">Replace<span class="visually-hidden"> photo</span></span>
+                  </label>
+                  <div id="photo-tools" hidden>
+                    <img id="photo-thumbnail" width="36" height="36" alt="Current profile photo">
+                    <button type="button" id="adjust-photo" aria-label="Adjust photo" aria-haspopup="dialog" aria-controls="photo-editor">Adjust</button>
+                    <button type="button" id="remove-photo" aria-label="Remove photo" title="Remove photo">
+                      <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+                <div id="photo-error" role="alert"></div>
               </div>
-              <div class="col-md-2">
-                <label class="form-label">Start Year</label>
-                <input type="month" class="form-control">
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email address *</label>
+                <input type="email" required id="email" autocomplete="email" class="form-control" placeholder="avery@example.com">
               </div>
-              <div class="col-md-2">
-                <label class="form-label">End Year</label>
-                <input type="month" class="form-control">
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Phone number</label>
+                <input type="tel" id="phone" autocomplete="tel" class="form-control" placeholder="+91 98765 43210">
+              </div>
+              <div class="col-md-6">
+                <label for="linkedin" class="form-label">LinkedIn URL</label>
+                <input type="url" id="linkedin" class="form-control" placeholder="linkedin.com/in/name">
+              </div>
+              <div class="col-md-6">
+                <label for="github" class="form-label">GitHub URL</label>
+                <input type="url" id="github" class="form-control" placeholder="github.com/name">
               </div>
               <div class="col-12">
-                <label class="form-label">Description</label>
-                <textarea class="form-control" rows="2" placeholder="Achievements, CGPA, etc."></textarea>
+                <label for="address" class="form-label">Location</label>
+                <textarea id="address" class="form-control" rows="1" placeholder="Pune, India"></textarea>
+              </div>
+              <div class="col-12" data-content="about">
+                <label for="about" class="form-label">About me</label>
+                <textarea id="about" class="form-control" rows="3" placeholder="What do you do, and who do you do it for?"></textarea>
               </div>
             </div>
-          </div>
-          <button type="button" class="btn btn-outline-primary" data-add="education">+ Add education</button>
-        </details>
-        <!-- Work Experience -->
-        <details>
-          <summary>Work Experience</summary>
-          <div id="experience-section">
-            <div class="experience-entry row g-3 mb-3">
-              <div class="col-md-4">
-                <label class="form-label">Job Title</label>
-                <input type="text" class="form-control" placeholder="Frontend Developer">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">Company Name</label>
-                <input type="text" class="form-control" placeholder="ABC Pvt Ltd">
-              </div>
-              <div class="col-md-2">
-                <label class="form-label">Start Date</label>
-                <input type="month" class="form-control">
-              </div>
-              <div class="col-md-2">
-                <label class="form-label">End Date</label>
-                <input type="month" class="form-control">
-              </div>
-              <div class="col-12">
-                <label class="form-label">Responsibilities</label>
-                <textarea class="form-control" rows="2" placeholder="What did you work on?"></textarea>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="btn btn-outline-primary" data-add="experience">+ Add experience</button>
-        </details>
-        <!-- Projects -->
-        <details>
-          <summary>Projects</summary>
-          <div id="project-section">
-            <div class="project-entry row g-3 mb-3">
-              <div class="col-md-4">
-                <label class="form-label">Project Title</label>
-                <input type="text" class="form-control" placeholder="Portfolio Website">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">Project URL</label>
-                <input type="url" class="form-control" placeholder="https://github.com/username/project">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">Technologies Used</label>
-                <input type="text" class="form-control" placeholder="HTML, CSS, JS">
-              </div>
-              <div class="col-12">
-                <label class="form-label">Description</label>
-                <textarea class="form-control" rows="2" placeholder="Brief about the project"></textarea>
+          </section>
+          <!-- Education Section -->
+          <section id="panel-1" data-content="education">
+            <p class="caption">Step 2 of 7</p>
+            <h2 tabindex="-1">Education</h2>
+            <div id="education-section">
+              <div class="education-entry row g-3 mb-3">
+                <div class="col-md-4">
+                  <label class="form-label">Degree</label>
+                  <input type="text" class="form-control" placeholder="BCA, B.Tech, etc.">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">School or university</label>
+                  <input type="text" class="form-control" placeholder="Pune University">
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">Start month</label>
+                  <input type="month" class="form-control">
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">End month</label>
+                  <input type="month" class="form-control" data-end-month>
+                  <span class="present-month">Present</span>
+                </div>
+                <label class="col-12 ongoing-option">
+                  <input type="checkbox" class="ongoing">
+                  I currently study here
+                </label>
+                <div class="col-12">
+                  <label class="form-label">Description</label>
+                  <textarea class="form-control" rows="2" placeholder="Achievements, CGPA, etc."></textarea>
+                </div>
               </div>
             </div>
-          </div>
-          <button type="button" class="btn btn-outline-primary" data-add="project">+ Add project</button>
-        </details>
-        <!-- Skills Section -->
-        <details>
-          <summary>Skills</summary>
-          <div class="row g-3">
-            <div class="col-12">
-              <label class="form-label">Enter Skills (comma separated)</label>
-              <input type="text" id="skills" class="form-control" placeholder="e.g. HTML, CSS, JavaScript, Bootstrap">
+            <button type="button" class="btn btn-outline-primary" data-add="education">+ Add education</button>
+          </section>
+          <!-- Work experience -->
+          <section id="panel-2" data-content="experience">
+            <p class="caption">Step 3 of 7</p>
+            <h2 tabindex="-1">Work experience</h2>
+            <div id="experience-section">
+              <div class="experience-entry row g-3 mb-3">
+                <div class="col-md-4">
+                  <label class="form-label">Job title</label>
+                  <input type="text" class="form-control" placeholder="Product designer">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Company</label>
+                  <input type="text" class="form-control" placeholder="Independent">
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">Start month</label>
+                  <input type="month" class="form-control">
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">End month</label>
+                  <input type="month" class="form-control" data-end-month>
+                  <span class="present-month">Present</span>
+                </div>
+                <label class="col-12 ongoing-option">
+                  <input type="checkbox" class="ongoing">
+                  I currently work here
+                </label>
+                <div class="col-12">
+                  <label class="form-label">Responsibilities</label>
+                  <textarea class="form-control" rows="2" placeholder="What did you work on?"></textarea>
+                </div>
+              </div>
             </div>
-          </div>
-        </details>
-        <!-- Certifications -->
-        <details>
-          <summary>Certifications & Achievements</summary>
-          <div id="certification-section">
-            <div class="certification-entry row g-3 mb-3">
-              <div class="col-md-4">
-                <label class="form-label">Title</label>
-                <input type="text" class="form-control" placeholder="JavaScript Essentials">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">Issued By</label>
-                <input type="text" class="form-control" placeholder="Coursera, Google, etc.">
-              </div>
-              <div class="col-md-4">
-                <label class="form-label">Year</label>
-                <input type="number" class="form-control" placeholder="2024">
-              </div>
-              <div class="col-12">
-                <label class="form-label">Description</label>
-                <textarea class="form-control" rows="2" placeholder="Details about the certificate or award"></textarea>
+            <button type="button" class="btn btn-outline-primary" data-add="experience">+ Add experience</button>
+          </section>
+          <!-- Projects -->
+          <section id="panel-3" data-content="projects">
+            <p class="caption">Step 4 of 7</p>
+            <h2 tabindex="-1">Projects</h2>
+            <div id="project-section">
+              <div class="project-entry row g-3 mb-3">
+                <div class="col-md-4">
+                  <label class="form-label">Project title</label>
+                  <input type="text" class="form-control" placeholder="Pune on foot">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Project URL</label>
+                  <input type="url" class="form-control" placeholder="example.com/project">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Tools and technologies</label>
+                  <input type="text" class="form-control" placeholder="Figma, MapLibre">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Description</label>
+                  <textarea class="form-control" rows="2" placeholder="What did you build, and what changed as a result?"></textarea>
+                </div>
               </div>
             </div>
+            <button type="button" class="btn btn-outline-primary" data-add="project">+ Add project</button>
+          </section>
+          <!-- Skills Section -->
+          <section id="panel-4" data-content="skills">
+            <p class="caption">Step 5 of 7</p>
+            <h2 tabindex="-1">Skills</h2>
+            <p id="skills-help" class="hint">Separate skills with commas or new lines. Repeated skills appear once.</p>
+            <div>
+              <label for="skills" class="form-label">Type or paste your skills</label>
+              <textarea id="skills" class="form-control" rows="3" placeholder="HTML, CSS, JavaScript, Figma" aria-describedby="skills-help"></textarea>
+            </div>
+            <p id="skill-count" hidden></p>
+            <ol id="skill-list" aria-label="Skills in portfolio order"></ol>
+          </section>
+          <!-- Certifications -->
+          <section id="panel-5" data-content="certifications">
+            <p class="caption">Step 6 of 7</p>
+            <h2 tabindex="-1">Certifications & awards</h2>
+            <div id="certification-section">
+              <div class="certification-entry row g-3 mb-3">
+                <div class="col-md-4">
+                  <label class="form-label">Title</label>
+                  <input type="text" class="form-control" placeholder="JavaScript Essentials">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Issued by</label>
+                  <input type="text" class="form-control" placeholder="Coursera, Google, etc.">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Year</label>
+                  <input type="number" class="form-control" placeholder="2024">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Description</label>
+                  <textarea class="form-control" rows="2" placeholder="Details about the certificate or award"></textarea>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline-primary" data-add="certification">+ Add certification</button>
+          </section>
+          <!-- Template and Action Buttons -->
+          <section class="design-panel" id="panel-6">
+            <p class="caption">Step 7 of 7</p>
+            <h2 tabindex="-1">Choose a design</h2>
+            <h3 id="palette-heading">Color palette</h3>
+            <div class="palette-options" id="palette-options" role="group" aria-labelledby="palette-heading"></div>
+            <label class="form-label" for="portfolio-font">Portfolio font</label>
+            <select class="form-select" id="portfolio-font">
+              <option value="">Template default</option>
+              <option value="Sans">Sans serif · Arial</option>
+              <option value="Serif">Serif · Georgia</option>
+              <option value="Mono">Monospace · Courier</option>
+            </select>
+            <h3 id="layout-heading" tabindex="-1">Section order and visibility</h3>
+            <p class="layout-help">Use the arrows to reorder sections or the eye to hide one without deleting it. A custom order moves all sections into the main column.</p>
+            <ol id="layout-sections" aria-labelledby="layout-heading"></ol>
+            <button type="button" id="restore-sections">Restore order and show all</button>
+            <h3 class="mt-4">Layout</h3>
+            <div class="design-options" role="group" aria-label="Portfolio design">
+              <button type="button" id="template1" data-design="template1"><img decoding="async" loading="lazy" src="assets/images/design-1.png" alt="">Minimal</button>
+              <button type="button" id="template2" data-design="template2"><img decoding="async" loading="lazy" src="assets/images/design-2.png" alt="">Professional</button>
+              <button type="button" id="template3" data-design="template3"><img decoding="async" loading="lazy" src="assets/images/design-3.png" alt="">Modern</button>
+            </div>
+          </section>
+          <div class="step-buttons">
+            <button type="button" id="previous"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
+            <button type="button" id="next"></button>
           </div>
-          <button type="button" class="btn btn-outline-primary" data-add="certification">+ Add certification</button>
-        </details>
-        <!-- Template and Action Buttons -->
-        <section class="design-panel">
-          <h2 class="h4">Choose a design</h2>
-          <!-- Template Selector -->
-          <div class="design-options" role="group" aria-label="Portfolio design">
-            <button type="button" data-design="template1"><img src="assets/images/design-1.png" alt="">Minimal</button>
-            <button type="button" data-design="template2"><img src="assets/images/design-2.png" alt="">Professional</button>
-            <button type="button" data-design="template3"><img src="assets/images/design-3.png" alt="">Modern</button>
+          <div class="draft-tools">
+            <button type="button" id="open-files" data-files aria-haspopup="dialog" aria-controls="portfolio-files"><i class="fa-regular fa-folder-open" aria-hidden="true"></i> Portfolio files</button>
+            <button type="reset" class="reset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset portfolio</button>
           </div>
-          <select id="templateSelector" aria-label="Selected design" hidden>
+        </form>
+      </div>
+      <section id="preview-section" tabindex="-1" aria-label="Portfolio preview">
+        <div class="preview-bar">
+          <h2 id="preview-title"><span id="preview-state">Live</span><span> preview</span></h2>
+          <label>
+            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+            <select id="palette" form="portfolio-form" aria-label="Color palette" disabled>
+              <option value="">Original</option>
+              <option>Ocean</option>
+              <option>Plum</option>
+              <option>Forest</option>
+              <option>Ember</option>
+              <option>Slate</option>
+            </select>
+          </label>
+          <select id="templateSelector" form="portfolio-form" aria-label="Select preview design" disabled>
             <option value="template1">Minimal</option>
             <option value="template2">Professional</option>
             <option value="template3">Modern</option>
           </select>
-
-          <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
-            <button type="button" class="btn btn-success" id="preview-button">Preview portfolio</button>
-            <button type="button" class="btn btn-primary" id="print-button">Print / Save as PDF</button>
-
-            <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+        <div class="canvas">
+          <p id="example-note" hidden>Start typing to replace this example with your work.</p>
+          <div id="portfolio-output"></div>
+          <div id="preview-guide" hidden>
+            <span>Show what you’ve worked on</span>
+            <button type="button" aria-controls="panel-3">Add a project <span aria-hidden="true">→</span></button>
           </div>
-        </section>
-
-      </form>
-      <!-- Portfolio Preview -->
-      <section class="container my-5" id="preview-section" tabindex="-1">
-        <h2 class="mb-4">Portfolio Preview</h2>
-        <div class="p-4 border rounded bg-light" id="portfolio-output">
-          <!-- This will be dynamically filled with JS -->
-          <p class="text-muted">Fill out the form to see your portfolio here...</p>
         </div>
       </section>
-
     </main>
+    <template id="entry-controls">
+      <header class="entry-tools">
+        <h3></h3>
+        <button type="button" data-move="up"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+        <button type="button" data-move="down"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+        <button type="button" data-remove><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>
+      </header>
+    </template>
+    <template id="removal-notice">
+      <div class="entry-undo" hidden>
+        <span></span>
+        <button type="button">Undo</button>
+      </div>
+    </template>
+    <dialog id="portfolio-files" aria-labelledby="files-heading">
+      <div class="crop-heading">
+        <h2 id="files-heading">Portfolio files</h2>
+        <button type="button" id="files-close" aria-label="Close" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <section>
+        <h3>Offline web page</h3>
+        <p>Share a single HTML file with your contact details and visible sections. It opens in any browser.</p>
+        <button type="button" id="export-html">Download HTML</button>
+      </section>
+      <section>
+        <h3>Private backup</h3>
+        <p>Keep this JSON file private. It includes your entire draft, hidden sections and saved photo.</p>
+        <div class="file-actions">
+          <button type="button" id="backup">Save backup</button>
+          <button type="button" id="import">Open backup</button>
+        </div>
+        <input id="backup-file" hidden type="file" accept=".json,application/json" aria-label="Choose a portfolio backup">
+      </section>
+      <p id="files-status" role="status"></p>
+      <div id="restore-confirm" hidden>
+        <p id="restore-summary"></p>
+        <p>This will replace your draft and autosave the imported version. Save a backup first to keep your current work.</p>
+        <div class="file-actions">
+          <button type="button" id="cancel-restore">Cancel</button>
+          <button type="button" id="apply-restore">Replace draft</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="photo-editor" aria-labelledby="crop-title" aria-describedby="crop-help">
+      <form method="dialog">
+        <div class="crop-heading">
+          <h2 id="crop-title">Adjust photo</h2>
+          <button type="button" id="reset-crop">Reset</button>
+        </div>
+        <p id="crop-help">Zoom in to crop. Drag the photo or use the arrow keys to position it.</p>
+        <div class="crop-frame">
+          <canvas width="360" height="360" tabindex="0" id="crop-preview" aria-label="Photo position" aria-describedby="crop-help" autofocus></canvas>
+        </div>
+        <div class="crop-zoom">
+          <label for="photo-zoom">Zoom</label>
+          <input type="range" id="photo-zoom" min="100" max="300" value="100">
+          <output for="photo-zoom" id="zoom-value">100%</output>
+        </div>
+        <p id="crop-note">Choose the original file again to include more of the picture.</p>
+        <div class="crop-actions">
+          <button type="button" id="cancel-crop">Cancel</button>
+          <button type="submit" id="apply-crop">Apply crop</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="draft-conflict" aria-labelledby="conflict-heading" aria-describedby="conflict-note">
+      <p class="caption">Autosave paused</p>
+      <h2 id="conflict-heading">Your draft changed elsewhere</h2>
+      <p id="conflict-note">Compare the changes and choose one version to keep.</p>
+      <div id="draft-differences" tabindex="0" role="region" aria-label="Draft differences"></div>
+      <form method="dialog">
+        <fieldset>
+          <legend class="visually-hidden">Version to keep</legend>
+          <label><input type="radio" name="version" value="local" required> This tab</label>
+          <label><input type="radio" name="version" value="saved" required> Saved draft</label>
+        </fieldset>
+        <p id="choice-result" role="status"></p>
+        <div class="conflict-actions">
+          <button type="button" id="decide-later" autofocus>Decide later</button>
+          <button type="submit" disabled>Apply choice</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="design-choice" aria-labelledby="choice-title" aria-describedby="choice-help">
+      <p class="caption">Saved draft</p>
+      <h2 id="choice-title">Which design would you like?</h2>
+      <p id="choice-help">Only the layout will change. Your text and photo stay in place.</p>
+      <form method="dialog">
+        <button value="keep" autofocus><span>Keep current</span></button>
+        <button value="switch"><span>Use selected</span></button>
+      </form>
+    </dialog>
+    <script src="assets/js/design-choice.js"></script>
     <script src="assets/js/templates.js"></script>
+    <script src="assets/js/portfolio.js"></script>
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/validation.js"></script>
+    <script src="assets/js/entries.js"></script>
+    <script src="assets/js/skills.js"></script>
+    <script src="assets/js/editor.js"></script>
+    <script src="assets/js/photo.js"></script>
+    <script src="assets/js/layout.js"></script>
     <script src="assets/js/drafts.js"></script>
+    <script src="assets/js/draft-conflict.js"></script>
+    <script src="assets/js/draft-format.js"></script>
+    <script src="assets/js/files.js"></script>
     <script src="assets/js/navbar.js"></script>
   </body>
 </html>

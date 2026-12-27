@@ -1,0 +1,6 @@
+.env
+.env.*
+debug.log
+test/
+*.md
+dist/
