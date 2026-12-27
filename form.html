@@ -82,6 +82,7 @@
           <button type="button" id="save-draft">Save now</button>
         </div>
         <form id="portfolio-form" novalidate>
+          <div id="entry-status" class="visually-hidden" role="status"></div>
           <!-- Personal details -->
           <section id="panel-0">
             <p class="caption">Step 1 of 7</p>
@@ -280,6 +281,20 @@
         </div>
       </section>
     </main>
+    <template id="entry-controls">
+      <header class="entry-tools">
+        <h3></h3>
+        <button type="button" data-move="up"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+        <button type="button" data-move="down"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
+        <button type="button" data-remove><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>
+      </header>
+    </template>
+    <template id="removal-notice">
+      <div class="entry-undo" hidden>
+        <span></span>
+        <button type="button">Undo</button>
+      </div>
+    </template>
     <dialog id="draft-conflict" aria-labelledby="conflict-heading" aria-describedby="conflict-note">
       <p class="caption">Autosave paused</p>
       <h2 id="conflict-heading">Your draft changed elsewhere</h2>
@@ -311,6 +326,7 @@
     <script src="assets/js/templates.js"></script>
     <script src="assets/js/portfolio.js"></script>
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/entries.js"></script>
     <script src="assets/js/editor.js"></script>
     <script src="assets/js/drafts.js"></script>
     <script src="assets/js/draft-conflict.js"></script>

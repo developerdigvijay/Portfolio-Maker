@@ -98,7 +98,7 @@ main.editor {
 #portfolio-form h2:focus, #preview-section:focus { outline: none !important; }
 .hint { color: var(--muted); font-size: .9rem; margin: -.8rem 0 1.6rem; }
 #portfolio-form .row > :is(.col-md-4,.col-md-2) { width: 50%; }
-#portfolio-form .row > .col-md-4:nth-child(3) { width: 100%; }
+#portfolio-form .row > .col-md-4:nth-of-type(3) { width: 100%; }
 #portfolio-form .form-control {
   border-color: #384751;
   background: #0e151b;
@@ -111,7 +111,44 @@ main.editor {
 #profileImg::file-selector-button { background: #2c3c47; color: white; margin: -.75rem .45rem -.75rem -.45rem; padding: .75rem .55rem; border-color: #46525c; }
 #portfolio-form .form-control:focus { box-shadow: none; border-color: var(--mint); }
 #portfolio-form .form-control::placeholder { color: #8798a6; }
+
+/* Keep the controls attached to their fields as entries move. */
 #portfolio-form .row + .row { border-top: 1px solid var(--edge); margin-top: 1.5rem; }
+.entry-tools, .entry-undo { display: flex; align-items: center; gap: .45rem; }
+.entry-tools h3 {
+  margin: 0 auto 0 0;
+  color: var(--mint);
+  font-size: .94rem;
+  font-weight: 650;
+}
+.entry-tools button, .entry-undo button {
+  min-width: 2.55rem;
+  min-height: 2.55rem;
+  padding: .4rem;
+  border-radius: .63rem;
+  border: 1px solid #40505a;
+  background: #18252e;
+  color: #e1e9ef;
+  scroll-margin-block: 5.5rem 1rem;
+}
+.entry-tools button:hover:enabled { background: #193932; color: var(--mint); }
+.entry-tools [data-remove] { color: #ffadb5; }
+.entry-tools [data-remove]:hover:enabled { color: #ffc0c5; background: #46252f; border-color: #ffadb5; }
+.entry-tools button:disabled { opacity: .38; }
+.entry-undo {
+  justify-content: space-between;
+  margin-block: 0 1rem;
+  border-radius: .75rem;
+  border: 1px solid #346158;
+  background: #17332f;
+  padding: .45rem .6rem .45rem .9rem;
+  font-size: .9rem;
+}
+.entry-undo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entry-undo button { flex: none; padding-inline: .8rem; color: var(--mint); font-weight: 650; background: transparent; border-color: #427966; }
+@media (pointer: coarse) {
+  .entry-tools button, .entry-undo button { min-width: 44px; min-height: 44px; }
+}
 #portfolio-form .btn-outline-primary { --bs-btn-color: var(--mint); --bs-btn-border-color: #427966; --bs-btn-hover-bg: #193932; }
 .step-buttons { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--edge); }
 #next::after { content: "\f061"; font: 900 .82rem "Font Awesome 6 Free"; margin-left: .65rem; }

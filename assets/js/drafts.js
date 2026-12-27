@@ -35,15 +35,7 @@ function snapshot() {
 function restore(draft) {
   for (const field of draftFields) byId(field).value = draft[field];
   photo = draft.photo;
-  for (const type of Object.keys(sections)) {
-    const group = byId(type + '-section');
-    draft[type].forEach((values, index) => {
-      if (index) addEntry(type);
-      group.children[index].querySelectorAll('input, textarea').forEach((input, i) => {
-        input.value = values[i];
-      });
-    });
-  }
+  for (const type of Object.keys(sections)) replaceEntries[type](draft[type]);
   generatePreview();
 }
 

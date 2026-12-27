@@ -1,24 +1,5 @@
 const builder = byId('portfolio-form');
 
-function addEntry(type) {
-  const group = byId(type + '-section');
-  const row = group.firstElementChild.cloneNode(true);
-  row.querySelectorAll('input, textarea').forEach(input => input.value = '');
-  const remove = element('button', 'Remove ' + type);
-  remove.type = 'button';
-  remove.className = 'btn btn-outline-danger w-auto ms-2';
-  remove.addEventListener('click', () => {
-    row.remove();
-    populatePortfolio();
-    scheduleSave();
-    group.nextElementSibling.focus();
-  });
-  row.append(remove);
-  setupFields(row);
-  group.append(row);
-  scheduleSave();
-}
-
 function entryValues(entry) {
   return Array.from(entry.querySelectorAll('input, textarea'), field => field.value);
 }
@@ -44,13 +25,6 @@ function populatePortfolio() {
 }
 
 builder.addEventListener('input', populatePortfolio);
-builder.querySelectorAll('[data-add]').forEach(button => {
-  button.addEventListener('click', () => {
-    const type = button.dataset.add;
-    addEntry(type);
-    byId(type + '-section').lastElementChild.querySelector('input').focus();
-  });
-});
 byId('print-button').addEventListener('click', () => {
   if (ready && validateForm()) printPortfolio();
 });
@@ -158,10 +132,8 @@ builder.addEventListener('reset', event => {
     event.preventDefault();
     return;
   }
-  for (const type of Object.keys(sections)) {
-    const group = byId(type + '-section');
-    group.replaceChildren(group.firstElementChild);
-  }
+  for (const reset of Object.values(replaceEntries)) reset();
+  byId('entry-status').textContent = '';
   builder.querySelectorAll('.is-invalid').forEach(field => showError(field, ''));
   clearPhoto();
   selectPanel(0);

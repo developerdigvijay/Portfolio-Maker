@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(require.resolve('../assets/js/drafts.js'), 'utf8');
 
 // Exercise the browser's actual draft queue without a database or a real clock.
-async function editor(save) {
+async function editor(save, draft = null) {
   const fields = new Map();
   function byId(id) {
     if (!fields.has(id)) fields.set(id, { value: '', dataset: {}, addEventListener() {} });
@@ -14,12 +14,17 @@ async function editor(save) {
   }
   byId('templateSelector').value = 'template1';
   const loaded = Promise.withResolvers();
+  const sections = { project: 'projects' };
+  const replaceEntries = {
+    project(rows) { byId('project-section').children = structuredClone(rows); },
+  };
+  replaceEntries.project([['', '', '', '']]);
   const context = vm.createContext({
     byId, builder: byId('portfolio-form'), window: byId('window'),
-    sections: {}, entryValues() {}, setTimeout() {}, clearTimeout() {},
+    sections, replaceEntries, generatePreview() {}, entryValues: row => row, setTimeout() {}, clearTimeout() {},
     offerDesign: loaded.resolve, clearDesignLink() {},
     fetch: async (url, options) => {
-      if (!options) return { ok: true, json: async () => ({ owner: 'alice', draft: null, revision: 0 }) };
+      if (!options) return { ok: true, json: async () => ({ owner: 'alice', draft, revision: 0 }) };
       return save(JSON.parse(options.body));
     },
   });
@@ -30,6 +35,7 @@ async function editor(save) {
       byId('fullName').value = name;
       context.scheduleSave();
     },
+    projects: byId('project-section').children,
     save: context.saveDraft,
     flush: context.flushDraft,
     status: byId('draft-status'),
@@ -104,4 +110,24 @@ test('retrying an already accepted write uses the saved revision without a confl
   session.edit('Next edit');
   assert.equal(await session.flush(), true);
   assert.deepEqual(revisions, [0, 0, 1]);
+});
+
+test('restoring, reordering and removing projects preserves the remaining project details', async () => {
+  const rows = [
+    ['A', 'https://example.com/a', 'HTML', 'First project'],
+    ['B', 'https://example.com/b', 'CSS', 'Second project'],
+    ['C', 'https://example.com/c', 'JS', 'Third project'],
+  ];
+  const writes = [];
+  const session = await editor(({ draft }) => {
+    writes.push(draft.project);
+    return { ok: true };
+  }, { templateSelector: 'template2', project: rows });
+  assert.deepEqual(session.projects, rows);
+  assert.deepEqual(writes, []);
+  session.projects.reverse();
+  await session.save();
+  session.projects.shift();
+  await session.save();
+  assert.deepEqual(writes, [[rows[2], rows[1], rows[0]], [rows[1], rows[0]]]);
 });
