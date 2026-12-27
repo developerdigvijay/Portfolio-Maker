@@ -101,6 +101,15 @@ function parseSkills(text) {
 }
 
 function fillPortfolio(draft, { sample = false } = {}) {
+  const output = byId('portfolio-output');
+  if (draft.font) output.dataset.font = draft.font;
+  else delete output.dataset.font;
+  if (draft.order) {
+    const main = output.querySelector('.right-panel, .template3-card');
+    for (const id of draft.order) {
+      if (Object.hasOwn(portfolioSections, id)) main.append(byId('preview-' + id).closest('section'));
+    }
+  }
   const email = draft.email.trim();
   const phone = draft.phone.trim();
   renderContact('email', email, sample ? '' : emailHref(email));
@@ -121,7 +130,7 @@ function fillPortfolio(draft, { sample = false } = {}) {
   }
   for (const id of ['about', 'skills', ...Object.values(sections)]) {
     const content = byId('preview-' + id);
-    content.closest('section').hidden = !content.textContent.trim();
+    content.closest('section').hidden = draft.hiddenSections?.includes(id) || !content.textContent.trim();
   }
   for (const id of ['phone', 'email', 'address', 'github', 'linkedin']) {
     const content = byId('preview-' + id);

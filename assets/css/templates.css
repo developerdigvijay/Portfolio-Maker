@@ -154,3 +154,8 @@
     #portfolio-output .template3-card section { grid-template-columns: minmax(0, 1fr); gap: .6em; }
   }
 }
+
+#portfolio-output[data-font="Sans"] { --font: Arial, Helvetica, sans-serif; }
+#portfolio-output[data-font="Serif"] { --font: Georgia, "Times New Roman", serif; }
+#portfolio-output[data-font="Mono"] { --font: "Courier New", monospace; }
+#portfolio-output[data-font] :is(article, #preview-name, #preview-about) { font-family: var(--font); }

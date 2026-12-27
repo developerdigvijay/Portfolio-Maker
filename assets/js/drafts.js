@@ -24,7 +24,7 @@ function showDraftStatus(message, state = 'saved') {
 }
 
 function snapshot() {
-  const draft = { photo };
+  const draft = { photo, ...layoutSettings() };
   if (byId('palette').value) draft.palette = byId('palette').value;
   for (const field of draftFields) draft[field] = byId(field).value;
   for (const type of Object.keys(sections)) {
@@ -36,6 +36,7 @@ function snapshot() {
 function restore(draft) {
   for (const field of draftFields) byId(field).value = draft[field];
   byId('palette').value = draft.palette || '';
+  restoreLayout(draft);
   photo = draft.photo;
   for (const type of Object.keys(sections)) replaceEntries[type](draft[type]);
   generatePreview();
@@ -97,7 +98,7 @@ function saveDraft() {
 
 function currentDraft() {
   const draft = snapshot();
-  const empty = !photo && !draft.palette && draft.templateSelector === 'template1' &&
+  const empty = !photo && !draft.palette && !draft.font && !draft.order && !draft.hiddenSections && draft.templateSelector === 'template1' &&
     !draftFields.slice(0, -1).some(key => draft[key]) &&
     Object.keys(sections).every(key => draft[key].length === 1 && !draft[key][0].some(Boolean));
   return empty ? null : draft;

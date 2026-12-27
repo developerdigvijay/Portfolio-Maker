@@ -38,7 +38,8 @@ Password recovery needs all three email settings. Without them the app still sta
 - You can preview your work at any time. Printing requires a name and email. If **Print / PDF** flags any fields, use **Next issue** to move between them. Section counts update as you edit. Empty optional sections stay out of the PDF.
 - The editor centers the photo by default. Click **Adjust photo** to zoom and reposition it by dragging or using the arrow keys. **Apply crop** updates the preview and saves only the 360 × 360 JPEG. The original stays in the tab until you reload, leave, remove or replace the photo. After a reload, select the original again to recover areas outside the saved crop. Each draft request is limited to 1 MB. **Reset** clears the saved draft after confirmation.
 - Choose Minimal, Professional or Modern. Select a color palette in **Templates** or in the preview toolbar. Colors follow your draft across layouts, the profile preview and PDF export. **Original** returns to the current layout’s default colors.
-- Use **Print / Save as PDF** and select the browser’s PDF destination. Print styles target A4. Check page breaks before saving.
+- In **Templates**, select a font and arrange sections with the arrows. A custom order puts all six sections in the main column. The eye hides a section without deleting its content. Hidden sections stay in your draft and are skipped during export validation. **Restore order and show all** returns to the template layout.
+- Use **Print / Save as PDF** and select the browser’s PDF destination. Print styles target A4. Longer entries can continue across pages. Check page breaks before saving.
 
 ## Checks
 

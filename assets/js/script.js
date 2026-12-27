@@ -8,7 +8,7 @@ function populatePortfolio() {
   byId('example-note').hidden = !empty;
   byId('preview-state').textContent = empty ? 'Sample' : 'Live';
   if (empty) {
-    renderExample(design);
+    renderExample(design, layoutSettings());
     output.classList.add('sample');
     return;
   }
@@ -102,6 +102,7 @@ builder.addEventListener('reset', event => {
   }
   for (const reset of Object.values(replaceEntries)) reset();
   byId('entry-status').textContent = '';
+  restoreLayout();
   skillEditor.clearUndo();
   clearReview();
   clearPhoto();

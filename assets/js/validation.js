@@ -43,7 +43,7 @@ let lastField = null;
 function updateReview() {
   if (!reviewing) return;
   for (const field of builder.querySelectorAll('input.form-control, textarea')) {
-    showError(field, fieldError(field));
+    showError(field, field.closest('.excluded') ? '' : fieldError(field));
   }
   updateIssueCounts();
 }

@@ -20,5 +20,13 @@
   #portfolio-output article { border-radius: 0; box-shadow: none; }
   #portfolio-output h3, #preview-name { break-after: avoid; }
   #portfolio-output header, #portfolio-output li, .contact-list { break-inside: avoid; }
+  #portfolio-output :is(p, li, li div) { orphans: 3; widows: 3; }
+  #portfolio-output section > :is(p, ul),
+  #portfolio-output section li:first-child { break-before: avoid; }
+  #portfolio-output li > :is(strong, small) { break-after: avoid; }
+  #portfolio-output #preview-skills { display: block; }
+  #portfolio-output #preview-skills li { display: inline-block; margin: 0 .45em .45em 0; max-width: 100%; }
+  #portfolio-output .template3-card section { display: block; }
+  #portfolio-output .template3-card h3 { margin-bottom: .6em; }
   #portfolio-output [hidden] { display: none !important; }
 }

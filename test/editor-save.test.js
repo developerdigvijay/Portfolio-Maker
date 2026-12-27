@@ -21,6 +21,7 @@ async function editor(save, draft = null) {
   replaceEntries.project([['', '', '', '']]);
   const context = vm.createContext({
     byId, builder: byId('portfolio-form'), window: byId('window'),
+    layoutSettings: () => ({}), restoreLayout() {},
     sections, replaceEntries, generatePreview() {}, entryValues: row => row, setTimeout() {}, clearTimeout() {},
     offerDesign: loaded.resolve, clearDesignLink() {},
     fetch: async (url, options) => {

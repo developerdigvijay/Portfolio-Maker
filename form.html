@@ -129,14 +129,14 @@
                 <label for="address" class="form-label">Location (optional)</label>
                 <textarea id="address" class="form-control" rows="1" placeholder="City, State, Country"></textarea>
               </div>
-              <div class="col-12">
+              <div class="col-12" data-content="about">
                 <label for="about" class="form-label">About me</label>
                 <textarea id="about" class="form-control" rows="3" placeholder="Brief introduction about yourself"></textarea>
               </div>
             </div>
           </section>
           <!-- Education Section -->
-          <section id="panel-1">
+          <section id="panel-1" data-content="education">
             <p class="caption">Step 2 of 7</p>
             <h2 tabindex="-1">Education</h2>
             <div id="education-section">
@@ -171,7 +171,7 @@
             <button type="button" class="btn btn-outline-primary" data-add="education">+ Add education</button>
           </section>
           <!-- Work experience -->
-          <section id="panel-2">
+          <section id="panel-2" data-content="experience">
             <p class="caption">Step 3 of 7</p>
             <h2 tabindex="-1">Work experience</h2>
             <div id="experience-section">
@@ -206,7 +206,7 @@
             <button type="button" class="btn btn-outline-primary" data-add="experience">+ Add experience</button>
           </section>
           <!-- Projects -->
-          <section id="panel-3">
+          <section id="panel-3" data-content="projects">
             <p class="caption">Step 4 of 7</p>
             <h2 tabindex="-1">Projects</h2>
             <div id="project-section">
@@ -232,7 +232,7 @@
             <button type="button" class="btn btn-outline-primary" data-add="project">+ Add project</button>
           </section>
           <!-- Skills Section -->
-          <section id="panel-4">
+          <section id="panel-4" data-content="skills">
             <p class="caption">Step 5 of 7</p>
             <h2 tabindex="-1">Skills</h2>
             <p id="skills-help" class="hint">Separate skills with commas or new lines. Repeated skills appear once.</p>
@@ -244,7 +244,7 @@
             <ol id="skill-list" aria-label="Skills in portfolio order"></ol>
           </section>
           <!-- Certifications -->
-          <section id="panel-5">
+          <section id="panel-5" data-content="certifications">
             <p class="caption">Step 6 of 7</p>
             <h2 tabindex="-1">Certifications & awards</h2>
             <div id="certification-section">
@@ -275,7 +275,17 @@
             <h2 tabindex="-1">Choose a design</h2>
             <h3 id="palette-heading">Color palette</h3>
             <div class="palette-options" id="palette-options" role="group" aria-labelledby="palette-heading"></div>
-            <h3>Layout</h3>
+            <label class="form-label" for="portfolio-font">Portfolio font</label>
+            <select class="form-select" id="portfolio-font">
+              <option value="">Template default</option>
+              <option value="Sans">Sans serif · Arial</option>
+              <option value="Serif">Serif · Georgia</option>
+              <option value="Mono">Monospace · Courier</option>
+            </select>
+            <h3 id="layout-heading" tabindex="-1">Section order and visibility</h3>
+            <p class="layout-help">Use the arrows to reorder sections or the eye to hide one without deleting it. A custom order moves all sections into the main column.</p>
+            <ol id="layout-sections" aria-labelledby="layout-heading"></ol>
+            <button type="button" id="restore-sections">Restore order and show all</button>\n            <h3 class="mt-4">Layout</h3>
             <div class="design-options" role="group" aria-label="Portfolio design">
               <button type="button" id="template1" data-design="template1"><img src="assets/images/design-1.png" alt="">Minimal</button>
               <button type="button" id="template2" data-design="template2"><img src="assets/images/design-2.png" alt="">Professional</button>
@@ -387,6 +397,7 @@
     <script src="assets/js/skills.js"></script>
     <script src="assets/js/editor.js"></script>
     <script src="assets/js/photo.js"></script>
+    <script src="assets/js/layout.js"></script>
     <script src="assets/js/drafts.js"></script>
     <script src="assets/js/draft-conflict.js"></script>
     <script src="assets/js/navbar.js"></script>

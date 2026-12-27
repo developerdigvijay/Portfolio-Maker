@@ -54,10 +54,11 @@ function renderTemplate(design) {
   }
 }
 
-function renderExample(design) {
+function renderExample(design, layout = {}) {
   renderTemplate(design);
   renderPhoto('/assets/images/avery.svg');
   fillPortfolio({
+    ...layout,
     fullName: 'Avery Patel', email: 'avery@example.com', phone: '+1 202 555 0148',
     address: 'Pune, India', linkedin: '', github: '',
     about: 'I build accessible websites and design systems for small teams.',

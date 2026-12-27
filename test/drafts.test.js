@@ -46,6 +46,10 @@ test('drafts are private, can be reopened and are cleared by reset', async t => 
   assert.equal((await save(draft)).status, 400);
   assert.equal((await save(draft, -1)).status, 400);
   assert.equal((await save({ ...draft, palette: 'Unknown' }, 0)).status, 400);
+  for (const options of [{ font: 'bad' }, { order: ['about'] }, { hiddenSections: ['skills', 'skills'] },
+    { hiddenSections: ['other'] }]) {
+    assert.equal((await save({ ...draft, ...options }, 0)).status, 400);
+  }
   assert.equal((await save(draft, 0)).status, 204);
   const stale = await save(null, 0);
   assert.equal(stale.status, 409);
@@ -62,7 +66,8 @@ test('drafts are private, can be reopened and are cleared by reset', async t => 
   const writes = await Promise.all([save(draft, 2), save({ ...draft, fullName: 'Other tab' }, 2)]);
   assert.deepEqual(writes.map(response => response.status).sort(), [204, 409]);
   assert.equal((await (await fetch(url)).json()).revision, 3);
-  const themed = { ...draft, palette: 'Forest' };
+  const themed = { ...draft, palette: 'Forest', font: 'Mono', hiddenSections: ['skills'],
+    order: ['experience', 'projects', 'skills', 'education', 'about', 'certifications'] };
   assert.equal((await save(themed, 3)).status, 204);
   assert.deepEqual((await (await fetch(url)).json()).draft, themed);
 });

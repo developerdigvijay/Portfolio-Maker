@@ -2,6 +2,7 @@ const conflictDialog = byId('draft-conflict');
 const conflictForm = conflictDialog.querySelector('form');
 const applyVersion = conflictForm.querySelector('[type=submit]');
 const compareFields = {
+  font: 'Font', order: 'Section order', hiddenSections: 'Hidden sections',
   fullName: 'Name', email: 'Email', phone: 'Phone', address: 'Location',
   linkedin: 'LinkedIn', github: 'GitHub', about: 'About', photo: 'Photo',
   education: 'Education', experience: 'Experience', project: 'Projects',
@@ -18,9 +19,11 @@ function describeValue(id, value, title) {
     cell.append(image);
     return cell;
   }
-  let text = value;
+  let text = id === 'font' && !value ? 'Template default' : value;
   if (id === 'templateSelector') text = designNames[value];
-  if (Array.isArray(value)) {
+  if (id === 'order' || id === 'hiddenSections') {
+    text = value?.map(key => portfolioSections[key][0]).join(' · ') || (id === 'order' ? 'Template order' : 'None');
+  } else if (Array.isArray(value)) {
     text = value.map(row => row.filter(Boolean).join(' · ')).filter(Boolean).join('\n\n');
   }
   cell.append(text || '—');

@@ -507,3 +507,42 @@ main.editor {
   .palette-options button { padding-inline: .5rem; gap: .4rem; font-size: .83rem; }
   .preview-bar h2::before { display: none; }
 }
+
+#portfolio-font {
+  margin-bottom: 1.5rem;
+  color: white;
+  color-scheme: dark;
+  background-color: #19262e;
+  border-color: #40505a;
+  min-height: 44px;
+  --bs-form-select-bg-img: none;
+  appearance: auto;
+  padding-right: .6rem;
+}
+.layout-help { color: var(--muted); font-size: .9rem; }
+#layout-sections { padding: 0; list-style: none; margin: .8rem 0 0; }
+#layout-sections .entry-tools { border-top: 1px solid var(--edge); padding: .5rem 0; }
+#layout-sections h3 { overflow-wrap: anywhere; font-size: .92rem; }
+#layout-sections small { display: block; margin-top: .2rem; color: var(--muted); }
+#layout-sections button { flex-shrink: 0; scroll-margin-block: 10rem 1rem; }
+#layout-heading { scroll-margin-top: 10rem; }
+#restore-sections { font-weight: 600; font-size: .9rem; min-height: 44px; color: var(--mint); }
+.excluded > h2::after, .excluded > label::after {
+  content: "Hidden from portfolio";
+  display: block;
+  margin-top: .35rem;
+  font-size: .85rem;
+  letter-spacing: normal;
+  color: #ffce82;
+}
+@media (max-width: 575px) {
+  .entry-tools { gap: .35rem; }
+  .entry-tools button, .entry-undo button { min-height: 44px; min-width: 44px; }
+  #portfolio-form .form-control:not([type=file]) { font-size: 1rem; }
+  .step-buttons button { min-height: 44px; }
+}
+@media (max-height: 500px) {
+  .rail { padding-block: .25rem; }
+  .save-line, .preview-bar { min-height: 0; padding-block: .4rem; }
+  .navbar.bg-black { padding-block: .35rem; }
+}
