@@ -104,7 +104,8 @@ function fillPortfolio(draft, { sample = false } = {}) {
   const output = byId('portfolio-output');
   if (draft.font) output.dataset.font = draft.font;
   else delete output.dataset.font;
-  if (draft.order) {
+  if (draft.order && !output.querySelector('article[data-ordered]')) {
+    output.querySelector('article').dataset.ordered = 'true';
     const main = output.querySelector('.right-panel, .template3-card');
     for (const id of draft.order) {
       if (Object.hasOwn(portfolioSections, id)) main.append(byId('preview-' + id).closest('section'));

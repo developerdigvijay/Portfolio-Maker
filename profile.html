@@ -22,8 +22,9 @@
     <link rel="stylesheet" href="assets/css/shared.css">
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Navbar (reuse the same as index.html) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+    <nav aria-label="Main navigation" class="navbar navbar-expand-lg navbar-dark bg-black">
       <div class="container">
         <a class="navbar-brand" href="index.html">
           <img
@@ -92,7 +93,7 @@
       </div>
     </nav>
 
-    <main aria-busy="true">
+    <main id="main-content" tabindex="-1" aria-busy="true">
       <p class="eyebrow">Dashboard</p>
       <p id="loading" role="status">Opening your account…</p>
       <div id="account-details" hidden>
@@ -109,9 +110,9 @@
             <div class="stage" role="region" aria-label="Portfolio preview">
               <div id="portfolio-output" hidden></div>
               <div class="samples" hidden>
-                <img src="assets/images/design-3.png" alt="">
-                <img src="assets/images/design-2.png" alt="">
-                <img src="assets/images/design-1.png" alt="">
+                <img decoding="async" loading="lazy" src="assets/images/design-3.png" alt="">
+                <img decoding="async" loading="lazy" src="assets/images/design-2.png" alt="">
+                <img decoding="async" loading="lazy" src="assets/images/design-1.png" alt="">
               </div>
               <p id="draft-message" role="status">Loading portfolio…</p>
             </div>

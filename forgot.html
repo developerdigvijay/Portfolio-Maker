@@ -21,11 +21,12 @@
     <link rel="stylesheet" href="assets/css/shared.css">
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <nav aria-label="Main navigation">
       <a class="brand" href="index.html"><img src="assets/images/logo.png" alt="Portfolio Maker home"></a>
       <a href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to home</a>
     </nav>
-    <main class="recovery">
+    <main id="main-content" tabindex="-1" class="recovery">
       <section class="panel" aria-labelledby="heading">
         <i class="badge-icon fa-solid fa-key" aria-hidden="true"></i>
         <h1 id="heading">Forgot password?</h1>
@@ -43,40 +44,6 @@
         <p class="alternate"><a href="login.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to login</a></p>
       </section>
     </main>
-    <script>
-      const form = document.getElementById("forgotForm");
-      const message = document.getElementById("forgotMsg");
-      const submit = form.querySelector('[type="submit"]');
-
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const email = document.getElementById("email").value.trim();
-        submit.disabled = true;
-        message.dataset.state = "pending";
-        message.textContent = "Requesting a reset link…";
-        try {
-          const response = await fetch("/api/forgot", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email }),
-          });
-          const data = await response.json();
-          if (!response.ok || !data.success) {
-            message.dataset.state = "error";
-            message.textContent = data.error || "Please try again.";
-            return;
-          }
-          message.dataset.state = "success";
-          form.reset();
-          message.textContent =
-            "If an account matches that email, you’ll receive a link valid for 15 minutes.";
-        } catch {
-          message.dataset.state = "error";
-          message.textContent = "Could not reach the server. Please try again.";
-        } finally {
-          submit.disabled = false;
-        }
-      });
-    </script>
+    <script src="assets/js/forgot.js"></script>
   </body>
 </html>

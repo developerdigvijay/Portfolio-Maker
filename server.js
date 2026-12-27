@@ -23,6 +23,8 @@ async function start() {
     store: MongoStore.create({ client: mongoose.connection.getClient(), dbName: mongoose.connection.name }),
     sessionSecret,
     sendMail,
+    secureCookies: process.env.NODE_ENV === 'production',
+    trustProxy: process.env.TRUST_PROXY === '1',
   });
   app.listen(port, () => console.log(`Server running at http://localhost:${port}`));
 }

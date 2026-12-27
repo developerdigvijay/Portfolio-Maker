@@ -71,7 +71,14 @@ currentUser.then(data => {
       .map(n => String(n).padStart(2, '0')).join(':');
   }
   tick();
-  setInterval(tick, 1000);
+  let timer = setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', () => {
+    clearInterval(timer);
+    if (!document.hidden) {
+      tick();
+      timer = setInterval(tick, 1000);
+    }
+  });
 });
 
 async function updateAccount(button, route, method, body) {

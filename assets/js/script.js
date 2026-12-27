@@ -3,8 +3,9 @@ const builder = byId('portfolio-form');
 function populatePortfolio() {
   const output = byId('portfolio-output');
   const design = byId('templateSelector').value;
-  const empty = !photo && ![...builder.querySelectorAll('.form-control, .ongoing:checked')]
-    .some(field => field.type !== 'file' && field.value.trim());
+  const draft = snapshot();
+  const empty = !photo && !draftFields.slice(0, -1).some(key => draft[key].trim()) &&
+    !Object.keys(sections).some(key => draft[key].some(row => row.some(value => value.trim())));
   byId('example-note').hidden = !empty;
   byId('preview-state').textContent = empty ? 'Sample' : 'Live';
   if (empty) {
@@ -17,7 +18,7 @@ function populatePortfolio() {
     renderTemplate(design);
     updateProfileImage();
   }
-  fillPortfolio(snapshot());
+  fillPortfolio(draft);
 }
 
 builder.addEventListener('input', populatePortfolio);

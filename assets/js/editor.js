@@ -40,6 +40,17 @@ function selectPanel(index, focus = true) {
 }
 
 steps.forEach((button, i) => button.addEventListener('click', () => selectPanel(i)));
+byId('section-list').addEventListener('keydown', event => {
+  const index = steps.indexOf(event.target);
+  if (index === -1 || event.altKey || event.ctrlKey || event.metaKey) return;
+  const positions = {
+    ArrowLeft: index - 1, ArrowUp: index - 1, ArrowRight: index + 1, ArrowDown: index + 1,
+    Home: 0, End: steps.length - 1,
+  };
+  if (!Object.hasOwn(positions, event.key)) return;
+  event.preventDefault();
+  steps[(positions[event.key] + steps.length) % steps.length].focus();
+});
 byId('previous').addEventListener('click', () => selectPanel(stepIndex - 1));
 byId('next').addEventListener('click', () => {
   if (stepIndex === steps.length - 1) setPreview(true);

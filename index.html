@@ -22,8 +22,9 @@
     <link rel="stylesheet" href="assets/css/shared.css">
   </head>
   <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
+    <nav aria-label="Main navigation" class="navbar navbar-expand-lg navbar-dark">
       <div class="wrap">
         <a class="navbar-brand" href="index.html">
           <img
@@ -99,7 +100,7 @@
       </div>
     </nav>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section class="hero">
         <div class="wrap hero-grid">
           <div class="intro">
@@ -151,17 +152,17 @@
         <h2>Find your layout</h2>
         <div class="samples">
           <a href="templates/template1.html">
-            <img src="assets/images/design-1.png" alt="" loading="lazy">
+            <img decoding="async" loading="lazy" src="assets/images/design-1.png" alt="">
             <h3>Minimal <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></h3>
             <p>A clean layout with skills beside your work.</p>
           </a>
           <a href="templates/template2.html">
-            <img src="assets/images/design-2.png" alt="" loading="lazy">
+            <img decoding="async" loading="lazy" src="assets/images/design-2.png" alt="">
             <h3>Professional <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></h3>
             <p>A dark sidebar for your contact details and education.</p>
           </a>
           <a href="templates/template3.html">
-            <img src="assets/images/design-3.png" alt="" loading="lazy">
+            <img decoding="async" loading="lazy" src="assets/images/design-3.png" alt="">
             <h3>Modern <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></h3>
             <p>A single column with a deep blue background.</p>
           </a>

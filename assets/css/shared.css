@@ -10,3 +10,25 @@ body :focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
 }
+
+.skip-link {
+  position: fixed;
+  z-index: 1100;
+  left: 1rem;
+  top: .75rem;
+  padding: .75rem 1rem;
+  background: white;
+  border-radius: .65rem;
+  color: #102230;
+  font-weight: 600;
+}
+.skip-link:not(:focus) { clip-path: inset(100%); pointer-events: none; }
+@media print { .skip-link { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
