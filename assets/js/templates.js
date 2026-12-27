@@ -61,7 +61,7 @@ function renderExample(design) {
     fullName: 'Avery Patel', email: 'avery@example.com', phone: '+1 202 555 0148',
     address: 'Pune, India', linkedin: '', github: '',
     about: 'I build accessible websites and design systems for small teams.',
-    experience: [['Frontend developer', 'Example Studio', '2023-07', '', 'Built a shared library of accessible components.']],
+    experience: [['Frontend developer', 'Example Studio', '2023-07', 'Present', 'Built a shared library of accessible components.']],
     project: [['City guide', '', 'JavaScript, CSS', 'A mobile guide to local events and venues.']],
     education: [['BSc Computer Science', 'Pune University', '2020-07', '2023-05', '']],
     certification: [['Web accessibility fundamentals', '', '2024-03', '']],

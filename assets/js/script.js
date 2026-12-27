@@ -1,13 +1,9 @@
 const builder = byId('portfolio-form');
 
-function entryValues(entry) {
-  return Array.from(entry.querySelectorAll('input, textarea'), field => field.value);
-}
-
 function populatePortfolio() {
   const output = byId('portfolio-output');
   const design = byId('templateSelector').value;
-  const empty = !photo && ![...builder.querySelectorAll('input, textarea')]
+  const empty = !photo && ![...builder.querySelectorAll('.form-control, .ongoing:checked')]
     .some(field => field.type !== 'file' && field.value.trim());
   byId('example-note').hidden = !empty;
   byId('preview-title').textContent = empty ? 'Sample preview' : 'Live preview';

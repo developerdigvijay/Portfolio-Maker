@@ -23,6 +23,9 @@ test('the end month is checked against the current start month of its own entry'
     closest: () => ({ querySelectorAll: () => [start, end] }),
   };
   assert.match(editor.fieldError(end), /earlier/);
+  end.disabled = true;
+  assert.equal(editor.fieldError(end), '');
+  end.disabled = false;
   for (const month of [98, 99, NaN]) {
     start.valueAsNumber = month;
     assert.equal(editor.fieldError(end), '');

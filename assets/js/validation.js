@@ -1,4 +1,5 @@
 function fieldError(input) {
+  if (input.disabled) return '';
   const value = input.value.trim();
   if (input.required && !value) return 'This field is required.';
   // Unfinished numbers and dates expose an empty value while the user is editing.

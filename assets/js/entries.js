@@ -1,3 +1,25 @@
+// The checkbox uses the existing end-month slot, keeping every saved row the same length.
+const present = 'Present';
+
+function entryValues(row) {
+  return Array.from(row.querySelectorAll('.form-control'), field =>
+    field.hasAttribute('data-end-month') && field.disabled ? present : field.value);
+}
+
+function setEntryValues(row, values = []) {
+  row.querySelectorAll('.form-control').forEach((field, i) => {
+    const value = values[i] || '';
+    if (field.hasAttribute('data-end-month')) {
+      const current = value === present;
+      row.querySelector('.ongoing').checked = current;
+      field.disabled = current;
+      field.value = current ? '' : value;
+    } else {
+      field.value = value;
+    }
+  });
+}
+
 // The order of the form rows is also the order used by the draft, preview and PDF.
 function setupEntryList(type) {
   const group = byId(type + '-section');
@@ -13,9 +35,7 @@ function setupEntryList(type) {
   function newRow(values) {
     const row = blank.cloneNode(true);
     setupFields(row);
-    row.querySelectorAll('input, textarea').forEach((field, i) => {
-      field.value = values?.[i] || '';
-    });
+    setEntryValues(row, values);
     return row;
   }
 
@@ -59,7 +79,11 @@ function setupEntryList(type) {
     focusControl(row.querySelector('input'));
   });
 
-  group.addEventListener('input', () => {
+  group.addEventListener('input', event => {
+    if (event.target.matches('.ongoing')) {
+      const row = event.target.closest('.row');
+      row.querySelector('[data-end-month]').disabled = event.target.checked;
+    }
     if (group.childElementCount === 1) {
       group.querySelector('[data-remove]').disabled = !entryValues(group.firstElementChild).some(Boolean);
     }

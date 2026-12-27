@@ -158,6 +158,37 @@ main.editor {
 #portfolio-form .form-control:focus { box-shadow: none; border-color: var(--mint); }
 #portfolio-form .form-control::placeholder { color: #8798a6; }
 
+/* Keep the chosen month available if the user changes their mind in this tab. */
+#portfolio-form [data-end-month]:disabled,
+[data-end-month]:enabled + .present-month { display: none; }
+.present-month {
+  display: flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding-inline: .78rem;
+  border: 1px solid #427966;
+  border-radius: .58rem;
+  color: var(--mint);
+  background: #193932;
+  font-size: .925rem;
+  font-weight: 600;
+}
+#portfolio-form .ongoing-option {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  margin-block: .3rem -.5rem;
+  cursor: pointer;
+}
+.ongoing {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--mint);
+  cursor: pointer;
+  scroll-margin-block: 9rem 1rem;
+}
+
 /* Keep the controls attached to their fields as entries move. */
 #portfolio-form .row + .row { border-top: 1px solid var(--edge); margin-top: 1.5rem; }
 .entry-tools, .entry-undo { display: flex; align-items: center; gap: .45rem; }
